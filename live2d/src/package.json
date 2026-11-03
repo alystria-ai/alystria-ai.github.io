@@ -1,0 +1,1 @@
+{ "name": "mao-live2d-bundle", "private": true, "type": "module", "scripts": { "build": "esbuild entry.js --bundle --minify --format=esm --target=es2020 --outfile=../mao-live2d.js" }, "dependencies": { "esbuild": "^0.28.2", "pixi.js": "^8.22.0", "untitled-pixi-live2d-engine": "^1.4.0" } }

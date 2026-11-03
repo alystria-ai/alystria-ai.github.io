@@ -33,6 +33,31 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  /* ── The real Mao (Live2D): loaded lazily, and only where WebGL and bandwidth allow ── */
+  const Live = (() => {
+    let loading = null;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let webgl = false;
+    try { webgl = !!document.createElement("canvas").getContext("webgl2"); } catch (_) { /* no WebGL */ }
+    const load = () => (loading ??= (async () => {
+      if (!window.Live2DCubismCore) {
+        await new Promise((ok, fail) => {
+          const s = document.createElement("script");
+          s.src = "live2d/core/live2dcubismcore.min.js";
+          s.onload = ok;
+          s.onerror = fail;
+          document.head.appendChild(s);
+        });
+      }
+      return import("./live2d/mao-live2d.js");
+    })());
+    return {
+      available: webgl && !saveData,
+      mount: async (host, width, height, state) => (await load()).createMao(host, { width, height, state }),
+    };
+  })();
+  const whenIdle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500));
+
   /* ── Motion: the OS setting or the pause button stills the page ── */
   const Motion = (() => {
     const btn = $("#motionToggle");
@@ -245,6 +270,7 @@
     let mode = "float"; // float | drag | thrown
     let rot = 0, squash = 0, spin = 0;
     let dropped = null; // still mode: where Mao was put down
+    let live = null; // the Live2D Mao, once it has loaded
     let hardThrow = false;
     let sleeping = false, dizzyUntil = 0;
     let lastInput = performance.now();
@@ -301,8 +327,8 @@
       }
       if (!best) return null;
       // sit at the end of the heading; with no room beside it, sit on top (if allowed) or wait in the corner
-      if (best.right + 60 < innerWidth) return { x: best.right + 44, y: best.top + Math.min(best.height * 0.3, 40) };
-      if (best.onTop) return { x: best.right - 46, y: best.top - 34 };
+      if (best.right + 60 < innerWidth) return { x: best.right + (live ? 78 : 44), y: best.top + Math.min(best.height * 0.3, 40) };
+      if (best.onTop) return { x: best.right - 46, y: best.top - (live ? 56 : 34) };
       return null;
     }
 
@@ -412,7 +438,7 @@
         `scale(${(1 + squash).toFixed(3)}, ${(1 - squash).toFixed(3)})`;
 
       // eyes follow the cursor
-      if (pointer.x >= 0 && !sleeping) {
+      if (eyes && pointer.x >= 0 && !sleeping) {
         const dx = pointer.x - x, dy = pointer.y - y, d = Math.hypot(dx, dy) || 1;
         eyes.style.transform = `translate(${(dx / d * 3.6).toFixed(2)}px, ${(dy / d * 3).toFixed(2)}px)`;
       }
@@ -424,8 +450,9 @@
       if (talking) {
         if (now > bubbleUntil) bubble.classList.remove("show");
         const left = clamp(x - bubbleW / 2, 12, innerWidth - bubbleW - 12);
-        const below = y - 84 - bubbleH < 70;
-        const top = below ? y + 56 : y - 82 - bubbleH;
+        const up = live ? 110 : 84;
+        const below = y - up - bubbleH < 70;
+        const top = below ? y + 70 : y - (up - 2) - bubbleH;
         bubble.classList.toggle("below", below);
         bubble.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
         bubble.style.setProperty("--tail", clamp(x - left, 18, bubbleW - 18).toFixed(1) + "px");
@@ -617,8 +644,37 @@
     }, 900);
     setTimeout(hidePsst, 16000);
 
+    // the real Mao: once the Live2D model has loaded it takes over from the drawing
+    if (Live.available) {
+      const host = document.createElement("span");
+      host.className = "mao-live";
+      host.setAttribute("aria-hidden", "true");
+      el.prepend(host);
+      const look = (v) => (pointer.x < 0 || sleeping ? 0 : v / 320);
+      const start = () => Live.mount(host, 190, 190, () => ({
+        sleeping,
+        dizzy: !!dizzyUntil,
+        happy: el.classList.contains("happy"),
+        lookX: look(pointer.x - x),
+        lookY: look(pointer.y - y),
+      })).then((m) => {
+        live = m;
+        live.setPaused(Motion.still);
+        el.classList.add("live");
+        Motion.onChange(() => live.setPaused(Motion.still));
+        wakeLoop();
+      }).catch(() => { host.remove(); });
+      if (document.readyState === "complete") whenIdle(start);
+      else addEventListener("load", () => whenIdle(start), { once: true });
+    }
+
     return {
-      hop() { if (mode === "float" && !Motion.still) vy -= 7; setHappy(1400); wake(); },
+      hop() {
+        if (mode === "float" && !Motion.still) vy -= 7;
+        setHappy(1400);
+        if (live && !Motion.still) live.gesture("hat");
+        wake();
+      },
     };
   })();
 
@@ -636,13 +692,44 @@
       "reminder set: take the cookies out. don't make me knock on the screen.",
     ];
     let i = 0, active = false, visible = false, timer = 0, blinkTimer = 0;
-    const face = $(".mao-demo svg");
+    const face = $(".mao-demo svg"); // only the drawn fallback has eyes to blink
+    let live = null;
+    const bounds = () => demo.getBoundingClientRect();
+    const mouse = { x: -1, y: -1 };
+    addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+
+    function mountLive() {
+      if (!Live.available) return;
+      const host = document.createElement("span");
+      host.className = "mao-live";
+      host.setAttribute("aria-hidden", "true");
+      demo.prepend(host);
+      const r = bounds();
+      Live.mount(host, Math.round(r.width), Math.round(r.height), () => {
+        const b = bounds();
+        const cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.35;
+        return {
+          happy: demo.classList.contains("happy"),
+          lookX: mouse.x < 0 ? -0.35 : (mouse.x - cx) / 400,
+          lookY: mouse.x < 0 ? 0 : (mouse.y - cy) / 400,
+        };
+      }).then((m) => {
+        live = m;
+        demo.classList.add("live");
+        new ResizeObserver(() => { const b = bounds(); live.resize(Math.round(b.width), Math.round(b.height)); }).observe(demo);
+        live.setPaused(!active);
+      }).catch(() => host.remove());
+    }
+    new IntersectionObserver((entries, io) => {
+      if (entries[0].isIntersecting) { io.disconnect(); mountLive(); }
+    }, { rootMargin: "500px 0px" }).observe(stage);
 
     function next() {
       if (!active) return;
       const line = SCRIPT[i++ % SCRIPT.length];
       let n = 0;
       demo.classList.add("happy");
+      if (live && i % 3 === 0) live.gesture("sparkle");
       (function type() {
         says.textContent = line.slice(0, ++n);
         if (n < line.length) { timer = setTimeout(type, 28); return; }
@@ -652,13 +739,13 @@
     }
     function blink() {
       if (!active) return;
-      face.classList.add("blink");
-      setTimeout(() => face.classList.remove("blink"), 130);
+      if (face) { face.classList.add("blink"); setTimeout(() => face.classList.remove("blink"), 130); }
       blinkTimer = setTimeout(blink, rand(2200, 5200));
     }
     function update() {
       const on = visible && !Motion.still;
       stage.classList.toggle("demo-paused", !on);
+      if (live) live.setPaused(!on);
       if (on === active) return;
       active = on;
       clearTimeout(timer);
