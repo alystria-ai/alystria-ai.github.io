@@ -311,13 +311,14 @@
       });
     }
 
-    // she stands in the bottom-right corner, all of her: the model is 350px tall and shrinks to fit short or narrow screens
+    // like in the extension: she keeps her whole body, but stands low in the corner so her legs are off the page by default
+    // (pick her up and they show). The model is 544px tall; about 320px of it is on screen, and it shrinks to fit small screens.
     let sc = 1;
     function home() {
-      const s = clamp((innerHeight - 76) / 350, 0.4, 1) * (innerWidth < 720 ? 0.82 : 1);
+      const s = clamp((innerHeight - 76) / 320, 0.4, 1) * (innerWidth < 720 ? 0.82 : 1);
       if (Math.abs(s - sc) > 0.005) { sc = s; el.style.setProperty("--s", s.toFixed(3)); }
       return live
-        ? { x: innerWidth - 100 * s - 6, y: innerHeight - 278 * s }
+        ? { x: innerWidth - 153 * s - 6, y: innerHeight - 211 * s }
         : { x: innerWidth - 92 * s - 8, y: innerHeight - 82 * s };
     }
 
@@ -450,7 +451,7 @@
       if (talking) {
         if (now > bubbleUntil) bubble.classList.remove("show");
         const left = clamp(x - bubbleW / 2, 12, innerWidth - bubbleW - 12);
-        const up = live ? 67 * sc + 12 : 84;
+        const up = live ? 105 * sc + 12 : 84;
         const below = y - up - bubbleH < 70;
         const top = below ? y + 70 : y - (up - 2) - bubbleH;
         bubble.classList.toggle("below", below);
@@ -656,7 +657,7 @@
       host.setAttribute("aria-hidden", "true");
       el.prepend(host);
       const look = (v) => (pointer.x < 0 || sleeping ? 0 : v / 320);
-      const start = () => Live.mount(host, 200, 350, () => ({
+      const start = () => Live.mount(host, 306, 544, () => ({
         sleeping,
         dizzy: !!dizzyUntil,
         happy: el.classList.contains("happy"),
