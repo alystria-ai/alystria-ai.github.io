@@ -286,7 +286,7 @@
     const LINES = {
       click: [
         "hi! I'm Mao. apprentice witch. mostly apprentice.",
-        "I live on this page. the rent is very reasonable.",
+        "I live in this corner. the rent is very reasonable.",
         "you can throw me, you know. I won't mind. much.",
         "everything here is made by one person. and me. I help.",
         "most of it is free, and the code is open.",
@@ -294,6 +294,7 @@
         "my hair matches the logo. on purpose.",
         "I'm watching your cursor. it's a very nice cursor.",
         "psst. that hat is load bearing.",
+        "I stand in the corner of every page. it's a whole thing.",
       ],
       grab: ["hey!", "where are we going?", "wheee", "up we go!"],
       dizzy: ["whoa… the room is spinning.", "my hat! where is my hat? oh. it's on.", "ok. ok. I'm fine.", "do that again and I'm telling."],
@@ -310,10 +311,12 @@
       });
     }
 
+    // she stands in the bottom-right corner, full length when the Live2D model is up, cut off by the page edge
     function home() {
-      const small = innerWidth < 600;
-      // on touch screens the bottom-right corner is where Send buttons live
-      return { x: finePointer ? innerWidth - (small ? 52 : 80) : 54, y: innerHeight - (small ? 64 : 90) };
+      const s = innerWidth < 720 ? 0.7 : 1;
+      return live
+        ? { x: innerWidth - 100 * s - 10, y: innerHeight - 181 * s }
+        : { x: innerWidth - 92 * s - 8, y: innerHeight - 82 * s };
     }
 
     function perchTarget() {
@@ -332,14 +335,9 @@
       return null;
     }
 
-    function target(now) {
+    function target() {
       if (Motion.still) return dropped || home();
-      if (Math.hypot(pointer.x - x, pointer.y - y) < 110 && now - pointer.t < 4000) return { x, y }; // let people come close
-      if (finePointer && now - pointer.t < 2600) {
-        const side = pointer.x > innerWidth * 0.62 ? -1 : 1;
-        return { x: pointer.x + side * 78, y: pointer.y - 58 };
-      }
-      return perchTarget() || home();
+      return home();
     }
 
     function wakeLoop() {
@@ -395,13 +393,13 @@
     function tick(now) {
       const dt = clamp((now - lastTick) / 16.67, 0.2, 3);
       lastTick = now;
-      const floor = innerHeight - 40;
+      const floor = home().y;
       let settled = false;
 
       if (mode === "float") {
-        const t = target(now);
+        const t = { ...target() };
         t.x = clamp(t.x, 44, innerWidth - 44);
-        t.y = clamp(t.y, 96, innerHeight - 44);
+        t.y = clamp(t.y, 96, innerHeight);
         if (Motion.still) {
           x = t.x; y = t.y; vx = vy = 0;
         } else {
@@ -450,7 +448,7 @@
       if (talking) {
         if (now > bubbleUntil) bubble.classList.remove("show");
         const left = clamp(x - bubbleW / 2, 12, innerWidth - bubbleW - 12);
-        const up = live ? 110 : 84;
+        const up = live ? 112 : 84;
         const below = y - up - bubbleH < 70;
         const top = below ? y + 70 : y - (up - 2) - bubbleH;
         bubble.classList.toggle("below", below);
@@ -632,16 +630,21 @@
 
     Motion.onChange(() => { dropped = null; wakeLoop(); });
 
-    // arrive from below the fold
+    // arrive from below the fold, once the model (or the still that stands in for it) is ready to show
     measurePerches();
     const h0 = home();
-    x = h0.x; y = h0.y + 140;
-    wakeLoop();
-    setTimeout(() => {
-      el.classList.add("ready");
-      say(visits > 1 ? `you came back! that's visit #${visits}. I remembered.`
-        : finePointer ? "hi! I'm Mao. welcome to Alystria." : "hi! I'm Mao. you can drag me around.", 4200, true);
-    }, 900);
+    x = h0.x; y = h0.y + 160;
+    let shown = false;
+    const reveal = () => {
+      if (shown) return;
+      shown = true;
+      wakeLoop();
+      setTimeout(() => {
+        el.classList.add("ready");
+        say(visits > 1 ? `you came back! that's visit #${visits}. I remembered.`
+          : finePointer ? "hi! I'm Mao. welcome to Alystria." : "hi! I'm Mao. you can drag me around.", 4200, true);
+      }, 300);
+    };
     setTimeout(hidePsst, 16000);
 
     // the real Mao: once the Live2D model has loaded it takes over from the drawing
@@ -651,7 +654,7 @@
       host.setAttribute("aria-hidden", "true");
       el.prepend(host);
       const look = (v) => (pointer.x < 0 || sleeping ? 0 : v / 320);
-      const start = () => Live.mount(host, 190, 190, () => ({
+      const start = () => Live.mount(host, 200, 275, () => ({
         sleeping,
         dizzy: !!dizzyUntil,
         happy: el.classList.contains("happy"),
@@ -662,10 +665,15 @@
         live.setPaused(Motion.still);
         el.classList.add("live");
         Motion.onChange(() => live.setPaused(Motion.still));
-        wakeLoop();
-      }).catch(() => { host.remove(); });
+        const h = home();
+        x = h.x; y = h.y + 160;
+        reveal();
+      }).catch(() => { host.remove(); reveal(); });
       if (document.readyState === "complete") whenIdle(start);
       else addEventListener("load", () => whenIdle(start), { once: true });
+      setTimeout(reveal, 9000); // on a slow connection the still stands in until the model arrives
+    } else {
+      setTimeout(reveal, 900);
     }
 
     return {
