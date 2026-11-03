@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lost · Alystria</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0a1230" />
-  <link rel="icon" type="image/svg+xml" href="/assets/lys.svg" />
+  <meta name="theme-color" content="#0b0d36" />
+  <link rel="icon" type="image/svg+xml" href="/assets/mao.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,18..144,300..500,100;1,18..144,300..400,100&family=Figtree:wght@400..600&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: dark; --ink: #eef1ff; --muted: #b1bbe0; --peach: #f3b9a6; }
+    :root { color-scheme: dark; --ink: #fff6ec; --muted: #c6c9ee; --peach: #ffb15e; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -23,12 +23,12 @@
       color: var(--ink);
       font-family: "Figtree", system-ui, sans-serif;
       background:
-        radial-gradient(120% 70% at 70% 110%, rgba(243, 185, 166, 0.22), transparent 60%),
-        radial-gradient(90% 60% at 10% 100%, rgba(167, 123, 255, 0.18), transparent 60%),
-        linear-gradient(180deg, #0a1230 0%, #111c45 45%, #22356d 100%);
+        radial-gradient(120% 70% at 70% 110%, rgba(255, 177, 94, 0.26), transparent 60%),
+        radial-gradient(90% 60% at 10% 100%, rgba(255, 92, 200, 0.2), transparent 60%),
+        linear-gradient(180deg, #0b0d36 0%, #14185a 45%, #2a2f86 100%);
     }
-    .lys { width: 120px; margin: 0 auto 8px; animation: drift 5s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(111, 231, 255, 0.55)); }
-    @keyframes drift { 50% { transform: translate(10px, -10px) rotate(6deg); } }
+    .mao { width: 150px; margin: 0 auto 4px; animation: drift 5s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(255, 177, 94, 0.5)); }
+    @keyframes drift { 50% { transform: translate(8px, -10px) rotate(4deg); } }
     h1 {
       margin: 18px 0 8px;
       font-family: "Fraunces", Georgia, serif;
@@ -45,34 +45,45 @@
       margin-top: 28px;
       padding: 12px 24px;
       border-radius: 999px;
-      color: #120c2e;
+      color: #1a1240;
       font-weight: 600;
       text-decoration: none;
-      background: linear-gradient(100deg, #6fe7ff, #6aa8ff 30%, #a77bff 60%, #ff7ad9);
+      background: linear-gradient(100deg, #ffb15e, #ff7fa8 30%, #c279ff 62%, #55b6ff);
     }
-    a.btn:focus-visible { outline: 2px solid #6fe7ff; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .lys { animation: none; } }
+    a.btn:focus-visible { outline: 2px solid #55b6ff; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .mao { animation: none; } }
   </style>
 </head>
 <body>
   <main>
-    <svg class="lys" viewBox="-40 -48 80 84" aria-hidden="true">
-      <defs>
-        <radialGradient id="b" cx=".4" cy=".34" r=".72" fx=".3" fy=".24"><stop offset="0" stop-color="#fff" /><stop offset=".3" stop-color="#d4f8ff" /><stop offset=".6" stop-color="#8ec5ff" /><stop offset=".84" stop-color="#ad8cff" /><stop offset="1" stop-color="#ff8ad8" /></radialGradient>
-        <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe7ff" /><stop offset=".5" stop-color="#a77bff" /><stop offset="1" stop-color="#ff7ad9" /></linearGradient>
-      </defs>
-      <path d="M2 -24 L9 -46 L13 -22 Z" fill="#bff0ff" />
-      <circle r="26" fill="url(#b)" />
-      <path d="M-14 -22 q8 -10 20 -4 q-10 -2 -14 6 q-2 -4 -6 -2z M-22 -12 q2 -12 14 -14 q-8 6 -8 14z" fill="url(#m)" />
-      <!-- looking around, a little worried -->
-      <ellipse cx="-11" cy="3" rx="4" ry="5.2" fill="#1c1442" /><ellipse cx="7" cy="3" rx="4" ry="5.2" fill="#1c1442" />
-      <circle cx="-12.4" cy=".6" r="1.4" fill="#fff" /><circle cx="5.6" cy=".6" r="1.4" fill="#fff" />
-      <path d="M-16 -6 l6 2 M12 -6 l-6 2" stroke="#1c1442" stroke-width="1.6" stroke-linecap="round" />
-      <ellipse cx="-17" cy="12" rx="4" ry="2.2" fill="#ff7ad9" opacity=".45" /><ellipse cx="15" cy="12" rx="4" ry="2.2" fill="#ff7ad9" opacity=".45" />
-      <path d="M-5 14 q3 -2.5 6 0" stroke="#1c1442" stroke-width="1.6" fill="none" stroke-linecap="round" />
-    </svg>
-    <h1>Lys got <em>lost.</em></h1>
-    <p>This page doesn't exist, or it wandered off somewhere. Lys looked everywhere. Twice.</p>
+    <svg class="mao" viewBox="-50 -70 100 122" aria-hidden="true"><defs>
+  <linearGradient id="lhair" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="42">
+    <stop offset="0" stop-color="#ffc27a"/><stop offset=".46" stop-color="#ffa94d"/><stop offset=".72" stop-color="#7fb6ff"/><stop offset="1" stop-color="#3f86f5"/>
+  </linearGradient>
+  <linearGradient id="lfringe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffcb86"/><stop offset="1" stop-color="#ff9a3f"/>
+  </linearGradient>
+  <linearGradient id="llock" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="40">
+    <stop offset="0" stop-color="#ffb55c"/><stop offset=".62" stop-color="#ff9a3f"/><stop offset="1" stop-color="#5eb0ff"/>
+  </linearGradient>
+  <linearGradient id="liris" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a2fb8"/><stop offset=".55" stop-color="#4f8cff"/><stop offset="1" stop-color="#b5ecff"/>
+  </linearGradient>
+  <linearGradient id="lhat" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a42a8"/><stop offset="1" stop-color="#161a52"/>
+  </linearGradient>
+  <linearGradient id="lrobe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2f37a0"/><stop offset="1" stop-color="#161a52"/>
+  </linearGradient>
+  <radialGradient id="lskin" cx=".5" cy=".4" r=".7">
+    <stop offset="0" stop-color="#fff6ec"/><stop offset=".8" stop-color="#ffe9d8"/><stop offset="1" stop-color="#ffd7c0"/>
+  </radialGradient>
+  <radialGradient id="lglow">
+    <stop offset="0" stop-color="#ffa94d" stop-opacity=".5"/><stop offset=".55" stop-color="#9a7bff" stop-opacity=".2"/><stop offset="1" stop-color="#9a7bff" stop-opacity="0"/>
+  </radialGradient>
+</defs><circle class="mao-glow" cx="0" cy="-2" r="58" fill="url(#lglow)"/><g class="mao-wobble"><path d="M-35 -12 C-41 10 -39 30 -31 39 C-20 45 20 45 31 39 C39 30 41 10 35 -12 C31 -36 -31 -36 -35 -12Z" fill="url(#lhair)"/><path d="M-36 52 C-36 36 -20 31 0 31 C20 31 36 36 36 52Z" fill="url(#lrobe)"/><path d="M-9.5 31 L0 45 L9.5 31Z" fill="#fffaf2"/><path d="M-2 40 v8 M2 40 v8" stroke="#ff5cc8" stroke-width="1.4" stroke-linecap="round"/><path d="M-25 35 C-22 41 -21 47 -22 52 M25 35 C22 41 21 47 22 52" fill="none" stroke="#f0b94e" stroke-width="2.2" stroke-linecap="round"/><circle cx="-14" cy="44" r="2.6" fill="#ff5cc8"/><circle cx="15" cy="47" r="2" fill="#46e6a8"/><circle cx="-8" cy="49" r="1.5" fill="#55b6ff"/><circle cx="27" cy="41" r="1.5" fill="#ffa94d"/><rect x="-6" y="22" width="12" height="12" rx="4" fill="#ffdcc6"/><ellipse cx="0" cy="3" rx="27.5" ry="25.5" fill="url(#lskin)"/><g class="eyes"><ellipse cx="-11.5" cy="6" rx="6.6" ry="8.2" fill="url(#liris)"/><ellipse cx="-11.5" cy="5.2" rx="3.1" ry="4.5" fill="#1d1760"/><path d="M-18.9 3.4 C-17.5 -3 -5.5 -3 -4.1 3.4" fill="none" stroke="#241a52" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-13.8" cy="1.6" rx="2.3" ry="2.7" fill="#fff"/><circle cx="-8.7" cy="9.6" r="1.1" fill="#fff" opacity=".9"/><ellipse cx="11.5" cy="6" rx="6.6" ry="8.2" fill="url(#liris)"/><ellipse cx="11.5" cy="5.2" rx="3.1" ry="4.5" fill="#1d1760"/><path d="M4.1 3.4 C5.5 -3 17.5 -3 18.9 3.4" fill="none" stroke="#241a52" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="9.2" cy="1.6" rx="2.3" ry="2.7" fill="#fff"/><circle cx="14.3" cy="9.6" r="1.1" fill="#fff" opacity=".9"/></g><ellipse class="cheek" cx="-19" cy="15.5" rx="5" ry="3" fill="#ff6fa8" opacity=".42"/><ellipse class="cheek" cx="19" cy="15.5" rx="5" ry="3" fill="#ff6fa8" opacity=".42"/><path d="M-3.4 18.6 q3.4 3.2 6.8 0" stroke="#8a3d55" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-30 -6 C-31 -26 -17 -35 0 -35 C17 -35 31 -26 30 -6 C28 -13 25 -16 21 -17 L19 -2 L11 -16 L7 -1 L-1 -16 L-7 -2 L-13 -16 L-20 -2 L-22 -17 C-26 -15 -29 -11 -30 -6Z" fill="url(#lfringe)"/><path d="M-30 -8 C-37 8 -39 24 -35 42 C-29 38 -26 26 -26 12 C-25 3 -27 -4 -30 -8Z" fill="url(#llock)"/><path d="M30 -8 C37 8 39 24 35 42 C29 38 26 26 26 12 C25 3 27 -4 30 -8Z" fill="url(#llock)"/><g class="mao-hat"><ellipse cx="0" cy="-23" rx="47" ry="11.5" fill="url(#lhat)"/><path d="M-46 -23 C-30 -14 30 -14 46 -23" fill="none" stroke="#f0b94e" stroke-width="1.6" opacity=".9"/><path d="M-26 -25 C-24 -44 -12 -56 3 -64 C11 -68 24 -64 22 -57 C16 -58 11 -55 14 -50 C22 -42 26 -34 27 -25 C14 -19 -13 -19 -26 -25Z" fill="url(#lhat)"/><path d="M-26.4 -27 C-12 -21 12 -21 27 -27 L26.6 -32 C12 -26 -12 -26 -26 -32Z" fill="#f0b94e"/><path d="M-19 -26 q-11 -9 -10 2 q1 8 10 -2z M-19 -26 q9 -10 10 1 q-1 8 -10 -1z" fill="#161a52" stroke="#f0b94e" stroke-width="1"/><circle cx="-19" cy="-26" r="2.3" fill="#ff5cc8"/><circle cx="-6" cy="-45" r="1.9" fill="#ff5cc8"/><circle cx="10" cy="-39" r="1.5" fill="#46e6a8"/><circle cx="-13" cy="-36" r="1.3" fill="#55b6ff"/><circle cx="5" cy="-54" r="1.1" fill="#ffa94d"/><g transform="translate(33 -26)"><path d="M-3 -3 q-1 -7 1.4 -7 q1.6 2 .4 7z M1 -3 q1 -7 3.2 -6 q.6 3 -1.6 6z" fill="#fff"/><ellipse cx="0" cy="0" rx="4.4" ry="3.8" fill="#fff"/><circle cx="-1.4" cy="-.4" r=".6" fill="#241a52"/><circle cx="1.6" cy="-.4" r=".6" fill="#241a52"/></g></g></g></svg>
+    <h1>Mao got <em>lost.</em></h1>
+    <p>This page doesn't exist, or it wandered off somewhere. Mao looked everywhere. Twice. She checked under the hat.</p>
     <a class="btn" href="/">Take me home</a>
   </main>
 </body>

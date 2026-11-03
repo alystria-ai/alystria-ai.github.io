@@ -1,4 +1,4 @@
-/* Alystria · a small page with a resident character */
+/* Alystria · a small page with a resident witch */
 (() => {
   "use strict";
 
@@ -22,6 +22,8 @@
     github: "https://github.com/alystria-ai",
     discord: "https://discord.gg/p4pxQhAvJ",
     chess: "https://chessbuddy.live",
+    mao: "https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog",
+    cyberpunk: "https://www.nexusmods.com/cyberpunk2077/mods/35436",
   };
 
   // Calls `fn(visible)` whenever `el` scrolls in or out of view.
@@ -102,12 +104,12 @@
     links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  /* ── The mane: iridescent strands that flow and part around the cursor ── */
+  /* ── The mane: strands in Mao's hair colours that flow and part around the cursor ── */
   {
     const canvas = $("#mane");
     const hero = canvas.parentElement;
     const ctx = canvas.getContext("2d");
-    const PALETTE = [[111, 231, 255], [106, 168, 255], [167, 123, 255], [255, 122, 217]];
+    const PALETTE = [[255, 177, 94], [255, 110, 190], [170, 130, 255], [85, 182, 255], [70, 230, 168]];
     const strands = [];
     const mouse = { x: -9999, y: -9999, pull: 0 };
     let w = 0, h = 0, rect = { left: 0, top: 0 };
@@ -230,11 +232,11 @@
     Motion.onChange(update);
   }
 
-  /* ── Lys: follows you, perches on headings, sleeps, remembers, can be thrown ── */
-  const Lys = (() => {
-    const el = $("#lys");
+  /* ── Mao: follows you, perches on headings, sleeps, remembers, can be thrown ── */
+  const Mao = (() => {
+    const el = $("#mao");
     const bubble = $("#bubble");
-    const said = $("#lysSaid");
+    const said = $("#maoSaid");
     const eyes = $(".eyes", el);
     const psst = $("#psst");
     if (finePointer) psst.hidden = false; // on touch screens the greeting says it instead
@@ -242,7 +244,7 @@
     let x = 0, y = 0, vx = 0, vy = 0;
     let mode = "float"; // float | drag | thrown
     let rot = 0, squash = 0, spin = 0;
-    let dropped = null; // still mode: where Lys was put down
+    let dropped = null; // still mode: where Mao was put down
     let hardThrow = false;
     let sleeping = false, dizzyUntil = 0;
     let lastInput = performance.now();
@@ -250,24 +252,25 @@
     let running = false, lastTick = 0;
     let bubbleUntil = 0, bubbleW = 0, bubbleH = 0, lastSpoke = 0, lastLine = "";
 
-    // Lys remembers you (only in this browser)
+    // Mao remembers you (only in this browser)
     const visits = (parseInt(store.get("alystria.visits"), 10) || 0) + 1;
     store.set("alystria.visits", String(visits));
     let throws = parseInt(store.get("alystria.throws"), 10) || 0;
 
     const LINES = {
       click: [
-        "hi! I'm Lys.",
-        "I live on this page. The rent is very reasonable.",
+        "hi! I'm Mao. apprentice witch. mostly apprentice.",
+        "I live on this page. the rent is very reasonable.",
         "you can throw me, you know. I won't mind. much.",
         "everything here is made by one person. and me. I help.",
         "most of it is free, and the code is open.",
-        "the real characters can hear you. I can only read.",
-        "my mane matches the logo. on purpose.",
+        "the real me lives in Chrome. she can hear you. I can only read.",
+        "my hair matches the logo. on purpose.",
         "I'm watching your cursor. it's a very nice cursor.",
+        "psst. that hat is load bearing.",
       ],
       grab: ["hey!", "where are we going?", "wheee", "up we go!"],
-      dizzy: ["whoa… the room is spinning.", "everything is purple now.", "ok. ok. I'm fine.", "do that again and I'm telling."],
+      dizzy: ["whoa… the room is spinning.", "my hat! where is my hat? oh. it's on.", "ok. ok. I'm fine.", "do that again and I'm telling."],
       soft: ["again!", "nice landing, if I say so myself.", "thanks for the ride."],
       wake: ["oh! you're back.", "I wasn't asleep. I was resting my eyes.", "mm? hi."],
     };
@@ -346,7 +349,7 @@
       let line;
       do line = pick(LINES.click); while (line === lastLine);
       say(line, 3400, true);
-      said.textContent = "Lys says: " + line; // announced only when asked for
+      said.textContent = "Mao says: " + line; // announced only when asked for
       if (mode === "float" && !Motion.still) vy -= 5; // a little hop
       hidePsst();
     }
@@ -421,8 +424,8 @@
       if (talking) {
         if (now > bubbleUntil) bubble.classList.remove("show");
         const left = clamp(x - bubbleW / 2, 12, innerWidth - bubbleW - 12);
-        const below = y - 60 - bubbleH < 70;
-        const top = below ? y + 44 : y - 58 - bubbleH;
+        const below = y - 84 - bubbleH < 70;
+        const top = below ? y + 56 : y - 82 - bubbleH;
         bubble.classList.toggle("below", below);
         bubble.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
         bubble.style.setProperty("--tail", clamp(x - left, 18, bubbleW - 18).toFixed(1) + "px");
@@ -537,7 +540,7 @@
       el.addEventListener("pointerleave", () => setHappy(600));
     }
 
-    /* anything the visitor does keeps Lys awake */
+    /* anything the visitor does keeps Mao awake */
     addEventListener("pointermove", (e) => {
       pointer.x = e.clientX; pointer.y = e.clientY; pointer.t = performance.now();
       wake();
@@ -563,7 +566,7 @@
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         awaySince = performance.now();
-        document.title = "Lys misses you · Alystria";
+        document.title = "Mao misses you · Alystria";
       } else {
         document.title = title;
         if (performance.now() - awaySince > 5000) {
@@ -573,7 +576,7 @@
       }
     });
 
-    // remarks when hovering things Lys has opinions about
+    // remarks when hovering things Mao has opinions about
     if (finePointer) {
       const heardAt = new WeakMap();
       for (const t of $$("[data-hover-say]")) {
@@ -610,7 +613,7 @@
     setTimeout(() => {
       el.classList.add("ready");
       say(visits > 1 ? `you came back! that's visit #${visits}. I remembered.`
-        : finePointer ? "hi! I'm Lys. welcome to Alystria." : "hi! I'm Lys. you can drag me around.", 4200, true);
+        : finePointer ? "hi! I'm Mao. welcome to Alystria." : "hi! I'm Mao. you can drag me around.", 4200, true);
     }, 900);
     setTimeout(hidePsst, 16000);
 
@@ -619,170 +622,75 @@
     };
   })();
 
-  /* ── Game scene: a companion by the fire ── */
+  /* ── Browser demo: Mao comments on a pretend recipe page ── */
   {
-    const stage = $(".stage-game");
-    const sub = $("#gameSub");
-    const who = $("b", sub), text = $("span", sub);
+    const stage = $("#maoStage");
+    const says = $("#maoSaysText");
+    const demo = $("#maoDemo");
     const SCRIPT = [
-      ["YOU", "Think they'll follow us?"],
-      ["MIRA", "Let them. I've been wanting a rematch."],
-      ["MIRA", "You went left when I said right, by the way."],
-      ["YOU", "…I was flanking."],
-      ["MIRA", "Sure you were."],
-      ["MIRA", "Nice sword. Where'd you find it?"],
-      ["YOU", "A chest."],
-      ["MIRA", "Mm-hm. A chest that belonged to someone."],
+      "ooh, a recipe! save me one. a small one.",
+      "psst. the dough has to chill overnight. I checked.",
+      "you've been on this tab for 30 minutes. water break?",
+      "this site has 14 cookie banners. I counted. I'm angry.",
+      "want me to read the ingredients out loud?",
+      "reminder set: take the cookies out. don't make me knock on the screen.",
     ];
-    let i = 0, active = false, visible = false, timer = 0;
+    let i = 0, active = false, visible = false, timer = 0, blinkTimer = 0;
+    const face = $(".mao-demo svg");
+
     function next() {
       if (!active) return;
-      const [speaker, line] = SCRIPT[i++ % SCRIPT.length];
-      who.textContent = speaker;
+      const line = SCRIPT[i++ % SCRIPT.length];
       let n = 0;
+      demo.classList.add("happy");
       (function type() {
-        text.textContent = line.slice(0, ++n);
-        timer = n < line.length ? setTimeout(type, 32) : setTimeout(next, 2300);
+        says.textContent = line.slice(0, ++n);
+        if (n < line.length) { timer = setTimeout(type, 28); return; }
+        setTimeout(() => demo.classList.remove("happy"), 600);
+        timer = setTimeout(next, 3200);
       })();
+    }
+    function blink() {
+      if (!active) return;
+      face.classList.add("blink");
+      setTimeout(() => face.classList.remove("blink"), 130);
+      blinkTimer = setTimeout(blink, rand(2200, 5200));
     }
     function update() {
       const on = visible && !Motion.still;
-      stage.classList.toggle("paused", !visible);
+      stage.classList.toggle("demo-paused", !on);
       if (on === active) return;
       active = on;
       clearTimeout(timer);
-      if (on) next();
-      else if (!text.textContent) { who.textContent = SCRIPT[1][0]; text.textContent = SCRIPT[1][1]; }
+      clearTimeout(blinkTimer);
+      if (on) { next(); blinkTimer = setTimeout(blink, 1800); }
+      else if (!says.textContent) says.textContent = SCRIPT[0];
     }
     whenVisible(stage, (v) => { visible = v; update(); });
     Motion.onChange(update);
     update();
   }
 
-  /* ── Chess scene: a coach with opinions ── */
-  {
-    const boardEl = $("#board");
-    const stage = boardEl.closest(".stage");
-    const says = $("#coachSays");
-    const face = $(".coach-face");
-    const TEXT = "︎"; // render glyphs as text, never emoji
-    const GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
-    const START = [
-      "rnbqkbnr", "pppppppp", "........", "........",
-      "........", "........", "PPPPPPPP", "RNBQKBNR",
-    ];
-    const MOVES = [
-      ["e2", "e4", "e4. Bold. The centre is yours."],
-      ["e7", "e5", "They match you. Fair enough."],
-      ["g1", "f3", "Knight out, eyeing e5."],
-      ["b8", "c6", "Defended. How polite."],
-      ["f1", "c4", "Bishop on c4. Staring at f7."],
-      ["g8", "f6", "Two Knights. Brave of them."],
-      ["f3", "g5", "Ooh. Going after f7 already?"],
-      ["d7", "d5", "Good reply. They hit back."],
-      ["e4", "d5", "Take it. Free pawn, for now."],
-      ["f6", "d5", "Hm. That knight looks loose…"],
-      ["g5", "f7", "The Fried Liver! I'm so proud."],
-    ];
-    const idx = (sq) => (8 - Number(sq[1])) * 8 + (sq.charCodeAt(0) - 97);
-    const squares = [];
-    let state = [];
-
-    for (let i = 0; i < 64; i++) {
-      const d = document.createElement("div");
-      d.className = "sq" + (((i >> 3) + (i & 7)) % 2 ? " d" : "");
-      boardEl.appendChild(d);
-      squares.push(d);
-    }
-
-    function paint(i) {
-      const c = state[i];
-      squares[i].textContent = "";
-      if (c === ".") return null;
-      const s = document.createElement("span");
-      s.className = c === c.toUpperCase() ? "w" : "b";
-      s.textContent = GLYPH[c.toLowerCase()] + TEXT;
-      squares[i].appendChild(s);
-      return s;
-    }
-
-    function reset() {
-      state = START.join("").split("");
-      squares.forEach((sq, i) => { sq.classList.remove("hl"); paint(i); });
-    }
-
-    function move(a, b) {
-      state[b] = state[a];
-      state[a] = ".";
-      paint(a);
-      const piece = paint(b);
-      squares.forEach((sq) => sq.classList.remove("hl"));
-      squares[a].classList.add("hl");
-      squares[b].classList.add("hl");
-      if (!piece || Motion.still) return;
-      // slide from the old square: each square is 100% of the piece's own box
-      const dx = (a & 7) - (b & 7), dy = (a >> 3) - (b >> 3);
-      piece.style.transform = `translate(${dx * 100}%, ${dy * 100}%)`;
-      piece.classList.add("moving");
-      piece.getBoundingClientRect();
-      requestAnimationFrame(() => (piece.style.transform = ""));
-    }
-
-    let m = 0, active = false, visible = false, timer = 0;
-    function step() {
-      if (!active) return;
-      if (m === MOVES.length) {
-        timer = setTimeout(() => {
-          reset();
-          m = 0;
-          says.textContent = "Again? I'll act surprised.";
-          timer = setTimeout(step, 2400);
-        }, 3600);
-        return;
-      }
-      const [from, to, comment] = MOVES[m++];
-      move(idx(from), idx(to));
-      says.textContent = comment;
-      face.classList.remove("nod");
-      void face.offsetWidth;
-      face.classList.add("nod");
-      timer = setTimeout(step, 2500);
-    }
-    function update() {
-      const on = visible && !Motion.still;
-      stage.classList.toggle("paused", !visible);
-      if (on === active) return;
-      active = on;
-      clearTimeout(timer);
-      if (on) timer = setTimeout(step, 900);
-    }
-
-    reset();
-    whenVisible(boardEl, (v) => { visible = v; update(); });
-    Motion.onChange(update);
-  }
-
-  /* ── Desktop scene: pause the walk while off screen ── */
-  whenVisible($(".stage-desk"), (v) => $(".stage-desk").classList.toggle("paused", !v));
-
-  /* ── Chat with Lys (scripted, and honest about it) ── */
+  /* ── Chat with Mao (scripted, and honest about it) ── */
   {
     const log = $("#log");
     const form = $("#sayForm");
     const input = $("#sayInput");
     const a = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
     const REPLIES = [
-      [/\bwho\b|your name|what are you\b/, "I'm Lys, the little character who lives on this page. Alystria makes characters like me, only much, much smarter."],
+      [/\bwho\b|your name|what are you\b/, "I'm Mao, an apprentice witch. This is only a tiny scripted me. The real one lives in your browser and she's much, much smarter."],
       [/\b(free|cost|costs|price|pay|paid|money)\b/, `Almost everything is released for free, and the code is open. If you'd like to help keep it that way, there's a ${a(LINKS.patreon, "Patreon")}.`],
-      [/\b(watch|video|videos|youtube|demo|demos)\b/, `The demos and devlogs live on ${a(LINKS.youtube, "YouTube")}. My favourite is the one with the chess coaches.`],
+      [/\b(watch|video|videos|youtube|demo|demos)\b/, `The demos and devlogs live on ${a(LINKS.youtube, "YouTube")}. My favourite is the one with the witch. (It me.)`],
       [/\b(code|github|open ?source|source|repo|repos)\b/, `It's all on ${a(LINKS.github, "GitHub")}. Read it, fork it, build your own characters.`],
       [/\b(discord|community|server|chat with)\b/, `Come hang out on ${a(LINKS.discord, "Discord")}. Bring snacks.`],
       [/\b(patreon|support|donate)\b/, `That's very kind. ${a(LINKS.patreon, "Patreon")} is the place. Watching and sharing helps a lot too.`],
       [/\b(local|locally|offline|privacy|private|internet)\b/, "A lot of it can run entirely on your own PC. No account, no key, no internet."],
+      [/\b(mao|witch|chrome|extension|browser)\b/, `The real Mao is a free ${a(LINKS.mao, "Chrome extension")}. She sits in the corner of any page, reads along with you and talks by voice or text.`],
+      [/\b(cyberpunk|night city|nexus|panam|johnny|2077)\b/, `The ${a(LINKS.cyberpunk, "Cyberpunk 2077 mod")} lets you talk to the game's characters out loud and hear them answer in their own voices. It can run fully on your own PC.`],
       [/\bchess\b/, `${a(LINKS.chess, "Chessbuddy")} is a chess game you can talk through. The coaches explain the why behind every move.`],
-      [/\b(pet|pets|desktop)\b/, "The desktop pets walk your taskbar, climb your windows and chase your cursor. I'm their cousin."],
+      [/\b(pet|pets|desktop)\b/, "The desktop pets walk your taskbar, climb your windows and chase your cursor. We're related. Distantly. They don't wear hats."],
       [/\b(game|games|mod|mods|companion|companions|npc|npcs)\b/, "The game mods let you talk to characters by voice or text. They travel with you, fight beside you and comment on your loot. A bit like me, but braver."],
-      [/what (do|does) (you|alystria|they) (do|make|build)|\b(make|makes|making|build|builds|projects?)\b/, "Companions for games you already play, chess coaches you can talk to, and tiny creatures that live on your desktop. They listen, answer out loud and remember you."],
+      [/what (do|does) (you|alystria|they) (do|make|build)|\b(make|makes|making|build|builds|projects?)\b/, "A witch for your browser (that's the real me), companions for games like Cyberpunk 2077, and chess coaches you can talk to. They listen, answer out loud and remember you."],
       [/\b(throw|thrown|dizzy|grab)\b/, "You can, you know. Just grab me and let go. I'll only complain a little."],
       [/\b(cute|love|adorable|sweet)\b/, "stop it. (don't stop.)"],
       [/\b(thanks|thank you|thx|ty)\b/, "anytime ✦"],
@@ -790,9 +698,9 @@
       [/\b(hi|hello|hey|hiya|yo|sup)\b/, "hi!! ✦ ask me what Alystria makes, or whether it's free."],
     ];
     const FALLBACK = [
-      "I'm only a tiny scripted character, so that one went right over my horn. Try asking what Alystria makes?",
+      "I'm only a tiny scripted character, so that one went right over my hat. Try asking what Alystria makes?",
       "hmm, I don't know that one. The real characters would, though.",
-      "I'm better at being thrown than at answering that. Ask me about the games, the chess or the pets?",
+      "I'm better at being thrown than at answering that. Ask me about the browser witch, the games or the chess?",
     ];
 
     function add(from, html, typing = false) {
@@ -804,7 +712,7 @@
       } else {
         const who = document.createElement("span");
         who.className = "sr";
-        who.textContent = from === "you" ? "You: " : "Lys: ";
+        who.textContent = from === "you" ? "You: " : "Mao: ";
         const body = document.createElement("span");
         if (from === "you") body.textContent = html;
         else body.innerHTML = html;
@@ -835,16 +743,16 @@
       if (q === undefined) { busy = false; return; }
       busy = true;
       add("you", q);
-      const typing = add("lys", "", true);
+      const typing = add("mao", "", true);
       setTimeout(() => {
         typing.remove();
-        add("lys", reply(q));
-        Lys.hop();
+        add("mao", reply(q));
+        Mao.hop();
         drain();
       }, rand(650, 1150));
     }
 
-    add("lys", "hey. ask me anything. (well. a few things.)");
+    add("mao", "hey! ask me anything. (well. a few things.)");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       send(input.value);

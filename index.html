@@ -4,24 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Alystria: AI characters with presence</title>
-  <meta name="description" content="Alystria is a one-person studio making AI characters that listen, answer in their own voice and remember you: companions for games, chess coaches you can talk to, and pets that live on your desktop. Free and open." />
+  <meta name="description" content="Alystria is a one-person studio making AI characters that listen, answer in their own voice and remember you: a witch who lives in your browser, companions for the games you play and chess coaches you can talk to. Free and open." />
   <link rel="canonical" href="https://alystria-ai.github.io/" />
-  <meta name="theme-color" content="#0a1230" />
+  <meta name="theme-color" content="#0b0d36" />
   <meta name="color-scheme" content="dark" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Alystria" />
   <meta property="og:url" content="https://alystria-ai.github.io/" />
   <meta property="og:title" content="Alystria: AI characters with presence" />
-  <meta property="og:description" content="Companions for the games you play, chess coaches you can talk to, and little creatures that live on your desktop. Released free, built in the open." />
+  <meta property="og:description" content="Mao, a witch who lives in your browser. Companions for the games you play and chess coaches you can talk to. Released free, built in the open." />
   <meta property="og:image" content="https://alystria-ai.github.io/assets/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Alystria: AI characters with presence, with Lys the little mascot saying hi" />
+  <meta property="og:image:alt" content="Alystria: AI characters with presence, with Mao the apprentice witch saying hi" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@AlystriaAi" />
 
-  <link rel="icon" type="image/svg+xml" href="assets/lys.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/mao.svg" />
   <link rel="icon" type="image/png" href="assets/favicon.png" sizes="64x64" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
@@ -54,6 +54,7 @@
   <a class="skip" href="#worlds">Skip to content</a>
 
   <!-- ░░ Sky: stars and drifting clouds behind everything ░░ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="splat" viewBox="-14 -14 140 140"><path d="M96.9 55.7 Q84.1 61.8 88.6 70.2 Q79.4 72.8 83.1 85.9 Q68.4 77.2 74.1 106.4 Q60.0 85.1 50.7 97.5 Q46.2 84.1 35.6 89.5 Q36.9 76.2 16.7 81.5 Q32.5 65.0 0.9 70.1 Q30.1 57.1 4.1 44.2 Q30.7 44.3 13.6 25.2 Q38.8 36.9 32.0 5.5 Q50.0 30.8 51.0 22.1 Q57.7 28.7 70.4 -0.0 Q67.7 32.4 91.4 22.1 Q81.1 40.4 108.7 27.9 Q81.3 48.7 96.9 55.7Z"/><circle cx="117.2" cy="86.3" r="4.8"/><circle cx="48.2" cy="118.4" r="3.4"/><circle cx="123.8" cy="40.4" r="2.8"/><circle cx="57.4" cy="119.0" r="2.6"/><circle cx="74.6" cy="-5.0" r="4.1"/></symbol></defs></svg>
   <div class="sky" aria-hidden="true">
     <div class="stars" id="stars"></div>
     <div class="cloud c1"></div>
@@ -83,6 +84,10 @@
     <!-- ░░ Hero ░░ -->
     <section class="hero" aria-labelledby="hero-title">
       <canvas id="mane" class="mane" aria-hidden="true"></canvas>
+      <span class="splat s1" aria-hidden="true"><svg viewBox="-14 -14 140 140" aria-hidden="true"><use href="#splat" fill="currentColor" /></svg></span>
+      <span class="splat s2" aria-hidden="true"><svg viewBox="-14 -14 140 140" aria-hidden="true"><use href="#splat" fill="currentColor" /></svg></span>
+      <span class="splat s3" aria-hidden="true"><svg viewBox="-14 -14 140 140" aria-hidden="true"><use href="#splat" fill="currentColor" /></svg></span>
+      <span class="splat s4" aria-hidden="true"><svg viewBox="-14 -14 140 140" aria-hidden="true"><use href="#splat" fill="currentColor" /></svg></span>
       <div class="hero-inner">
         <p class="eyebrow rise" style="--i: 0">an independent studio of one</p>
         <div class="rise" style="--i: 1"><h1 id="hero-title" class="wordmark" data-perch>Alystria</h1></div>
@@ -90,7 +95,7 @@
         <p class="lede rise" style="--i: 3">
           Companions that listen, answer in their own voice, remember you and notice
           what is happening around them. They live inside the games you already play,
-          across a chessboard, and on your desktop. Released free, built in the open.
+          across a chessboard, and in the corner of your browser. Released free, built in the open.
         </p>
         <div class="cta rise" style="--i: 4">
           <a class="btn primary" href="#worlds">Meet them</a>
@@ -101,14 +106,14 @@
         </div>
       </div>
       <a class="scroll-cue" href="#worlds" aria-label="Scroll to content"><span></span></a>
-      <p class="psst" id="psst" aria-hidden="true" hidden>psst. that's Lys. go on, pick Lys up.</p>
+      <p class="psst" id="psst" aria-hidden="true" hidden>psst. that's Mao. go on, pick her up.</p>
     </section>
 
     <!-- ░░ Verbs marquee ░░ -->
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <span>they listen</span><i>✦</i><span>they answer in their own voice</span><i>✦</i><span>they remember you</span><i>✦</i><span>they look at you when you talk</span><i>✦</i><span>they fight beside you</span><i>✦</i><span>they have opinions about your openings</span><i>✦</i><span>they climb your windows</span><i>✦</i><span>they get dizzy if you throw them</span><i>✦</i>
-        <span>they listen</span><i>✦</i><span>they answer in their own voice</span><i>✦</i><span>they remember you</span><i>✦</i><span>they look at you when you talk</span><i>✦</i><span>they fight beside you</span><i>✦</i><span>they have opinions about your openings</span><i>✦</i><span>they climb your windows</span><i>✦</i><span>they get dizzy if you throw them</span><i>✦</i>
+        <span>they listen</span><i>✦</i><span>they answer in their own voice</span><i>✦</i><span>they remember you</span><i>✦</i><span>they look at you when you talk</span><i>✦</i><span>they fight beside you</span><i>✦</i><span>they have opinions about your openings</span><i>✦</i><span>she sits in the corner of your tabs</span><i>✦</i><span>she gets dizzy if you throw her</span><i>✦</i>
+        <span>they listen</span><i>✦</i><span>they answer in their own voice</span><i>✦</i><span>they remember you</span><i>✦</i><span>they look at you when you talk</span><i>✦</i><span>they fight beside you</span><i>✦</i><span>they have opinions about your openings</span><i>✦</i><span>she sits in the corner of your tabs</span><i>✦</i><span>she gets dizzy if you throw her</span><i>✦</i>
       </div>
     </div>
 
@@ -121,95 +126,99 @@
       </div>
 
       <div class="worlds">
-        <!-- Game companion vignette -->
-        <article class="world reveal" style="--i: 0" data-hover-say="Mira is braver than me. but I'm cuter.">
-          <div class="stage stage-game" aria-hidden="true">
-            <svg class="land" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#1c2b5c" />
-                  <stop offset=".62" stop-color="#6a4f8f" />
-                  <stop offset="1" stop-color="#e3a08f" />
-                </linearGradient>
-                <radialGradient id="fire" cx=".5" cy=".5" r=".5">
-                  <stop offset="0" stop-color="#ffd59a" stop-opacity=".9" />
-                  <stop offset="1" stop-color="#ff7a59" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <rect width="400" height="240" fill="url(#dusk)" />
-              <g class="scene-stars" fill="#fff">
-                <circle cx="40" cy="30" r="1" /><circle cx="96" cy="58" r=".8" /><circle cx="150" cy="22" r="1.1" />
-                <circle cx="214" cy="48" r=".8" /><circle cx="252" cy="18" r="1" /><circle cx="342" cy="40" r=".9" />
-                <circle cx="378" cy="70" r=".8" /><circle cx="120" cy="88" r=".7" />
-              </g>
-              <circle cx="300" cy="118" r="20" fill="#ffe2c4" opacity=".55" />
-              <path class="ridge far" d="M-20 150 L50 112 L92 138 L150 92 L205 140 L262 104 L320 140 L372 110 L420 128 V240 H-20Z" fill="#33295a" />
-              <path class="ridge mid" d="M-20 176 L70 146 L130 168 L190 140 L250 170 L320 150 L420 172 V240 H-20Z" fill="#1d1a3f" />
-              <path d="M0 200 Q100 186 200 196 T400 192 V240 H0Z" fill="#0f1029" />
-              <g fill="#0f1029">
-                <path d="M40 200 l10 -34 l10 34z M58 202 l8 -26 l8 26z" />
-                <path d="M330 196 l11 -38 l11 38z M350 198 l8 -27 l8 27z" />
-              </g>
-              <circle class="glow" cx="200" cy="200" r="46" fill="url(#fire)" />
-              <path class="flame" d="M200 206 q-9 -10 0 -24 q9 14 0 24z" fill="#ffc46b" />
-              <g class="embers" fill="#ffc46b">
-                <circle cx="198" cy="186" r="1.2" /><circle cx="204" cy="190" r="1" /><circle cx="201" cy="184" r=".9" />
-              </g>
-              <!-- two figures by the fire -->
-              <g fill="#0b0b20">
-                <path d="M160 206 q0 -24 9 -28 a7 7 0 1 1 6 0 q9 4 9 28z" />
-                <path class="mira" d="M222 206 q0 -22 8 -26 a7 7 0 1 1 6 0 q8 4 8 26z" />
-                <path d="M244 184 l10 -16" stroke="#0b0b20" stroke-width="2.5" />
-              </g>
-            </svg>
-            <div class="subtitle" id="gameSub"><b></b><span></span></div>
-          </div>
+        <!-- Mao, in the browser -->
+        <article class="world reveal" data-hover-say="that's my house. the hat is load bearing.">
+          <a class="frame" href="https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog" target="_blank" rel="noopener" aria-label="Mao, the AI companion for Chrome: open the Chrome Web Store page">
+            <span class="shot" id="maoStage">
+              <span class="browser" aria-hidden="true">
+                <span class="bar"><i></i><i></i><i></i><span class="url">cozycookie.club/recipes/chocolate-chip</span></span>
+                <span class="page">
+                  <small>Cozy Cookie Club</small>
+                  <h4>The softest chocolate chip cookies</h4>
+                  <span class="ln" style="width: 46%"></span><span class="ln" style="width: 38%"></span><span class="ln" style="width: 42%"></span>
+                  <span class="cookie"></span>
+                  <span class="mao-says" id="maoSays"><b>Mao</b><span id="maoSaysText"></span></span>
+                  <span class="mao-demo" id="maoDemo"><svg viewBox="-50 -70 100 122" aria-hidden="true"><defs>
+  <linearGradient id="dhair" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="42">
+    <stop offset="0" stop-color="#ffc27a"/><stop offset=".46" stop-color="#ffa94d"/><stop offset=".72" stop-color="#7fb6ff"/><stop offset="1" stop-color="#3f86f5"/>
+  </linearGradient>
+  <linearGradient id="dfringe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffcb86"/><stop offset="1" stop-color="#ff9a3f"/>
+  </linearGradient>
+  <linearGradient id="dlock" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="40">
+    <stop offset="0" stop-color="#ffb55c"/><stop offset=".62" stop-color="#ff9a3f"/><stop offset="1" stop-color="#5eb0ff"/>
+  </linearGradient>
+  <linearGradient id="diris" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a2fb8"/><stop offset=".55" stop-color="#4f8cff"/><stop offset="1" stop-color="#b5ecff"/>
+  </linearGradient>
+  <linearGradient id="dhat" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a42a8"/><stop offset="1" stop-color="#161a52"/>
+  </linearGradient>
+  <linearGradient id="drobe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2f37a0"/><stop offset="1" stop-color="#161a52"/>
+  </linearGradient>
+  <radialGradient id="dskin" cx=".5" cy=".4" r=".7">
+    <stop offset="0" stop-color="#fff6ec"/><stop offset=".8" stop-color="#ffe9d8"/><stop offset="1" stop-color="#ffd7c0"/>
+  </radialGradient>
+  <radialGradient id="dglow">
+    <stop offset="0" stop-color="#ffa94d" stop-opacity=".5"/><stop offset=".55" stop-color="#9a7bff" stop-opacity=".2"/><stop offset="1" stop-color="#9a7bff" stop-opacity="0"/>
+  </radialGradient>
+</defs><circle class="mao-glow" cx="0" cy="-2" r="58" fill="url(#dglow)"/><g class="mao-wobble"><path d="M-35 -12 C-41 10 -39 30 -31 39 C-20 45 20 45 31 39 C39 30 41 10 35 -12 C31 -36 -31 -36 -35 -12Z" fill="url(#dhair)"/><path d="M-36 52 C-36 36 -20 31 0 31 C20 31 36 36 36 52Z" fill="url(#drobe)"/><path d="M-9.5 31 L0 45 L9.5 31Z" fill="#fffaf2"/><path d="M-2 40 v8 M2 40 v8" stroke="#ff5cc8" stroke-width="1.4" stroke-linecap="round"/><path d="M-25 35 C-22 41 -21 47 -22 52 M25 35 C22 41 21 47 22 52" fill="none" stroke="#f0b94e" stroke-width="2.2" stroke-linecap="round"/><circle cx="-14" cy="44" r="2.6" fill="#ff5cc8"/><circle cx="15" cy="47" r="2" fill="#46e6a8"/><circle cx="-8" cy="49" r="1.5" fill="#55b6ff"/><circle cx="27" cy="41" r="1.5" fill="#ffa94d"/><rect x="-6" y="22" width="12" height="12" rx="4" fill="#ffdcc6"/><ellipse cx="0" cy="3" rx="27.5" ry="25.5" fill="url(#dskin)"/><g class="eyes"><g class="eye-open"><ellipse cx="-11.5" cy="6" rx="6.6" ry="8.2" fill="url(#diris)"/><ellipse cx="-11.5" cy="5.2" rx="3.1" ry="4.5" fill="#1d1760"/><path d="M-18.9 3.4 C-17.5 -3 -5.5 -3 -4.1 3.4" fill="none" stroke="#241a52" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-13.8" cy="1.6" rx="2.3" ry="2.7" fill="#fff"/><circle cx="-8.7" cy="9.6" r="1.1" fill="#fff" opacity=".9"/><ellipse cx="11.5" cy="6" rx="6.6" ry="8.2" fill="url(#diris)"/><ellipse cx="11.5" cy="5.2" rx="3.1" ry="4.5" fill="#1d1760"/><path d="M4.1 3.4 C5.5 -3 17.5 -3 18.9 3.4" fill="none" stroke="#241a52" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="9.2" cy="1.6" rx="2.3" ry="2.7" fill="#fff"/><circle cx="14.3" cy="9.6" r="1.1" fill="#fff" opacity=".9"/></g><g class="eye-shut" fill="none" stroke="#241a52" stroke-width="2.4" stroke-linecap="round"><path d="M-18 8 q6.5 5.5 13 0"/><path d="M5 8 q6.5 5.5 13 0"/></g><g class="eye-dizzy" fill="none" stroke="#241a52" stroke-width="1.8" stroke-linecap="round"><path d="M-11.5 5 m-5 0 a5 5 0 1 1 5 5 a3.2 3.2 0 1 1 -3 -3.2 a1.5 1.5 0 1 1 1.5 1.5"/><path d="M11.5 5 m-5 0 a5 5 0 1 1 5 5 a3.2 3.2 0 1 1 -3 -3.2 a1.5 1.5 0 1 1 1.5 1.5"/></g></g><ellipse class="cheek" cx="-19" cy="15.5" rx="5" ry="3" fill="#ff6fa8" opacity=".42"/><ellipse class="cheek" cx="19" cy="15.5" rx="5" ry="3" fill="#ff6fa8" opacity=".42"/><g class="mouth"><path d="M-3.4 18.6 q3.4 3.2 6.8 0" stroke="#8a3d55" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g class="mouth-happy"><path d="M-5.4 17.4 q5.4 8 10.8 0z" fill="#8b2f4a"/><path d="M-2.6 20.8 q2.6 -2 5.2 0 q-2.6 1.8 -5.2 0z" fill="#ff8fa6"/></g><path d="M-30 -6 C-31 -26 -17 -35 0 -35 C17 -35 31 -26 30 -6 C28 -13 25 -16 21 -17 L19 -2 L11 -16 L7 -1 L-1 -16 L-7 -2 L-13 -16 L-20 -2 L-22 -17 C-26 -15 -29 -11 -30 -6Z" fill="url(#dfringe)"/><path d="M-30 -8 C-37 8 -39 24 -35 42 C-29 38 -26 26 -26 12 C-25 3 -27 -4 -30 -8Z" fill="url(#dlock)"/><path d="M30 -8 C37 8 39 24 35 42 C29 38 26 26 26 12 C25 3 27 -4 30 -8Z" fill="url(#dlock)"/><g class="mao-hat"><ellipse cx="0" cy="-23" rx="47" ry="11.5" fill="url(#dhat)"/><path d="M-46 -23 C-30 -14 30 -14 46 -23" fill="none" stroke="#f0b94e" stroke-width="1.6" opacity=".9"/><path d="M-26 -25 C-24 -44 -12 -56 3 -64 C11 -68 24 -64 22 -57 C16 -58 11 -55 14 -50 C22 -42 26 -34 27 -25 C14 -19 -13 -19 -26 -25Z" fill="url(#dhat)"/><path d="M-26.4 -27 C-12 -21 12 -21 27 -27 L26.6 -32 C12 -26 -12 -26 -26 -32Z" fill="#f0b94e"/><path d="M-19 -26 q-11 -9 -10 2 q1 8 10 -2z M-19 -26 q9 -10 10 1 q-1 8 -10 -1z" fill="#161a52" stroke="#f0b94e" stroke-width="1"/><circle cx="-19" cy="-26" r="2.3" fill="#ff5cc8"/><circle cx="-6" cy="-45" r="1.9" fill="#ff5cc8"/><circle cx="10" cy="-39" r="1.5" fill="#46e6a8"/><circle cx="-13" cy="-36" r="1.3" fill="#55b6ff"/><circle cx="5" cy="-54" r="1.1" fill="#ffa94d"/><g transform="translate(33 -26)"><path d="M-3 -3 q-1 -7 1.4 -7 q1.6 2 .4 7z M1 -3 q1 -7 3.2 -6 q.6 3 -1.6 6z" fill="#fff"/><ellipse cx="0" cy="0" rx="4.4" ry="3.8" fill="#fff"/><circle cx="-1.4" cy="-.4" r=".6" fill="#241a52"/><circle cx="1.6" cy="-.4" r=".6" fill="#241a52"/></g></g><g class="spark" fill="#fff4c4"><path d="M38 -44 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M-40 -8 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" fill="#55b6ff"/></g></g></svg></span>
+                </span>
+              </span>
+              <span class="stamp">Free Chrome extension</span>
+            </span>
+          </a>
           <div class="world-copy">
-            <h3>In the worlds you already play</h3>
-            <p>Mods that give game characters a mind of their own. They talk back by voice or text, travel with you, fight at your side, comment on the loot and remember what you told them last week.</p>
-            <a class="more" href="https://github.com/alystria-ai/AI-Companion-Mod-For-Blood-of-Dawnwalker" target="_blank" rel="noopener">See a companion mod <span aria-hidden="true">→</span></a>
+            <span class="num">i.</span>
+            <h3>A witch in <em>your browser</em></h3>
+            <p>Mao is an apprentice witch who sits in the corner of any page. She knows what you are reading, talks with you by voice or text, remembers you, keeps your reminders and has a lot to say when you open YouTube again.</p>
+            <ul class="tags"><li>Free</li><li>Chrome and Edge</li><li>Private by default</li><li>Code on GitHub</li></ul>
+            <div class="world-links">
+              <a class="btn primary" href="https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog" target="_blank" rel="noopener">Add Mao to Chrome</a>
+              <a class="more" href="https://github.com/alystria-ai/mao-companion" target="_blank" rel="noopener">Read the code <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
 
-        <!-- Chess coach vignette -->
-        <article class="world reveal" style="--i: 1" data-hover-say="I tried chess once. I ate the knight.">
-          <div class="stage stage-chess" aria-hidden="true">
-            <div class="board" id="board"></div>
-            <div class="coach">
-              <div class="coach-face"><span></span><span></span></div>
-              <p class="coach-says" id="coachSays">Your move.</p>
-            </div>
-          </div>
+        <!-- Cyberpunk mod -->
+        <article class="world reveal" data-hover-say="Night City has opinions. I have snacks.">
+          <a class="frame" href="https://github.com/alystria-ai/ai-npc-cyberpunk-mod" target="_blank" rel="noopener" aria-label="AI NPC Cyberpunk Mod: open the project on GitHub">
+            <span class="shot">
+              <img src="https://i.ytimg.com/vi/7hoYG5tmZ98/maxresdefault.jpg" alt="Panam Palmer in Night City speaking to the player, with her reply in the subtitles" width="1280" height="720" loading="lazy" decoding="async" />
+              <span class="stamp">Cyberpunk 2077 mod</span>
+            </span>
+          </a>
           <div class="world-copy">
-            <h3>Across the board</h3>
-            <p>A chess game you can talk through. Coaches watch the position, explain the why behind a move, and have strong opinions about your openings.</p>
-            <a class="more" href="https://chessbuddy.live" target="_blank" rel="noopener">Play a game <span aria-hidden="true">→</span></a>
+            <span class="num">ii.</span>
+            <h3>Night City <em>talks back</em></h3>
+            <p>Speak to Cyberpunk 2077's characters in your own voice and hear them answer in theirs. Panam, Johnny, the ripperdoc on the corner. They walk beside you, sit down with you and remember what you said. It runs fully on your own PC, or on a free cloud key.</p>
+            <ul class="tags"><li>Free</li><li>Runs fully local</li><li>16 languages</li><li>Code on GitHub</li></ul>
+            <div class="world-links">
+              <a class="btn primary" href="https://www.nexusmods.com/cyberpunk2077/mods/35436" target="_blank" rel="noopener">Get it on Nexus Mods</a>
+              <a class="more" href="https://github.com/alystria-ai/ai-npc-cyberpunk-mod" target="_blank" rel="noopener">Read the code <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="aside">Also made: <a href="https://github.com/alystria-ai/AI-Companion-Mod-For-Blood-of-Dawnwalker" target="_blank" rel="noopener">a companion mod for The Blood of Dawnwalker</a>.</p>
           </div>
         </article>
 
-        <!-- Desktop pet vignette -->
-        <article class="world reveal" style="--i: 2" data-hover-say="that's my cousin! we don't talk much.">
-          <div class="stage stage-desk" aria-hidden="true">
-            <div class="win w1"><i></i><i></i><i></i></div>
-            <div class="win w2"><i></i><i></i><i></i></div>
-            <div class="taskbar"><b></b><b></b><b></b><b></b><span class="clock">16:00</span></div>
-            <div class="critter">
-              <div class="critter-bubble">water break?</div>
-              <svg viewBox="0 0 40 36" width="34" height="31">
-                <path d="M8 10 L11 1 L16 8 M24 8 L29 1 L32 10" fill="#ffb3e6" stroke="#ffb3e6" stroke-linejoin="round" stroke-width="2" />
-                <ellipse cx="20" cy="21" rx="15" ry="12.5" fill="#ffd6f2" />
-                <circle cx="15" cy="20" r="2.2" fill="#24163f" />
-                <circle cx="25" cy="20" r="2.2" fill="#24163f" />
-                <ellipse cx="11" cy="25" rx="2.6" ry="1.5" fill="#ff8fcf" opacity=".7" />
-                <ellipse cx="29" cy="25" rx="2.6" ry="1.5" fill="#ff8fcf" opacity=".7" />
-                <path d="M18 25 q2 2 4 0" stroke="#24163f" stroke-width="1.4" fill="none" stroke-linecap="round" />
-              </svg>
-            </div>
-          </div>
+        <!-- Chess coaches -->
+        <article class="world reveal" data-hover-say="I tried chess once. I ate the knight.">
+          <a class="frame" href="https://chessbuddy.live" target="_blank" rel="noopener" aria-label="Chess coaches you can talk to: play a game on chessbuddy.live">
+            <span class="shot">
+              <img src="https://i.ytimg.com/vi/cvCYvvUymWw/maxresdefault.jpg" alt="A chess game beside a coach who watches the position and answers in a spoken voice" width="1280" height="720" loading="lazy" decoding="async" />
+              <span class="stamp">Chess coaches</span>
+            </span>
+          </a>
           <div class="world-copy">
-            <h3>On your desktop</h3>
-            <p>Small creatures that walk your taskbar, climb your windows, chase your cursor and hold real spoken conversations. Very well behaved. Mostly.</p>
-            <a class="more" href="https://github.com/alystria-ai/AI-Desktop-Pet" target="_blank" rel="noopener">Adopt one <span aria-hidden="true">→</span></a>
+            <span class="num">iii.</span>
+            <h3>Across <em>the board</em></h3>
+            <p>A chess game you can talk through. Coaches watch the position, explain the why behind a move and have strong opinions about your openings.</p>
+            <ul class="tags"><li>Free to play</li><li>Spoken replies</li><li>Opinions included</li></ul>
+            <div class="world-links">
+              <a class="btn primary" href="https://chessbuddy.live" target="_blank" rel="noopener">Play a game</a>
+              <a class="more" href="https://www.youtube.com/watch?v=cvCYvvUymWw" target="_blank" rel="noopener">Watch it in action <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
       </div>
@@ -223,17 +232,17 @@
         <p class="sub">Demos and devlogs from the channel, where you can see them listen, answer and get things wrong in their own charming ways.</p>
       </div>
       <div class="videos">
-        <a class="video feature reveal" style="--i: 0" href="https://www.youtube.com/watch?v=K1X4xf-1i_8" target="_blank" rel="noopener" data-hover-say="companions who talk back. and fight. mostly fight.">
+        <a class="video feature reveal" style="--i: 0" href="https://youtu.be/oaXhaltrh7Q" target="_blank" rel="noopener" data-hover-say="that's me! in the corner! I'm famous.">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/oaXhaltrh7Q/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
+          <span class="vmeta"><small>newest · browser companion</small><b>An AI witch now lives in my browser</b><span class="vdesc">Meet Mao: she reads the page with you, talks by voice, sets your reminders and comments on how long you have been on YouTube.</span></span>
+        </a>
+        <a class="video reveal" style="--i: 1" href="https://youtu.be/iR0lOYfrFx8" target="_blank" rel="noopener" data-hover-say="the install guide. I read it twice.">
+          <span class="thumb"><img src="https://i.ytimg.com/vi/iR0lOYfrFx8/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
+          <span class="vmeta"><small>cyberpunk mod</small><b>Install guide and best settings</b></span>
+        </a>
+        <a class="video reveal" style="--i: 2" href="https://www.youtube.com/watch?v=K1X4xf-1i_8" target="_blank" rel="noopener" data-hover-say="companions who talk back. and fight. mostly fight.">
           <span class="thumb"><img src="https://i.ytimg.com/vi/K1X4xf-1i_8/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>game companions</small><b>An AI companion mod for The Blood of Dawnwalker</b><span class="vdesc">Companions who follow you, fight beside you and talk back by voice or text, with lip sync, expressions and group conversations.</span></span>
-        </a>
-        <a class="video reveal" style="--i: 1" href="https://www.youtube.com/watch?v=px4uvyvp_8s" target="_blank" rel="noopener" data-hover-say="the horde battles get loud. I watch from behind the couch.">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/px4uvyvp_8s/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>game companions · v0.5</small><b>Horde battles, first-person POV and more</b></span>
-        </a>
-        <a class="video reveal" style="--i: 2" href="https://www.youtube.com/watch?v=cvCYvvUymWw" target="_blank" rel="noopener" data-hover-say="the coaches are very patient. unlike me.">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/cvCYvvUymWw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>chess coaches</small><b>AI chess coaches that actually understand your game</b></span>
+          <span class="vmeta"><small>game companions</small><b>An AI companion mod for The Blood of Dawnwalker</b></span>
         </a>
         <a class="video reveal" style="--i: 3" href="https://www.youtube.com/watch?v=eLBwrMCXCeE" target="_blank" rel="noopener" data-hover-say="family video! I'm not in it. rude.">
           <span class="thumb"><img src="https://i.ytimg.com/vi/eLBwrMCXCeE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
@@ -276,10 +285,10 @@
     <section id="hello" class="section" data-say="oh! you want to talk?">
       <div class="section-head reveal">
         <p class="kicker">04 · Say hello</p>
-        <h2 data-perch>Talk to Lys.</h2>
-        <p class="sub">Lys is only a tiny scripted character. The real ones are much better listeners.</p>
+        <h2 data-perch>Talk to Mao.</h2>
+        <p class="sub">Here Mao is only a tiny scripted version of herself. The real one, and her friends, are much better listeners.</p>
       </div>
-      <div class="chat reveal" role="region" aria-label="Chat with Lys" data-perch data-perch-top>
+      <div class="chat reveal" role="region" aria-label="Chat with Mao" data-perch data-perch-top>
         <ol class="log" id="log" role="log" aria-live="polite"></ol>
         <div class="chips" id="chips">
           <button type="button">Who are you?</button>
@@ -288,8 +297,8 @@
           <button type="button">Where can I watch?</button>
         </div>
         <form class="say" id="sayForm" autocomplete="off">
-          <label class="sr" for="sayInput">Message Lys</label>
-          <input id="sayInput" type="text" maxlength="160" placeholder="Say something to Lys…" />
+          <label class="sr" for="sayInput">Message Mao</label>
+          <input id="sayInput" type="text" maxlength="160" placeholder="Say something to Mao…" />
           <button type="submit" aria-label="Send">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V6M6 11.5 12 5.5l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
@@ -308,7 +317,7 @@
       <a class="reveal" style="--i: 1" href="https://www.patreon.com/cw/AlystriaAI" target="_blank" rel="noopener" data-hover-say="this keeps the lights on. and me.">
         <b>Patreon</b><span>support the work</span>
       </a>
-      <a class="reveal" style="--i: 2" href="https://github.com/alystria-ai" target="_blank" rel="noopener" data-hover-say="my source code is in here somewhere.">
+      <a class="reveal" style="--i: 2" href="https://github.com/alystria-ai" target="_blank" rel="noopener" data-hover-say="my source code is in here somewhere. be gentle.">
         <b>GitHub</b><span>read the code</span>
       </a>
       <a class="reveal" style="--i: 3" href="https://discord.gg/p4pxQhAvJ" target="_blank" rel="noopener" data-hover-say="bring snacks.">
@@ -324,63 +333,38 @@
     <p class="fine">© <span id="year">2026</span> Alystria · made by one person and a few characters</p>
   </footer>
 
-  <!-- ░░ Lys, the resident character ░░ -->
+  <!-- ░░ Mao, the resident character ░░ -->
   <div class="bubble" id="bubble" aria-hidden="true"></div>
-  <p class="sr" id="lysSaid" role="status" aria-live="polite"></p>
-  <div class="lys" id="lys" role="button" tabindex="0" aria-label="Lys, the site's little character. Press Enter to hear what Lys says.">
-    <svg class="lys-body" viewBox="-40 -48 80 84" width="80" height="84" aria-hidden="true">
-      <defs>
-        <radialGradient id="lysBody" cx=".4" cy=".34" r=".72" fx=".3" fy=".24">
-          <stop offset="0" stop-color="#ffffff" />
-          <stop offset=".3" stop-color="#d4f8ff" />
-          <stop offset=".6" stop-color="#8ec5ff" />
-          <stop offset=".84" stop-color="#ad8cff" />
-          <stop offset="1" stop-color="#ff8ad8" />
-        </radialGradient>
-        <linearGradient id="lysHorn" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stop-color="#f6f0ff" />
-          <stop offset="1" stop-color="#9fe9ff" />
-        </linearGradient>
-        <linearGradient id="lysMane" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#6fe7ff" />
-          <stop offset=".5" stop-color="#a77bff" />
-          <stop offset="1" stop-color="#ff7ad9" />
-        </linearGradient>
-        <radialGradient id="lysGlow">
-          <stop offset="0" stop-color="#6fe7ff" stop-opacity=".55" />
-          <stop offset=".55" stop-color="#a77bff" stop-opacity=".22" />
-          <stop offset="1" stop-color="#a77bff" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <circle class="lys-glow" r="40" fill="url(#lysGlow)" />
-      <g class="lys-wobble">
-        <path class="horn" d="M2 -24 L9 -46 L13 -22 Z" fill="url(#lysHorn)" />
-        <path d="M4.5 -32 l6 -1.5 M6 -38 l4.6 -1.2" stroke="#9fd7ff" stroke-width="1.2" stroke-linecap="round" />
-        <circle r="26" fill="url(#lysBody)" />
-        <path class="tuft" d="M-14 -22 q8 -10 20 -4 q-10 -2 -14 6 q-2 -4 -6 -2z M-22 -12 q2 -12 14 -14 q-8 6 -8 14z" fill="url(#lysMane)" />
-        <g class="eyes">
-          <g class="eye-open">
-            <ellipse cx="-9" cy="2" rx="4.2" ry="5.4" fill="#1c1442" />
-            <ellipse cx="9" cy="2" rx="4.2" ry="5.4" fill="#1c1442" />
-            <circle cx="-7.4" cy="-0.6" r="1.5" fill="#fff" />
-            <circle cx="10.6" cy="-0.6" r="1.5" fill="#fff" />
-          </g>
-          <g class="eye-shut" fill="none" stroke="#1c1442" stroke-width="2" stroke-linecap="round">
-            <path d="M-13 3 q4 3.5 8 0" /><path d="M5 3 q4 3.5 8 0" />
-          </g>
-          <g class="eye-dizzy" fill="none" stroke="#1c1442" stroke-width="1.6" stroke-linecap="round">
-            <path d="M-9 2 m-4 0 a4 4 0 1 1 4 4 a2.6 2.6 0 1 1 -2.4 -2.6 a1.2 1.2 0 1 1 1.2 1.2" />
-            <path d="M9 2 m-4 0 a4 4 0 1 1 4 4 a2.6 2.6 0 1 1 -2.4 -2.6 a1.2 1.2 0 1 1 1.2 1.2" />
-          </g>
-        </g>
-        <ellipse class="cheek" cx="-16" cy="11" rx="4" ry="2.2" fill="#ff7ad9" opacity=".45" />
-        <ellipse class="cheek" cx="16" cy="11" rx="4" ry="2.2" fill="#ff7ad9" opacity=".45" />
-        <path class="mouth" d="M-3 11 q3 3 6 0" stroke="#1c1442" stroke-width="1.6" fill="none" stroke-linecap="round" />
-        <path class="mouth-happy" d="M-4.5 10 q4.5 6.5 9 0z" fill="#1c1442" />
-      </g>
-    </svg>
+  <p class="sr" id="maoSaid" role="status" aria-live="polite"></p>
+  <div class="mao" id="mao" role="button" tabindex="0" aria-label="Mao, the site's little witch. Press Enter to hear what Mao says.">
+    <svg class="mao-body" viewBox="-50 -70 100 122" width="100" height="122" aria-hidden="true"><defs>
+  <linearGradient id="mmhair" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="42">
+    <stop offset="0" stop-color="#ffc27a"/><stop offset=".46" stop-color="#ffa94d"/><stop offset=".72" stop-color="#7fb6ff"/><stop offset="1" stop-color="#3f86f5"/>
+  </linearGradient>
+  <linearGradient id="mmfringe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffcb86"/><stop offset="1" stop-color="#ff9a3f"/>
+  </linearGradient>
+  <linearGradient id="mmlock" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="40">
+    <stop offset="0" stop-color="#ffb55c"/><stop offset=".62" stop-color="#ff9a3f"/><stop offset="1" stop-color="#5eb0ff"/>
+  </linearGradient>
+  <linearGradient id="mmiris" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a2fb8"/><stop offset=".55" stop-color="#4f8cff"/><stop offset="1" stop-color="#b5ecff"/>
+  </linearGradient>
+  <linearGradient id="mmhat" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a42a8"/><stop offset="1" stop-color="#161a52"/>
+  </linearGradient>
+  <linearGradient id="mmrobe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2f37a0"/><stop offset="1" stop-color="#161a52"/>
+  </linearGradient>
+  <radialGradient id="mmskin" cx=".5" cy=".4" r=".7">
+    <stop offset="0" stop-color="#fff6ec"/><stop offset=".8" stop-color="#ffe9d8"/><stop offset="1" stop-color="#ffd7c0"/>
+  </radialGradient>
+  <radialGradient id="mmglow">
+    <stop offset="0" stop-color="#ffa94d" stop-opacity=".5"/><stop offset=".55" stop-color="#9a7bff" stop-opacity=".2"/><stop offset="1" stop-color="#9a7bff" stop-opacity="0"/>
+  </radialGradient>
+</defs><circle class="mao-glow" cx="0" cy="-2" r="58" fill="url(#mmglow)"/><g class="mao-wobble"><path d="M-35 -12 C-41 10 -39 30 -31 39 C-20 45 20 45 31 39 C39 30 41 10 35 -12 C31 -36 -31 -36 -35 -12Z" fill="url(#mmhair)"/><path d="M-36 52 C-36 36 -20 31 0 31 C20 31 36 36 36 52Z" fill="url(#mmrobe)"/><path d="M-9.5 31 L0 45 L9.5 31Z" fill="#fffaf2"/><path d="M-2 40 v8 M2 40 v8" stroke="#ff5cc8" stroke-width="1.4" stroke-linecap="round"/><path d="M-25 35 C-22 41 -21 47 -22 52 M25 35 C22 41 21 47 22 52" fill="none" stroke="#f0b94e" stroke-width="2.2" stroke-linecap="round"/><circle cx="-14" cy="44" r="2.6" fill="#ff5cc8"/><circle cx="15" cy="47" r="2" fill="#46e6a8"/><circle cx="-8" cy="49" r="1.5" fill="#55b6ff"/><circle cx="27" cy="41" r="1.5" fill="#ffa94d"/><rect x="-6" y="22" width="12" height="12" rx="4" fill="#ffdcc6"/><ellipse cx="0" cy="3" rx="27.5" ry="25.5" fill="url(#mmskin)"/><g class="eyes"><g class="eye-open"><ellipse cx="-11.5" cy="6" rx="6.6" ry="8.2" fill="url(#mmiris)"/><ellipse cx="-11.5" cy="5.2" rx="3.1" ry="4.5" fill="#1d1760"/><path d="M-18.9 3.4 C-17.5 -3 -5.5 -3 -4.1 3.4" fill="none" stroke="#241a52" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-13.8" cy="1.6" rx="2.3" ry="2.7" fill="#fff"/><circle cx="-8.7" cy="9.6" r="1.1" fill="#fff" opacity=".9"/><ellipse cx="11.5" cy="6" rx="6.6" ry="8.2" fill="url(#mmiris)"/><ellipse cx="11.5" cy="5.2" rx="3.1" ry="4.5" fill="#1d1760"/><path d="M4.1 3.4 C5.5 -3 17.5 -3 18.9 3.4" fill="none" stroke="#241a52" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="9.2" cy="1.6" rx="2.3" ry="2.7" fill="#fff"/><circle cx="14.3" cy="9.6" r="1.1" fill="#fff" opacity=".9"/></g><g class="eye-shut" fill="none" stroke="#241a52" stroke-width="2.4" stroke-linecap="round"><path d="M-18 8 q6.5 5.5 13 0"/><path d="M5 8 q6.5 5.5 13 0"/></g><g class="eye-dizzy" fill="none" stroke="#241a52" stroke-width="1.8" stroke-linecap="round"><path d="M-11.5 5 m-5 0 a5 5 0 1 1 5 5 a3.2 3.2 0 1 1 -3 -3.2 a1.5 1.5 0 1 1 1.5 1.5"/><path d="M11.5 5 m-5 0 a5 5 0 1 1 5 5 a3.2 3.2 0 1 1 -3 -3.2 a1.5 1.5 0 1 1 1.5 1.5"/></g></g><ellipse class="cheek" cx="-19" cy="15.5" rx="5" ry="3" fill="#ff6fa8" opacity=".42"/><ellipse class="cheek" cx="19" cy="15.5" rx="5" ry="3" fill="#ff6fa8" opacity=".42"/><g class="mouth"><path d="M-3.4 18.6 q3.4 3.2 6.8 0" stroke="#8a3d55" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g class="mouth-happy"><path d="M-5.4 17.4 q5.4 8 10.8 0z" fill="#8b2f4a"/><path d="M-2.6 20.8 q2.6 -2 5.2 0 q-2.6 1.8 -5.2 0z" fill="#ff8fa6"/></g><path d="M-30 -6 C-31 -26 -17 -35 0 -35 C17 -35 31 -26 30 -6 C28 -13 25 -16 21 -17 L19 -2 L11 -16 L7 -1 L-1 -16 L-7 -2 L-13 -16 L-20 -2 L-22 -17 C-26 -15 -29 -11 -30 -6Z" fill="url(#mmfringe)"/><path d="M-30 -8 C-37 8 -39 24 -35 42 C-29 38 -26 26 -26 12 C-25 3 -27 -4 -30 -8Z" fill="url(#mmlock)"/><path d="M30 -8 C37 8 39 24 35 42 C29 38 26 26 26 12 C25 3 27 -4 30 -8Z" fill="url(#mmlock)"/><g class="mao-hat"><ellipse cx="0" cy="-23" rx="47" ry="11.5" fill="url(#mmhat)"/><path d="M-46 -23 C-30 -14 30 -14 46 -23" fill="none" stroke="#f0b94e" stroke-width="1.6" opacity=".9"/><path d="M-26 -25 C-24 -44 -12 -56 3 -64 C11 -68 24 -64 22 -57 C16 -58 11 -55 14 -50 C22 -42 26 -34 27 -25 C14 -19 -13 -19 -26 -25Z" fill="url(#mmhat)"/><path d="M-26.4 -27 C-12 -21 12 -21 27 -27 L26.6 -32 C12 -26 -12 -26 -26 -32Z" fill="#f0b94e"/><path d="M-19 -26 q-11 -9 -10 2 q1 8 10 -2z M-19 -26 q9 -10 10 1 q-1 8 -10 -1z" fill="#161a52" stroke="#f0b94e" stroke-width="1"/><circle cx="-19" cy="-26" r="2.3" fill="#ff5cc8"/><circle cx="-6" cy="-45" r="1.9" fill="#ff5cc8"/><circle cx="10" cy="-39" r="1.5" fill="#46e6a8"/><circle cx="-13" cy="-36" r="1.3" fill="#55b6ff"/><circle cx="5" cy="-54" r="1.1" fill="#ffa94d"/><g transform="translate(33 -26)"><path d="M-3 -3 q-1 -7 1.4 -7 q1.6 2 .4 7z M1 -3 q1 -7 3.2 -6 q.6 3 -1.6 6z" fill="#fff"/><ellipse cx="0" cy="0" rx="4.4" ry="3.8" fill="#fff"/><circle cx="-1.4" cy="-.4" r=".6" fill="#241a52"/><circle cx="1.6" cy="-.4" r=".6" fill="#241a52"/></g></g><g class="spark" fill="#fff4c4"><path d="M38 -44 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M-40 -8 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" fill="#55b6ff"/></g></g></svg>
     <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
   </div>
-  <noscript><style>.lys, .chat, .motion-toggle, .psst { display: none; }</style><p class="noscript">Lys and the chat need JavaScript, but everything else is here.</p></noscript>
+  <noscript><style>.mao, .chat, .motion-toggle, .psst { display: none; }</style><p class="noscript">Mao and the chat need JavaScript, but everything else is here.</p></noscript>
 </body>
 </html>
