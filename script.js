@@ -20,7 +20,7 @@
     youtube: "https://www.youtube.com/@AlystriaAI",
     patreon: "https://www.patreon.com/cw/AlystriaAI",
     github: "https://github.com/alystria-ai",
-    discord: "https://discord.gg/p4pxQhAvJ",
+    discord: "https://discord.gg/MYHSUegND7",
     chess: "https://chessbuddy.live",
     mao: "https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog",
     cyberpunk: "https://www.nexusmods.com/cyberpunk2077/mods/35436",
