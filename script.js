@@ -24,6 +24,14 @@
     chess: "https://chessbuddy.live",
     mao: "https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog",
     cyberpunk: "https://www.nexusmods.com/cyberpunk2077/mods/35436",
+    docs: "https://ai-companions-cyberpunk-docs.pages.dev/",
+    toolkit: "https://www.nexusmods.com/cyberpunk2077/mods/39206",
+    medieval: "https://www.nexusmods.com/cyberpunk2077/mods/35950",
+    delamain: "https://www.nexusmods.com/cyberpunk2077/mods/39551",
+    skippy: "https://www.nexusmods.com/cyberpunk2077/mods/39260",
+    dawnwalker: "https://www.nexusmods.com/thebloodofdawnwalker/mods/622",
+    mounts: "https://www.nexusmods.com/thebloodofdawnwalker/mods/672",
+    nexus: "https://www.nexusmods.com/profile/AlystriaAI/mods",
   };
 
   // Calls `fn(visible)` whenever `el` scrolls in or out of view.
@@ -289,7 +297,7 @@
         "I live in this corner. the rent is very reasonable.",
         "you can throw me, you know. I won't mind. much.",
         "everything here is made by one person. and me. I help.",
-        "most of it is free, and the code is open.",
+        "everything here is free. yes, even me.",
         "the real me lives in Chrome. she can hear you. I can only read.",
         "my hair matches the logo. on purpose.",
         "I'm watching your cursor. it's a very nice cursor.",
@@ -769,6 +777,24 @@
     update();
   }
 
+  /* ── Videos: a thumbnail first, the YouTube player only once you press play ── */
+  $$("a.yt[data-yt]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = link.querySelector(".sr")?.textContent || "YouTube video";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.allowFullscreen = true;
+      const box = document.createElement("div");
+      box.className = "yt";
+      box.appendChild(frame);
+      link.replaceWith(box);
+      frame.focus();
+    });
+  });
+
   /* ── Chat with Mao (scripted, and honest about it) ── */
   {
     const log = $("#log");
@@ -777,18 +803,25 @@
     const a = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
     const REPLIES = [
       [/\bwho\b|your name|what are you\b/, "I'm Mao, an apprentice witch. This is only a tiny scripted me. The real one lives in your browser and she's much, much smarter."],
-      [/\b(free|cost|costs|price|pay|paid|money)\b/, `Almost everything is released for free, and the code is open. If you'd like to help keep it that way, there's a ${a(LINKS.patreon, "Patreon")}.`],
+      [/\b(free|cost|costs|price|pay|paid|money)\b/, `Everything is released for free. If you'd like to help keep it that way, there's a ${a(LINKS.patreon, "Patreon")}.`],
       [/\b(watch|video|videos|youtube|demo|demos)\b/, `The demos and devlogs live on ${a(LINKS.youtube, "YouTube")}. My favourite is the one with the witch. (It me.)`],
-      [/\b(code|github|open ?source|source|repo|repos)\b/, `It's all on ${a(LINKS.github, "GitHub")}. Read it, fork it, build your own characters.`],
+      [/\b(code|github|open ?source|source|repo|repos)\b/, `The projects themselves live on ${a(LINKS.nexus, "Nexus Mods")} and the Chrome Web Store, and you can say hi on ${a(LINKS.github, "GitHub")}.`],
+      [/\b(quest|quests|toolkit|journal)\b/, `In Night City your AI writes new jobs as you play. Want to make your own? The ${a(LINKS.toolkit, "Quest Creation ToolKit")} lets you build quests in a node graph and share them.`],
+      [/\b(medieval|knight|knights|castle)\b/, `${a(LINKS.medieval, "Medieval Night City")} turns everyone into knights, lords, monks and bards. I fit right in.`],
+      [/\b(delamain|taxi|cab)\b/, `${a(LINKS.delamain, "AI Delamain")} chats with you on every ride. Very polite. Slightly smug.`],
+      [/\b(skippy|gun|pistol)\b/, `${a(LINKS.skippy, "AI Skippy")} is a talking smart pistol with two personalities. Neither of them is calm.`],
+      [/\b(dawnwalker|coen|vampire|vampires)\b/, `In The Blood of Dawnwalker you can summon ${a(LINKS.dawnwalker, "companions who talk and fight")} beside you, and even ${a(LINKS.mounts, "ride wolves and bears")} who answer back.`],
+      [/\b(horse|mount|mounts|wolf|bear|ride|riding)\b/, `${a(LINKS.mounts, "Rideable Mount Companions")}: wolves, bears, boars and gargoyles you can ride and talk to. I asked for a broom. Nobody listened.`],
+      [/\b(docs|guide|install|setup|help)\b/, `The ${a(LINKS.docs, "guide for the Cyberpunk mod")} has the install, every setting and fixes. Or ask on ${a(LINKS.discord, "Discord")}.`],
       [/\b(discord|community|server|chat with)\b/, `Come hang out on ${a(LINKS.discord, "Discord")}. Bring snacks.`],
       [/\b(patreon|support|donate)\b/, `That's very kind. ${a(LINKS.patreon, "Patreon")} is the place. Watching and sharing helps a lot too.`],
       [/\b(local|locally|offline|privacy|private|internet)\b/, "A lot of it can run entirely on your own PC. No account, no key, no internet."],
       [/\b(mao|witch|chrome|extension|browser)\b/, `The real Mao is a free ${a(LINKS.mao, "Chrome extension")}. She sits in the corner of any page, reads along with you and talks by voice or text.`],
-      [/\b(cyberpunk|night city|nexus|panam|johnny|2077)\b/, `The ${a(LINKS.cyberpunk, "Cyberpunk 2077 mod")} lets you talk to the game's characters out loud and hear them answer in their own voices. It can run fully on your own PC.`],
+      [/\b(cyberpunk|night city|nexus|panam|johnny|judy|2077)\b/, `${a(LINKS.cyberpunk, "AI Companions")} lets you talk to Night City out loud and hear them answer in their own voices. They text you, write you quests, fall for each other and can move in. It runs fully on your own PC or on free cloud providers.`],
       [/\bchess\b/, `${a(LINKS.chess, "Chessbuddy")} is a chess game you can talk through. The coaches explain the why behind every move.`],
       [/\b(pet|pets|desktop)\b/, "The desktop pets walk your taskbar, climb your windows and chase your cursor. We're related. Distantly. They don't wear hats."],
       [/\b(game|games|mod|mods|companion|companions|npc|npcs)\b/, "The game mods let you talk to characters by voice or text. They travel with you, fight beside you and comment on your loot. A bit like me, but braver."],
-      [/what (do|does) (you|alystria|they) (do|make|build)|\b(make|makes|making|build|builds|projects?)\b/, "A witch for your browser (that's the real me), companions for games like Cyberpunk 2077, and chess coaches you can talk to. They listen, answer out loud and remember you."],
+      [/what (do|does) (you|alystria|they) (do|make|build)|\b(make|makes|making|build|builds|projects?)\b/, "AI companions for Cyberpunk 2077 and The Blood of Dawnwalker, a witch for your browser (that's the real me) and chess coaches you can talk to. They listen, answer out loud and remember you."],
       [/\b(throw|thrown|dizzy|grab)\b/, "You can, you know. Just grab me and let go. I'll only complain a little."],
       [/\b(cute|love|adorable|sweet)\b/, "stop it. (don't stop.)"],
       [/\b(thanks|thank you|thx|ty)\b/, "anytime ✦"],
