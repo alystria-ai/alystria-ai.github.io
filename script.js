@@ -806,7 +806,7 @@
       [/\b(free|cost|costs|price|pay|paid|money)\b/, `Everything is released for free. If you'd like to help keep it that way, there's a ${a(LINKS.patreon, "Patreon")}.`],
       [/\b(watch|video|videos|youtube|demo|demos)\b/, `The demos and devlogs live on ${a(LINKS.youtube, "YouTube")}. My favourite is the one with the witch. (It me.)`],
       [/\b(code|github|open ?source|source|repo|repos)\b/, `The projects themselves live on ${a(LINKS.nexus, "Nexus Mods")} and the Chrome Web Store, and you can say hi on ${a(LINKS.github, "GitHub")}.`],
-      [/\b(quest|quests|toolkit|journal)\b/, `In Night City your AI writes new jobs as you play. Want to make your own? The ${a(LINKS.toolkit, "Quest Creation ToolKit")} lets you build quests in a node graph and share them.`],
+      [/\b(quest|quests|toolkit|journal)\b/, `In Night City your AI writes new jobs as you play, and story packs like Evelyn Lives unfold over days. Want to make your own? The ${a(LINKS.toolkit, "Quest Creation ToolKit")} lets you build quests and whole stories, with an AI designer to help.`],
       [/\b(medieval|knight|knights|castle)\b/, `${a(LINKS.medieval, "Medieval Night City")} turns everyone into knights, lords, monks and bards. I fit right in.`],
       [/\b(delamain|taxi|cab)\b/, `${a(LINKS.delamain, "AI Delamain")} chats with you on every ride. Very polite. Slightly smug.`],
       [/\b(skippy|gun|pistol)\b/, `${a(LINKS.skippy, "AI Skippy")} is a talking smart pistol with two personalities. Neither of them is calm.`],
