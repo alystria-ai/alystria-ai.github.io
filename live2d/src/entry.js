@@ -30,7 +30,7 @@ export async function createMao(host, { width, height, state }) {
     backgroundAlpha: 0,
     antialias: true,
     autoDensity: true,
-    resolution: Math.min(2, Math.max(1.5, (devicePixelRatio || 1) * 1.25)),
+    resolution: Math.min(2, Math.max(1.1, devicePixelRatio || 1)),
     width,
     height,
     preference: "webgl",
@@ -98,6 +98,7 @@ export async function createMao(host, { width, height, state }) {
   };
 
   let last = performance.now();
+  let pace = 17;
   let t = 0;
   let sleepAmt = 0;
   let happyAmt = 0;
@@ -111,7 +112,11 @@ export async function createMao(host, { width, height, state }) {
   // same hook the engine applies gaze in: after motions, before physics, so the hat and hair swing with her head
   internal.updateFocus = () => {
     const now = performance.now();
-    const dt = Math.min(0.1, (now - last) / 1000);
+    // on a busy or slow computer she moves at 30 frames a second, which leaves the rest for the page
+    const gap = now - last;
+    if (gap < 500) pace += (gap - pace) * 0.03;
+    if (app.ticker.maxFPS === 60 && pace > 27) app.ticker.maxFPS = 30;
+    const dt = Math.min(0.1, gap / 1000);
     last = now;
     t += dt;
     const s = state();

@@ -41,7 +41,7 @@
   }
 
   // Browsers keep a page for ten minutes. If this copy is older than what is published, load the new one, once.
-  const VERSION = "20261223e";
+  const VERSION = "20261223f";
   if (location.protocol === "https:") {
     fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((v) => {
       v = v.trim();
@@ -69,7 +69,7 @@
           document.head.appendChild(s);
         });
       }
-      return import("./live2d/mao-live2d.js?v=20261223e");
+      return import("./live2d/mao-live2d.js?v=20261223f");
     })());
     return {
       available: webgl && !saveData,
