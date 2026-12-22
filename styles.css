@@ -302,9 +302,6 @@ dt { font-family: var(--display); font-size: 19px; color: #ffd98a; }
 .say .mic[aria-pressed="true"], .talk .row .mic[aria-pressed="true"] { background: var(--pink); color: #fff; }
 .voice .mute, .voice[aria-pressed="false"] .waves { display: none; }
 .voice[aria-pressed="false"] .mute { display: block; }
-.late-grid .note { max-width: none; }
-.note { margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: #3d4270; }
-.note button { padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; }
 .go, .way { display: block; min-height: 40px; margin-top: 10px; padding: 7px 14px; border: 0; border-radius: 12px; background: var(--navy); color: var(--cream); font-size: 14.5px; font-weight: 700; }
 .go:hover, .way:hover { background: #2a327a; }
 
@@ -313,7 +310,6 @@ dt { font-family: var(--display); font-size: 19px; color: #ffd98a; }
 .talk.open { transform: translate(-50%, 0); opacity: 1; }
 .talk.beside { left: auto; right: 176px; transform: translate(0, 30px); }
 .talk.beside.open { transform: none; }
-.talk.met .note { display: none; }
 .talk .way { margin: 0 0 10px; }
 .talk input { width: 100%; }
 

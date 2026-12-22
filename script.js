@@ -1001,7 +1001,7 @@
       [/\b(docs|guide|install|setup|help)\b/, `The ${a(LINKS.docs, "guide for the Cyberpunk mod")} has the install, every setting and fixes. Or ask on ${a(LINKS.discord, "Discord")}.`],
       [/\b(discord|community|server|chat with)\b/, `Come hang out on ${a(LINKS.discord, "Discord")}. Bring snacks.`],
       [/\b(patreon|support|donate)\b/, `That's very kind. ${a(LINKS.patreon, "Patreon")} is the place. Watching and sharing helps a lot too.`],
-      [/\b(local|locally|offline|privacy|private|internet)\b/, "A lot of it can run entirely on your own PC. No account, no key, no internet."],
+      [/\b(local|locally|offline|privacy|private|internet)\b/, "The mods can run entirely on your own PC. No account, no key, no internet."],
       [/\b(mao|witch|chrome|extension|browser)\b/, `The real Mao is a free ${a(LINKS.mao, "Chrome extension")}. She sits in the corner of any page, reads along with you and talks by voice or text.`],
       [/\b(cyberpunk|night city|nexus|panam|johnny|judy|2077)\b/, `${a(LINKS.cyberpunk, "AI Companions")} lets you talk to Night City out loud and hear them answer in their own voices. They text you, write you quests, fall for each other and can move in. It runs fully on your own PC or on free cloud providers.`],
       [/\bchess\b/, `${a(LINKS.chess, "Chessbuddy")} is a chess game you can talk through. The coaches explain the why behind every move.`],
@@ -1039,6 +1039,7 @@ What you know about this site:
 - For The Blood of Dawnwalker: AI NPC Companions System (summon characters, creatures and enemies who talk and fight beside you) and Rideable Mount Companions (wolves, bears, boars and gargoyles with voices).
 - The Mao extension for Chrome and Edge is you too, in the corner of any page: you know what is being read, talk, remember, keep reminders.
 - Chessbuddy at chessbuddy.live: chess with a coach who explains the why behind moves out loud.
+- Your answers in this chat come from free AI models online, through Kilo. If someone asks about privacy, say that honestly and tell them not to share private things.
 - Desktop pets are an experiment with only a video, nothing to download.
 - On this page people can throw you, pat your head, double click you for a spell, click the moon for night, and ask you to show them a place.
 
@@ -1201,7 +1202,6 @@ Rules:
 
     async function answer(q) {
       add("you", q);
-      dock.classList.add("met");
       Mao.wake();
       Voice.stop();
       const keep = (text) => {
@@ -1321,7 +1321,6 @@ Rules:
       Mao.wake();
       if (!busy) Mao.tell(met ? "you're back! where were we?" : "ask me anything. or tell me your name first.", true);
     });
-    if (met) dock.classList.add("met");
 
     for (const form of [dock, $("#sayForm")]) {
       const input = $("input", form);
@@ -1354,12 +1353,6 @@ Rules:
     });
     Voice.onChange((on) => $$(".voice").forEach((b) => { b.setAttribute("aria-pressed", String(on)); b.title = on ? "Mao speaks out loud" : "Mao is silent"; }));
     $$("#chips button").forEach((b) => b.addEventListener("click", () => send(b.textContent)));
-    $("#forget").addEventListener("click", () => {
-      past = [];
-      store.set("alystria.chat", "[]");
-      log.replaceChildren();
-      add("mao", "poof. all forgotten. hi, I'm Mao!");
-    });
     addEventListener("pagehide", () => Voice.stop());
 
     if (met) { for (const m of past.slice(-6)) add(m.role === "user" ? "you" : "mao", m.content); }
