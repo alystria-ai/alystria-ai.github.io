@@ -41,7 +41,7 @@
   }
 
   // Browsers keep a page for ten minutes. If this copy is older than what is published, load the new one, once.
-  const VERSION = "20261223f";
+  const VERSION = "20261223g";
   if (location.protocol === "https:") {
     fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((v) => {
       v = v.trim();
@@ -69,7 +69,7 @@
           document.head.appendChild(s);
         });
       }
-      return import("./live2d/mao-live2d.js?v=20261223f");
+      return import("./live2d/mao-live2d.js?v=20261223g");
     })());
     return {
       available: webgl && !saveData,
@@ -964,7 +964,7 @@
       [/\b(discord|community|server|chat with)\b/, `Come hang out on ${a(LINKS.discord, "Discord")}. Bring snacks.`],
       [/\b(patreon|support|donate)\b/, `That's very kind. ${a(LINKS.patreon, "Patreon")} is the place. Watching and sharing helps a lot too.`],
       [/\b(local|locally|offline|privacy|private|internet)\b/, "The mods can run entirely on your own PC. No account, no key, no internet."],
-      [/\b(mao|witch|chrome|extension|browser)\b/, `The real Mao is a free ${a(LINKS.mao, "Chrome extension")}. She sits in the corner of any page, reads along with you and talks by voice or text.`],
+      [/\b(witch|chrome|extension|browser)\b|\b(real|about|is|are|get|install) mao\b|who are you/, `The real Mao is a free ${a(LINKS.mao, "Chrome extension")}. She sits in the corner of any page, reads along with you and talks by voice or text.`],
       [/\b(cyberpunk|night city|nexus|panam|johnny|judy|2077)\b/, `${a(LINKS.cyberpunk, "AI Companions")} lets you talk to Night City out loud and hear them answer in their own voices. They text you, write you quests, fall for each other and can move in. It runs fully on your own PC or on free cloud providers.`],
       [/\bchess\b/, `${a(LINKS.chess, "Chessbuddy")} is a chess game you can talk through. The coaches explain the why behind every move.`],
       [/\b(pet|pets|desktop)\b/, "The desktop pets walk your taskbar, climb your windows and chase your cursor. We're related. Distantly. They don't wear hats."],
@@ -1019,7 +1019,7 @@ Rules:
     let past = [];
     try { past = JSON.parse(store.get("alystria.chat") || "[]").filter((m) => m && typeof m.content === "string" && /^(user|assistant)$/.test(m.role)).slice(-10); } catch (_) { past = []; }
     const met = past.length > 0;
-    let sent = 0, restUntil = 0, busy = false, stopNow = null;
+    let sent = 0, restUntil = 0, restKnown = false, toldRest = false, busy = false, stopNow = null;
     const queue = [];
 
     const LEWD = /\b(sex\w*|porn\w*|nude\w*|naked|nsfw|hentai|erotic\w*|horny|boobs?|penis|vagina|dick|cock|cum|blowjob|fetish\w*|rape\w*|strip for|undress\w*|n[i1]gg\w+|f[a4]gg?[o0]t\w*)\b/i;
@@ -1049,7 +1049,12 @@ Rules:
       if (!r.ok) {
         const why = await r.text().catch(() => "");
         const e = new Error("status " + r.status);
-        if (r.status === 429 && /free models/i.test(why)) e.rest = Math.max(300, parseInt(r.headers.get("Retry-After"), 10) || 0);
+        // the free allowance of this internet connection is used up: other models would say the same
+        if (r.status === 429 && /free models|PROMOTION_MODEL_LIMIT/i.test(why)) {
+          const told = parseInt(r.headers.get("Retry-After"), 10) || 0;
+          e.rest = Math.max(300, told);
+          e.known = told > 0;
+        }
         throw e;
       }
       const reader = r.body.getReader(), dec = new TextDecoder();
@@ -1098,7 +1103,7 @@ Rules:
               alive--;
               if (over || (winner && winner !== run)) return;
               if (winner === run) { if (run.text.length > 12) end(ok, run.text); else end(fail, e); return; }
-              if (e.rest) { restUntil = Date.now() + e.rest * 1000; end(fail, e); return; }
+              if (e.rest) { restUntil = Date.now() + e.rest * 1000; restKnown = e.known; end(fail, e); return; }
               if (next < MODELS.length) start();
               else if (!alive) end(fail, e);
             });
@@ -1137,10 +1142,16 @@ Rules:
     // answer from the prepared lines
     function prepared(q) {
       const low = q.toLowerCase();
-      for (const [re, r] of REPLIES) if (re.test(low)) return r;
+      const hit = REPLIES.find(([re]) => re.test(low));
       const minutes = Math.ceil((restUntil - Date.now()) / 60000);
-      if (minutes > 0) return `I've used up my free magic for now. I can really talk again in about ${minutes} minutes. until then, ask me about the mods and I'll do my best.`;
-      return pick(FALLBACK);
+      if (minutes > 0) {
+        const when = restKnown ? `in about ${minutes} minute${minutes === 1 ? "" : "s"}` : "later";
+        const first = !toldRest;
+        toldRest = true;
+        if (!hit) return `my free magic is used up on your internet connection, so I can't think up a real answer to that. try me again ${when}? I still know plenty about the mods.`;
+        return (first ? `(my free magic is used up for now, so this is from my notes.) ` : "") + hit[1];
+      }
+      return hit ? hit[1] : pick(FALLBACK);
     }
 
     function goTo(id) {
