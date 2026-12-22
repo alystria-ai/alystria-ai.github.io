@@ -40,6 +40,17 @@
     new IntersectionObserver(([e]) => fn(e.isIntersecting), options).observe(el);
   }
 
+  // Browsers keep a page for ten minutes. If this copy is older than what is published, load the new one, once.
+  const VERSION = "20261223e";
+  if (location.protocol === "https:") {
+    fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((v) => {
+      v = v.trim();
+      let tried = v;
+      try { tried = sessionStorage.getItem("alystria.version"); sessionStorage.setItem("alystria.version", v); } catch (_) { /* no storage, no reload */ }
+      if (/^\w{8,12}$/.test(v) && v > VERSION && tried !== v && scrollY < 200 && !document.activeElement.matches("input")) location.reload();
+    }).catch(() => {});
+  }
+
   $("#year").textContent = new Date().getFullYear();
 
   /* ── The real Mao (Live2D): loaded lazily, and only where WebGL and bandwidth allow ── */
@@ -58,7 +69,7 @@
           document.head.appendChild(s);
         });
       }
-      return import("./live2d/mao-live2d.js?v=20261223d");
+      return import("./live2d/mao-live2d.js?v=20261223e");
     })());
     return {
       available: webgl && !saveData,
