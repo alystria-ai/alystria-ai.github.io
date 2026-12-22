@@ -20,8 +20,6 @@ const CALM = [
   ["TapBody", 1, 4.4],
 ];
 const GESTURES = { hat: ["TapBody", 2, 4.2], sparkle: ["TapBody", 3, 7.8], heart: ["TapBody", 4, 9.3], rabbit: ["TapBody", 5, 9.2] };
-// light effects need a dark page behind them to blend with; on ours they turn into flat orange discs, so they stay off
-const GLOWS = ["ParamAuraOn", "ParamSphereOn", "ParamHealLightOn", "ParamStrengthenLightOn", "ParamHeartLightOn", "ParamExplosionOn", "ParamExplosionChargeOn"];
 const VOWELS = ["A", "I", "U", "E", "O"];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -155,7 +153,6 @@ export async function createMao(host, { width, height, state }) {
       add(`ParamEye${side}Form`, mood.pout);
     }
     add("ParamAngleZ", Math.sin(t * 3.1) * 3 * talking);
-    for (const id of GLOWS) set(id, 0);
     set("ParamA", Math.max(mouth.A, happyAmt * 0.4 * (1 - Math.min(1, talking * 3))));
     set("ParamI", mouth.I);
     set("ParamU", mouth.U);
@@ -176,7 +173,8 @@ export async function createMao(host, { width, height, state }) {
     setPaused(p) {
       if (p === paused) return;
       paused = p;
-      if (p) app.ticker.stop();
+      // when motion is off she still needs a moment to be drawn and for her hair to settle
+      if (p) ready.then(() => setTimeout(() => { if (paused) app.ticker.stop(); }, 700));
       else { last = performance.now(); app.ticker.start(); }
     },
     resize(w, h) {

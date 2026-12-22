@@ -58,7 +58,7 @@
           document.head.appendChild(s);
         });
       }
-      return import("./live2d/mao-live2d.js");
+      return import("./live2d/mao-live2d.js?v=20261223c");
     })());
     return {
       available: webgl && !saveData,
@@ -1112,7 +1112,9 @@ Rules:
       return new Promise((ok, fail) => {
         let next = 0, alive = 0, winner = null, over = false, timer = 0;
         const runs = [];
-        const end = (fn, v) => { if (over) return; over = true; clearTimeout(timer); clearTimeout(limit); runs.forEach((r) => r !== winner && r.stop.abort()); fn(v); };
+        const end = (fn, v) => { if (over) return; over = true; clearTimeout(timer); clearTimeout(limit); clearTimeout(quiet); runs.forEach((r) => r !== winner && r.stop.abort()); fn(v); };
+        // no word at all after 12 seconds: stop waiting
+        const quiet = setTimeout(() => { if (!winner) { runs.forEach((r) => r.stop.abort()); end(fail, new Error("too slow")); } }, 12000);
         const limit = setTimeout(() => { if (winner && winner.text.length > 12) end(ok, winner.text); else end(fail, new Error("too slow")); if (winner) winner.stop.abort(); }, 22000);
         stopNow = () => { runs.forEach((r) => r.stop.abort()); end(fail, new Error("stopped")); };
         const start = () => {
@@ -1172,6 +1174,8 @@ Rules:
     function prepared(q) {
       const low = q.toLowerCase();
       for (const [re, r] of REPLIES) if (re.test(low)) return r;
+      const minutes = Math.ceil((restUntil - Date.now()) / 60000);
+      if (minutes > 0) return `I've used up my free magic for now. I can really talk again in about ${minutes} minutes. until then, ask me about the mods and I'll do my best.`;
       return pick(FALLBACK);
     }
 
