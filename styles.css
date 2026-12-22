@@ -79,7 +79,7 @@ h2 { font-size: clamp(34px, 5.2vw, 68px); letter-spacing: -0.015em; }
 .layer:not(.near) { bottom: calc(-1 * clamp(0px, 45vw - 72svh, 15svh)); }
 .layer img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .stars {
-  position: absolute; inset: 0; opacity: 0.9;
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.9;
   background:
     radial-gradient(circle at 24px 40px, #fff 1.4px, transparent 2px) 0 0 / 310px 270px,
     radial-gradient(circle at 180px 90px, #ffe9b8 1.8px, transparent 2.4px) 0 0 / 430px 330px,
@@ -272,7 +272,7 @@ h3 { font-size: clamp(24px, 3vw, 38px); }
 
 /* Late: the same skyline at night */
 .late { background: linear-gradient(var(--navy), #252a6b 50%, #4a3a80 78%, #a45a86); padding-bottom: max(46vw, 380px); overflow: hidden; isolation: isolate; }
-.late .stars { -webkit-mask-image: linear-gradient(transparent, #000 20%, transparent 80%); mask-image: linear-gradient(transparent, #000 20%, transparent 80%); }
+.late .stars { z-index: -1; -webkit-mask-image: linear-gradient(transparent, #000 20%, transparent 80%); mask-image: linear-gradient(transparent, #000 20%, transparent 80%); }
 .late-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px clamp(32px, 5vw, 80px); align-items: start; }
 .late-grid > div > p { margin-top: 16px; max-width: 30em; }
 dl { display: grid; gap: 16px; margin-top: 32px; }
@@ -282,7 +282,7 @@ dt { font-family: var(--display); font-size: 19px; color: #ffd98a; }
 .town img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .small-moon { left: 30%; bottom: 52%; width: max(9vw, 96px); margin: 0; box-shadow: 0 0 0 1.4vw rgba(255, 240, 210, 0.1); }
 .chat { padding: 20px; border-radius: 24px; background: var(--cream); color: var(--ink); box-shadow: 0 10px 0 rgba(8, 11, 38, 0.6); }
-.log { list-style: none; display: flex; flex-direction: column; gap: 10px; height: 250px; overflow-y: auto; overscroll-behavior: contain; }
+.log { scrollbar-width: thin; scrollbar-color: #14264555 transparent; list-style: none; display: flex; flex-direction: column; gap: 10px; height: 250px; overflow-y: auto; overscroll-behavior: contain; }
 .msg { max-width: 84%; padding: 10px 16px; border-radius: 18px; animation: msgIn 0.35s var(--ease); }
 .from-mao { align-self: flex-start; background: #fff; border-bottom-left-radius: 4px; }
 .from-you { align-self: flex-end; background: var(--navy); color: var(--cream); border-bottom-right-radius: 4px; }
@@ -302,8 +302,6 @@ dt { font-family: var(--display); font-size: 19px; color: #ffd98a; }
 .say .send, .talk .row .send { background: var(--sun); }
 .say .send:hover, .talk .row .send:hover { background: #ffa765; }
 .say .mic[aria-pressed="true"], .talk .row .mic[aria-pressed="true"] { background: var(--pink); color: #fff; }
-.voice .mute, .voice[aria-pressed="false"] .waves { display: none; }
-.voice[aria-pressed="false"] .mute { display: block; }
 .go, .way { display: block; min-height: 40px; margin-top: 10px; padding: 7px 14px; border: 0; border-radius: 12px; background: var(--navy); color: var(--cream); font-size: 14.5px; font-weight: 700; }
 .go:hover, .way:hover { background: #2a327a; }
 

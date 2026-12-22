@@ -58,7 +58,7 @@
           document.head.appendChild(s);
         });
       }
-      return import("./live2d/mao-live2d.js?v=20261223c");
+      return import("./live2d/mao-live2d.js?v=20261223d");
     })());
     return {
       available: webgl && !saveData,
@@ -154,74 +154,25 @@
     });
   });
 
-  /* ── Mao's voice: the browser's own speech, and the mouth shapes that go with it ── */
-  const Voice = (() => {
-    const synth = window.speechSynthesis;
-    let on = store.get("alystria.voice") !== "off";
-    let voices = [];
-    const load = () => { voices = synth ? synth.getVoices() : []; };
-    load();
-    if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", load);
-    const listeners = [];
-    let line = "", from = 0, start = 0, cps = 15, until = 0, pending = 0, unlocked = false;
-
-    // which language is this? by script first, then by a few very common words
-    function language(t) {
-      for (const [re, l] of [[/[\u3040-\u30ff]/, "ja"], [/[\uac00-\ud7af]/, "ko"], [/[\u4e00-\u9fff]/, "zh"], [/[\u0400-\u04ff]/, "ru"], [/[\u0600-\u06ff]/, "ar"], [/[\u0900-\u097f]/, "hi"]]) if (re.test(t)) return l;
-      const words = ` ${t.toLowerCase()} `;
-      let best = "en", most = 1;
-      for (const [l, re] of Object.entries({
-        es: / (el|que|una?|los|las|es|para|con|pero|soy|estoy|muy|hola) /g, fr: / (le|les|une?|des|est|je|suis|vous|pour|avec|mais|pas|bonjour) /g,
-        de: / (der|die|das|ist|und|ich|bin|nicht|ein|eine|mit|aber|hallo) /g, pt: / (o|os|uma?|é|para|com|mas|você|não|sou|muito|olá) /g,
-        it: / (il|che|una?|sono|per|con|ma|non|molto|di|ciao) /g, pl: / (jest|nie|się|to|na|jestem|ale|cześć) /g, en: / (the|a|is|and|i|you|to|of|it|my|i'm|it's|not) /g,
-      })) {
-        const n = (words.replace(/[.,!?]/g, " ").replace(/ /g, "  ").match(re) || []).length;
-        if (n > most) { most = n; best = l; }
-      }
-      return best;
-    }
-    function choose(lang) {
-      const fit = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));
-      const rank = (v) => (/\b(ana|aria|jenny|emma|ava|sonia|nanami|xiaoyi|sunhi|denise|elvira|katja|female|samantha|zira|susan|hazel)\b/i.test(v.name) ? 2 : 0) + (/natural|google|premium|enhanced/i.test(v.name) ? 1 : 0);
-      return fit.sort((a, b) => rank(b) - rank(a))[0];
-    }
-    const follow = (text, at) => { line = text; from = at; start = performance.now(); until = start + ((text.length - at) / cps) * 1000; };
-
-    function speak(text) {
-      if (!on || !synth) { follow(text, 0); return; }
-      const u = new SpeechSynthesisUtterance(text.replace(/[~✦]/g, ""));
-      const lang = language(text);
-      const v = choose(lang);
-      if (v) u.voice = v;
-      u.lang = v ? v.lang : lang;
-      u.pitch = 1.35;
-      u.rate = 1.06;
-      pending++;
-      let over = false;
-      const done = () => { if (over) return; over = true; pending = Math.max(0, pending - 1); until = 0; };
-      u.onstart = () => follow(text, 0);
-      u.onboundary = (e) => { if (e.charIndex > 0) follow(text, e.charIndex); };
-      u.onend = u.onerror = done;
-      setTimeout(done, 4000 + text.length * 130); // some browsers never say they have finished
-      synth.speak(u);
-    }
+  /* ── Mao's lips: she makes no sound, but her mouth follows the words in her bubble ── */
+  const Lips = (() => {
+    const CPS = 15; // letters a second
+    let line = "", start = 0;
+    const at = () => ((performance.now() - start) / 1000) * CPS;
     return {
-      has: !!synth,
-      get on() { return on; },
-      get talking() { return pending > 0 || performance.now() < until; },
-      language,
-      speak,
-      stop() { pending = 0; until = 0; if (synth) synth.cancel(); },
-      // phones only allow speech that starts from a tap, so an empty line goes first
-      unlock() { if (!on || !synth || unlocked) return; unlocked = true; const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); },
-      toggle() { on = !on; store.set("alystria.voice", on ? "on" : "off"); if (!on && synth) synth.cancel(); listeners.forEach((f) => f(on)); },
-      onChange: (f) => { listeners.push(f); f(on); },
+      get talking() { return at() < line.length; },
+      // new words join the end of what she is still saying
+      say(text) {
+        if (at() < line.length) { line += " " + text; return; }
+        line = text;
+        start = performance.now();
+      },
+      stop() { line = ""; },
       // the shape of her mouth right now: a vowel and how far it is open
       mouth() {
-        const now = performance.now();
-        if (now > until) return null;
-        const i = from + Math.floor(((now - start) / 1000) * cps);
-        const c = (line[i] || " ").normalize("NFD")[0].toLowerCase();
+        const i = Math.floor(at());
+        if (i >= line.length) return null;
+        const c = line[i].normalize("NFD")[0].toLowerCase();
         if ("aeiou".includes(c)) return [c.toUpperCase(), 0.85];
         if (c === "y") return ["I", 0.6];
         if ("mbp .,!?".includes(c)) return null;
@@ -341,7 +292,7 @@
 
     function say(text, ms = 3400, force = false) {
       const now = performance.now();
-      if (!force && (now < bubbleUntil || holding || Voice.talking)) return false;
+      if (!force && (now < bubbleUntil || holding || Lips.talking)) return false;
       bubble.textContent = text;
       bubbleW = bubble.offsetWidth;
       bubbleH = bubble.offsetHeight;
@@ -484,7 +435,7 @@
       // the speech bubble rides along, staying on screen
       const talking = bubble.classList.contains("show");
       if (talking) {
-        if (perched || (now > bubbleUntil && !Voice.talking)) bubble.classList.remove("show");
+        if (perched || (now > bubbleUntil && !Lips.talking)) bubble.classList.remove("show");
         const left = clamp(x - bubbleW / 2, 12, innerWidth - bubbleW - 12);
         const up = 105 * sc + 12;
         const below = y - up - bubbleH < 70;
@@ -530,7 +481,7 @@
       setTimeout(blink, rand(2200, 6000));
     })();
     setInterval(() => {
-      if (!sleeping && !dockOpen && !Voice.talking && mode === "float" && !dizzyUntil && performance.now() - lastInput > 28000) {
+      if (!sleeping && !dockOpen && !Lips.talking && mode === "float" && !dizzyUntil && performance.now() - lastInput > 28000) {
         sleeping = true;
         el.classList.add("sleeping");
         bubble.classList.remove("show");
@@ -719,7 +670,7 @@
         dizzy: !!dizzyUntil,
         happy: el.classList.contains("happy"),
         mood,
-        mouth: Voice.mouth(),
+        mouth: Lips.mouth(),
         lookX: look(pointer.x - x),
         lookY: look(pointer.y - y),
       })).then((m) => {
@@ -1070,7 +1021,9 @@ Rules:
         .replace(/\s*[—–]\s*|\s+--?\s+/g, ", ")
         .replace(/;/g, ",")
         .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
-        .replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
+        .replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim()
+        // small models sometimes say the same sentence twice
+        .split(/(?<=[.!?。！？])\s+/).filter((part, i, all) => all.indexOf(part) === i).join(" ");
     }
 
     async function read(model, messages, signal, onPiece) {
@@ -1207,7 +1160,7 @@ Rules:
     async function answer(q) {
       add("you", q);
       Mao.wake();
-      Voice.stop();
+      Lips.stop();
       const keep = (text) => {
         past.push({ role: "user", content: q }, { role: "assistant", content: text });
         past = past.slice(-10);
@@ -1218,7 +1171,7 @@ Rules:
         add("mao", html, true);
         Mao.feel(feel);
         tell(text, true);
-        Voice.speak(text);
+        Lips.say(text);
       };
       if (HURT.test(q)) { fixed(`that sounds really heavy, and I'm only a small AI witch. please talk to someone you trust, or find a free helpline near you at ${a("https://findahelpline.com", "findahelpline.com")}. you matter.`, "sad"); return; }
       if (LEWD.test(q)) { fixed("nope. this is a family friendly roof. ask me about hats, magic or the mods instead.", "pout"); return; }
@@ -1250,7 +1203,7 @@ Rules:
         // say each sentence as soon as it is whole
         const rest = text.slice(spoken);
         const cut = last ? rest.length : (rest.match(/^[\s\S]*[.!?。！？…](?=\s)/) || [""])[0].length;
-        if (cut && rest.slice(0, cut).trim()) { Voice.speak(rest.slice(0, cut).trim()); spoken += cut; }
+        if (cut && rest.slice(0, cut).trim()) { Lips.say(rest.slice(0, cut).trim()); spoken += cut; }
       };
       try {
         const raw = await think([
@@ -1292,7 +1245,6 @@ Rules:
     async function send(q) {
       q = q.trim().slice(0, 300);
       if (!q) return;
-      Voice.unlock();
       queue.push(q);
       if (busy) return;
       busy = true;
@@ -1313,7 +1265,7 @@ Rules:
       dock.hidden = true;
       Mao.dock(false);
       Mao.quiet();
-      Voice.stop();
+      Lips.stop();
       if (stopNow) stopNow();
     }
     Mao.onPoke = () => { const r = log.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) open(finePointer); };
@@ -1337,27 +1289,20 @@ Rules:
       let ear = null;
       mic.addEventListener("click", () => {
         if (ear) { ear.stop(); return; }
-        Voice.stop();
-        Voice.unlock();
-        ear = new Ear();
+        Lips.stop();
+          ear = new Ear();
         ear.lang = navigator.language || "en-US";
         ear.interimResults = true;
         mic.setAttribute("aria-pressed", "true");
         Mao.feel("surprised", 1500);
         let heard = "";
         ear.onresult = (e) => { heard = [...e.results].map((r) => r[0].transcript).join(""); input.value = heard; };
-        ear.onerror = (e) => { if (e.error === "not-allowed") Mao.tell("I can't hear you. your browser is keeping the microphone to itself.", true); };
+        ear.onerror = (e) => { if (e.error === "no-speech") Mao.tell("I didn't hear anything. try again, or type it?", true); else if (e.error !== "aborted") Mao.tell("I can't hear you. your browser is keeping the microphone to itself.", true); };
         ear.onend = () => { ear = null; mic.setAttribute("aria-pressed", "false"); if (heard) { input.value = ""; send(heard); } };
         try { ear.start(); } catch (_) { ear = null; mic.setAttribute("aria-pressed", "false"); }
       });
     }
-    $$(".voice").forEach((b) => {
-      if (!Voice.has) { b.remove(); return; }
-      b.addEventListener("click", Voice.toggle);
-    });
-    Voice.onChange((on) => $$(".voice").forEach((b) => { b.setAttribute("aria-pressed", String(on)); b.title = on ? "Mao speaks out loud" : "Mao is silent"; }));
     $$("#chips button").forEach((b) => b.addEventListener("click", () => send(b.textContent)));
-    addEventListener("pagehide", () => Voice.stop());
 
     if (met) { for (const m of past.slice(-6)) add(m.role === "user" ? "you" : "mao", m.content); }
     else add("mao", "hey! ask me anything. or tell me your name, and I'll remember it.");
