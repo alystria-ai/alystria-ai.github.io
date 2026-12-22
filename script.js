@@ -32,6 +32,7 @@
     dawnwalker: "https://www.nexusmods.com/thebloodofdawnwalker/mods/622",
     mounts: "https://www.nexusmods.com/thebloodofdawnwalker/mods/672",
     nexus: "https://www.nexusmods.com/profile/AlystriaAI/mods",
+    femme: "https://www.nexusmods.com/drunkengoddessreflux/mods/35",
   };
 
   // Calls `fn(visible)` whenever `el` scrolls in or out of view.
@@ -812,6 +813,7 @@
       [/\b(skippy|gun|pistol)\b/, `${a(LINKS.skippy, "AI Skippy")} is a talking smart pistol with two personalities. Neither of them is calm.`],
       [/\b(dawnwalker|coen|vampire|vampires)\b/, `In The Blood of Dawnwalker you can summon ${a(LINKS.dawnwalker, "companions who talk and fight")} beside you, and even ${a(LINKS.mounts, "ride wolves and bears")} who answer back.`],
       [/\b(horse|mount|mounts|wolf|bear|ride|riding)\b/, `${a(LINKS.mounts, "Rideable Mount Companions")}: wolves, bears, boars and gargoyles you can ride and talk to. I asked for a broom. Nobody listened.`],
+      [/\b(femme|drunken|goddess|reflux|duel|duels)\b/, `${a(LINKS.femme, "Femme Soule AI")} lets you talk to Femme in Drunken Goddess Reflux. She remembers what you tell her and has new things to say in duels. I am told the drinks are strong.`],
       [/\b(docs|guide|install|setup|help)\b/, `The ${a(LINKS.docs, "guide for the Cyberpunk mod")} has the install, every setting and fixes. Or ask on ${a(LINKS.discord, "Discord")}.`],
       [/\b(discord|community|server|chat with)\b/, `Come hang out on ${a(LINKS.discord, "Discord")}. Bring snacks.`],
       [/\b(patreon|support|donate)\b/, `That's very kind. ${a(LINKS.patreon, "Patreon")} is the place. Watching and sharing helps a lot too.`],

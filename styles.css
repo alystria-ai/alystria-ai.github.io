@@ -1293,7 +1293,8 @@ h2 em { font-style: italic; color: var(--pink); }
 .ad-body span, .realm-body > span { color: var(--muted); font-size: 15px; line-height: 1.55; }
 
 /* more worlds */
-.realms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.realms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.realms + .aside { margin-top: 24px; font-size: 15px; }
 .realm:hover { border-color: rgba(255, 177, 94, 0.5); }
 .realm-body { flex: 1; padding: 20px 22px 24px; }
 .realm-body b { font-size: 24px; }
