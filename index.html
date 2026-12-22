@@ -4,20 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Alystria: AI characters with presence</title>
-  <meta name="description" content="Alystria is a one-person studio making AI characters that listen, answer in their own voices and remember you: AI Companions for Cyberpunk 2077, Mao the witch who lives in your browser, companions for The Blood of Dawnwalker and chess coaches you can talk to. All free." />
+  <meta name="description" content="Alystria makes AI characters that listen, answer and remember you: AI Companions for Cyberpunk 2077, Femme Soule AI for Drunken Goddess Reflux, companions for The Blood of Dawnwalker, Mao the witch who lives in your browser and chess coaches you can talk to. All free." />
   <link rel="canonical" href="https://alystria-ai.github.io/" />
-  <meta name="theme-color" content="#0b0d36" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b3f5e" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Alystria" />
   <meta property="og:url" content="https://alystria-ai.github.io/" />
   <meta property="og:title" content="Alystria: AI characters with presence" />
-  <meta property="og:description" content="Talk to Night City in their own voices, meet Mao the witch who lives in your browser, and more AI companions for the games you play. All free, made by one person." />
+  <meta property="og:description" content="Talk to Night City, pour one out with Femme, ride a wolf that answers back and meet Mao, the witch who lives in your browser. All free, made by one person." />
   <meta property="og:image" content="https://alystria-ai.github.io/assets/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Alystria: AI characters with presence, with Mao the apprentice witch saying hi" />
+  <meta property="og:image:alt" content="Alystria: AI characters with presence, with Mao the apprentice witch" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@AlystriaAi" />
 
@@ -27,8 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,18..144,300..600,100;1,18..144,300..500,100&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/shots/cp-desert-s.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add("js");</script>
   <script src="script.js" defer></script>
@@ -55,25 +53,18 @@
 <body>
   <a class="skip" href="#nightcity">Skip to content</a>
 
-  <!-- Sky: stars and drifting clouds behind everything -->
-  <div class="sky" aria-hidden="true">
-    <div class="stars" id="stars"></div>
-    <div class="cloud c1"></div>
-    <div class="cloud c2"></div>
-    <div class="cloud c3"></div>
-  </div>
-
   <header class="nav">
     <a class="brand" href="#top" aria-label="Alystria, back to top">
-      <img src="assets/favicon.png" alt="" width="28" height="28" />
+      <img src="assets/favicon.png" alt="" width="30" height="30" />
       <span>Alystria</span>
     </a>
     <nav aria-label="Main">
       <a href="#nightcity">Night City</a>
+      <a href="#femme">Femme</a>
+      <a href="#dawnwalker">Dawnwalker</a>
       <a href="#mao-home">Mao</a>
-      <a href="#worlds">More worlds</a>
-      <a href="#watch">Watch</a>
-      <a href="#hello">Say hello</a>
+      <a href="#chess">Chess</a>
+      <a href="#watch">Videos</a>
     </nav>
     <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" title="Pause animations">
       <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
@@ -83,329 +74,303 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- One skyline made of every world, and Mao on the roof in front of it -->
     <section class="hero" aria-labelledby="hero-title">
-      <canvas id="mane" class="mane" aria-hidden="true"></canvas>
-      <div class="hero-grid">
-        <div class="hero-inner">
-          <a class="news rise" style="--i: 0" href="#nightcity"><b>New</b> AI Companions 0.79 with story packs <span aria-hidden="true">→</span></a>
-          <p class="eyebrow rise" style="--i: 1">Alystria · an independent studio of one</p>
-          <h1 id="hero-title" class="title rise" style="--i: 2" data-perch>AI characters with <em class="iris">presence.</em></h1>
-          <p class="lede rise" style="--i: 3">
-            Companions who listen, answer in their own voices, remember you and notice what is
-            happening around them. They live in Night City, in the corner of your browser,
-            beside you in The Blood of Dawnwalker and across a chessboard. All free to play with.
-          </p>
-          <div class="cta rise" style="--i: 4">
-            <a class="btn primary" href="https://www.nexusmods.com/cyberpunk2077/mods/35436" target="_blank" rel="noopener">Get the Cyberpunk mod</a>
-            <a class="btn ghost" href="#film">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 8.5v7l6-3.5z" fill="currentColor" /><rect x="2.5" y="4.5" width="19" height="15" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-              Watch the new video
-            </a>
-          </div>
-        </div>
-
-        <div class="deck rise" style="--i: 3" aria-hidden="true">
-          <figure class="card k1"><img src="assets/shots/cp-crew-s.webp" alt="" width="800" height="450" decoding="async" /><figcaption>Night City</figcaption></figure>
-          <figure class="card k2"><img src="assets/shots/cp-desert-s.webp" alt="" width="800" height="450" decoding="async" fetchpriority="high" /><figcaption>Companions</figcaption></figure>
-          <figure class="card k3"><img src="assets/shots/dw-companions-s.webp" alt="" width="800" height="450" decoding="async" /><figcaption>Dawnwalker</figcaption></figure>
-        </div>
+      <div class="scene" aria-hidden="true">
+        <div class="stars" data-depth="0.5"></div>
+        <div class="moon" data-depth="0.42"><i></i><i></i><i></i></div>
+        <img class="cloud c1" src="assets/scene/cloud-a.svg" alt="" width="520" height="210" />
+        <img class="cloud c2" src="assets/scene/cloud-b.svg" alt="" width="520" height="210" />
+        <img class="cloud c3" src="assets/scene/cloud-a.svg" alt="" width="520" height="210" />
+        <div class="layer" data-depth="0.3"><img src="assets/scene/far-dusk.svg" alt="" /></div>
+        <svg class="flyer" viewBox="0 0 210 30"><path d="M0 16h130v4H0z" fill="#ff8f4a" opacity=".75" /><path d="M126 18l16-13h34l20 12v11h-70z" fill="#141a45" /><path d="M146 8h26l10 7h-44z" fill="#8ff3e6" /></svg>
+        <div class="layer" data-depth="0.16"><img src="assets/scene/mid-dusk.svg" alt="" /><b class="blink b1"></b><b class="blink b2"></b></div>
+        <div class="layer near"><img src="assets/scene/near-dusk.svg" alt="" /></div>
+        <div class="mao-spot" id="maoSpot"></div>
       </div>
-      <p class="psst" id="psst" aria-hidden="true" hidden>psst. that's Mao. go on, pick her up.</p>
+      <div class="hero-copy">
+        <h1 id="hero-title">Alystria</h1>
+        <p class="tagline">AI characters with presence. They listen, answer in their own words and remember you.</p>
+        <p class="cta">
+          <a class="btn sun" id="talkStart" href="#hello">Talk to Mao</a>
+          <a class="btn line" href="#nightcity">Meet the others</a>
+        </p>
+      </div>
+      <p class="psst" id="psst" aria-hidden="true" hidden>That's Mao. Click her to talk, or pick her up.</p>
     </section>
 
-    <!-- Verbs marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="track">
-        <span>they listen</span><i>✦</i><span>they answer in their own voices</span><i>✦</i><span>they remember you</span><i>✦</i><span>they text the group chat</span><i>✦</i><span>they dance when the music is good</span><i>✦</i><span>they write you new quests</span><i>✦</i><span>they move in</span><i>✦</i><span>they have opinions about your openings</span><i>✦</i><span>she sits in the corner of your tabs</span><i>✦</i><span>she gets dizzy if you throw her</span><i>✦</i>
-        <span>they listen</span><i>✦</i><span>they answer in their own voices</span><i>✦</i><span>they remember you</span><i>✦</i><span>they text the group chat</span><i>✦</i><span>they dance when the music is good</span><i>✦</i><span>they write you new quests</span><i>✦</i><span>they move in</span><i>✦</i><span>they have opinions about your openings</span><i>✦</i><span>she sits in the corner of your tabs</span><i>✦</i><span>she gets dizzy if you throw her</span><i>✦</i>
+    <!-- Night City -->
+    <section id="nightcity" class="band city" data-say="this is the big one. Night City.">
+      <div class="wrap head">
+        <div>
+          <p class="where">Cyberpunk 2077 mod</p>
+          <h2>Night City talks back</h2>
+        </div>
+        <div>
+          <p>AI Companions lets you speak or type to anyone you can aim at and hear them answer in their own voices. It's free, runs fully on your own PC or on free cloud providers, and speaks 16 languages.</p>
+          <p class="cta">
+            <a class="btn ink" href="https://www.nexusmods.com/cyberpunk2077/mods/35436" target="_blank" rel="noopener">Get AI Companions 0.79</a>
+            <a class="txt" href="https://ai-companions-cyberpunk-docs.pages.dev/" target="_blank" rel="noopener">Read the guide</a>
+          </p>
+        </div>
       </div>
-    </div>
 
-    <!-- Night City: the main mod -->
-    <section id="nightcity" class="spotlight" data-say="this is the big one. Night City.">
-      <div class="spot-inner">
-        <div class="spot-head">
-          <div class="reveal">
-            <p class="kicker">01 · Cyberpunk 2077 · AI Companions (LLM)</p>
-            <h2 data-perch>Night City <em>talks back.</em></h2>
-          </div>
-          <div class="spot-copy reveal" style="--i: 1">
-            <p>Speak or type to anyone you can aim at, from Judy and Panam to the bartender at Lizzie's, and hear them answer in their own voices with lips that follow the words. Invite them along and they ride with you, fight beside you, text you and remember what you said.</p>
-            <ul class="tags"><li>Free</li><li>Version 0.79</li><li>Runs fully local</li><li>Free cloud providers</li><li>16 languages</li></ul>
-            <div class="world-links">
-              <a class="btn primary" href="https://www.nexusmods.com/cyberpunk2077/mods/35436" target="_blank" rel="noopener">Get it on Nexus Mods</a>
-              <a class="more" href="https://ai-companions-cyberpunk-docs.pages.dev/" target="_blank" rel="noopener">Read the guide <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="mosaic">
-          <figure class="m m1 reveal" data-hover-say="that's Panam. she's the boss of the desert.">
-            <img src="assets/shots/cp-desert.webp" srcset="assets/shots/cp-desert-s.webp 800w, assets/shots/cp-desert.webp 1600w" sizes="(max-width: 720px) 100vw, 60vw" alt="Panam, Judy and two more companions stand together in the Badlands at sunset" width="1600" height="900" loading="lazy" decoding="async" />
-            <figcaption>Bring a whole crew, with no party limit.</figcaption>
+      <div class="reel" data-reel role="group" aria-label="Scenes from AI Companions">
+        <div class="track" tabindex="0" aria-label="Scenes, use the left and right arrow keys">
+          <figure class="on">
+            <img src="assets/shots/w-crew.webp" srcset="assets/shots/w-crew-s.webp 800w, assets/shots/w-crew.webp 1600w" sizes="(max-width: 720px) 88vw, 1000px" alt="Kerry, Judy and Jackie stand in a neon garage. Kerry's subtitle reads: We talk to each other. Riff off each other, like a band." width="1600" height="900" loading="lazy" decoding="async" />
+            <figcaption><b>Talk to anyone</b> Over 700 of the game's characters keep their own story and voice. Bring several and they answer each other.</figcaption>
           </figure>
-          <figure class="m m2 reveal" style="--i: 1">
-            <img src="assets/shots/cp-tree.webp" srcset="assets/shots/cp-tree-s.webp 800w, assets/shots/cp-tree.webp 1600w" sizes="(max-width: 720px) 100vw, 40vw" alt="The Relationship editor: a web of portraits linked by lines of friendship, attraction and dislike" width="1600" height="1308" loading="lazy" decoding="async" />
-            <figcaption>A living relationships tree.</figcaption>
+          <figure>
+            <img src="assets/shots/w-tree.webp" srcset="assets/shots/w-tree-s.webp 800w, assets/shots/w-tree.webp 1600w" sizes="(max-width: 720px) 88vw, 1000px" alt="The Relationship editor: portraits linked by lines of friendship, attraction and dislike" width="1600" height="900" loading="lazy" decoding="async" />
+            <figcaption><b>They have feelings</b> Characters love, resent, miss and get jealous, about V and about each other. The Relationship editor shows who and why.</figcaption>
           </figure>
-          <figure class="m m3 reveal" style="--i: 2">
-            <img src="assets/shots/cp-photo.webp" srcset="assets/shots/cp-photo-s.webp 800w, assets/shots/cp-photo.webp 1200w" sizes="(max-width: 720px) 100vw, 30vw" alt="A phone chat with Judy, who has sent a photo of herself sitting on her sofa" width="1200" height="780" loading="lazy" decoding="async" />
-            <figcaption>They text you photos.</figcaption>
+          <figure>
+            <img src="assets/shots/w-quest.webp" srcset="assets/shots/w-quest-s.webp 800w, assets/shots/w-quest.webp 1600w" sizes="(max-width: 720px) 88vw, 1000px" alt="A quest choice in an alley: bring the token to Rogue, sell it, or decide later" width="1600" height="900" loading="lazy" decoding="async" />
+            <figcaption><b>New quests</b> Your AI writes jobs as you play, tracked in the game's Journal. Story packs like Evelyn Lives unfold over days.</figcaption>
           </figure>
-          <figure class="m m4 reveal" style="--i: 3">
-            <img src="assets/shots/cp-johnny-s.webp" alt="Johnny Silverhand in a nightclub, answering in subtitles" width="800" height="450" loading="lazy" decoding="async" />
-            <figcaption>Johnny has opinions.</figcaption>
+          <figure>
+            <img src="assets/shots/w-photo.webp" srcset="assets/shots/w-photo-s.webp 800w, assets/shots/w-photo.webp 1400w" sizes="(max-width: 720px) 88vw, 1000px" alt="A phone chat with Judy, who has sent a photo of herself on her sofa" width="1400" height="788" loading="lazy" decoding="async" />
+            <figcaption><b>They text you</b> Text or call anyone, or message the whole crew at once. Ask for a photo and they send one.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/shots/w-drive.webp" srcset="assets/shots/w-drive-s.webp 800w, assets/shots/w-drive.webp 1600w" sizes="(max-width: 720px) 88vw, 1000px" alt="Takemura drives V through the city" width="1600" height="900" loading="lazy" decoding="async" />
+            <figcaption><b>They come along</b> Companions drive, fight and sneak beside you. They dance, kiss and hug, and can move in to stay at your place.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/shots/w-radio.webp" srcset="assets/shots/w-radio-s.webp 800w, assets/shots/w-radio.webp 1600w" sizes="(max-width: 720px) 88vw, 1000px" alt="The car radio tuned to Neural FM 89.3" width="1600" height="900" loading="lazy" decoding="async" />
+            <figcaption><b>Neural FM</b> A radio station with music made by AI that follows the district, the hour and your fights.</figcaption>
           </figure>
         </div>
+        <div class="reel-bar wrap">
+          <button class="prev" type="button" aria-label="Previous scene"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" /></svg></button>
+          <div class="scenes">
+            <button type="button" aria-current="true">Talk</button><button type="button">Feelings</button><button type="button">Quests</button><button type="button">Phone</button><button type="button">Company</button><button type="button">Radio</button>
+          </div>
+          <button class="next" type="button" aria-label="Next scene"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" /></svg></button>
+        </div>
+      </div>
 
-        <ol class="features">
-          <li class="reveal"><h3>Their own voices</h3><p>Over 700 of the game's characters keep their story and speak in their own voice. Everyone else answers as their kind of person.</p></li>
-          <li class="reveal" style="--i: 1"><h3>Living relationships</h3><p>Characters love, resent, miss and get jealous, about V and about each other. See who feels what in the Relationship editor.</p></li>
-          <li class="reveal" style="--i: 2"><h3>Quests and stories</h3><p>New jobs written by your AI as you play, and story packs like Evelyn Lives that unfold over days, all in the game's own Journal.</p></li>
-          <li class="reveal" style="--i: 3"><h3>Group texts</h3><p>Text or holocall anyone. Send one text to your crew and each answers in her own words. They text you first, too.</p></li>
-          <li class="reveal"><h3>Close, for real</h3><p>Companions dance, kiss and hug, share a drink, sit with you and can move in to stay at your place.</p></li>
-          <li class="reveal" style="--i: 1"><h3>They notice</h3><p>Your quest, the place, your clothes, who has died in your story. They can even see what you see.</p></li>
-          <li class="reveal" style="--i: 2"><h3>Photos and music</h3><p>Characters text you photos made by AI, and Neural FM plays music that follows the district and your fights.</p></li>
-          <li class="reveal" style="--i: 3"><h3>Local or free cloud</h3><p>Run it all on your own PC with no internet, or use free cloud providers with a free key. Your choice of AI for every job.</p></li>
-        </ol>
-
-        <div class="film reveal" id="film">
-          <a class="yt" href="https://www.youtube.com/watch?v=po4VHr2LJGg" target="_blank" rel="noopener" data-yt="po4VHr2LJGg" data-hover-say="the newest video! popcorn?">
-            <img src="https://i.ytimg.com/vi/po4VHr2LJGg/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-            <i class="play" aria-hidden="true"></i>
-            <span class="sr">Play the video: AI quests, photos, music, the Relationship editor, the Quest Creation ToolKit and the full setup</span>
+      <div class="wrap parts">
+        <h3>Plug more in</h3>
+        <div class="tickets">
+          <a href="https://www.nexusmods.com/cyberpunk2077/mods/39206" target="_blank" rel="noopener" data-hover-say="I made a quest once. it was about snacks.">
+            <img src="assets/shots/toolkit-s.webp" alt="A quest drawn as a graph of linked blocks" width="800" height="450" loading="lazy" decoding="async" />
+            <span><b>Quest Creation ToolKit</b>Build quests and whole stories as a graph, with an AI designer to draft them.</span>
           </a>
-          <div class="film-copy">
-            <p class="kicker">Newest Cyberpunk video</p>
-            <h3>AI quests, photos, music and the full setup</h3>
-            <p>What is new in the mod, from AI quests and the Relationship editor to the Quest Creation ToolKit, and how to set it all up from scratch.</p>
-          </div>
+          <a href="https://www.nexusmods.com/cyberpunk2077/mods/35950" target="_blank" rel="noopener" data-hover-say="a witch in a castle city? finally, my people.">
+            <img src="assets/shots/medieval-s.webp" alt="A knight in a neon lit medieval Night City" width="800" height="450" loading="lazy" decoding="async" />
+            <span><b>Medieval Night City</b>Everyone becomes a knight, lord, monk or bard, with a new name and story.</span>
+          </a>
+          <a href="https://www.nexusmods.com/cyberpunk2077/mods/39551" target="_blank" rel="noopener" data-hover-say="he drives. I fly. we are not the same.">
+            <img src="assets/shots/delamain-s.webp" alt="A Delamain cab drives through the city" width="800" height="450" loading="lazy" decoding="async" />
+            <span><b>AI Delamain</b>Your cab driver has conversation now. He is in your phone contacts too.</span>
+          </a>
+          <a href="https://www.nexusmods.com/cyberpunk2077/mods/39260" target="_blank" rel="noopener" data-hover-say="a talking gun. and people say I'm strange.">
+            <img src="assets/shots/skippy-s.webp" alt="Skippy the smart pistol, with his comment floating beside him" width="800" height="450" loading="lazy" decoding="async" />
+            <span><b>AI Skippy</b>The smart pistol comments on your fights, as a killer or a pacifist.</span>
+          </a>
         </div>
+      </div>
+    </section>
 
-        <div class="addons">
-          <div class="addons-head reveal">
-            <h3 class="sub-title" data-perch>Made for <em>AI Companions.</em></h3>
-            <p class="sub">Add-ons that plug into the main mod. Each one has its own page on Nexus Mods.</p>
+    <!-- Femme's bar -->
+    <section id="femme" class="band bar" data-say="she drinks. I had one sip of cider once.">
+      <div class="edge arches" aria-hidden="true"></div>
+      <div class="wrap bar-grid">
+        <div class="bar-copy">
+          <p class="where">Drunken Goddess Reflux mod</p>
+          <h2>Pull up a stool, Femme is listening</h2>
+          <p>Femme Soule AI lets you talk with her by typing or with your mic. No key or account needed to start.</p>
+          <p class="cta">
+            <a class="btn white" href="https://www.nexusmods.com/drunkengoddessreflux/mods/35" target="_blank" rel="noopener">Get Femme Soule AI</a>
+            <a class="txt" href="https://femme-soule-ai-docs.pages.dev" target="_blank" rel="noopener">Read the guide</a>
+          </p>
+        </div>
+        <div class="counter" id="counter">
+          <div class="pours">
+            <figure class="on"><img src="assets/shots/w-femme.webp" srcset="assets/shots/w-femme-s.webp 800w, assets/shots/w-femme.webp 1600w" sizes="(max-width: 960px) 100vw, 780px" alt="Femme leans in and smiles. Her subtitle reads: To be, or not to be? Oh, to drink, obviously." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>She answers in her own words, and she's never short of them.</figcaption></figure>
+            <figure><img src="assets/shots/w-typed-s.webp" alt="A question typed to Femme: Which glass is the safest tonight?" width="800" height="450" loading="lazy" decoding="async" /><figcaption>Type to her, or hold a key and speak. She remembers what you tell her.</figcaption></figure>
+            <figure><img src="assets/shots/w-duel-s.webp" alt="A drinking duel. Femme's subtitle reads: Of course I won't lose. I'm going to have you all to myself after this match!" width="800" height="450" loading="lazy" decoding="async" /><figcaption>In duels she has something new to say, round after round.</figcaption></figure>
           </div>
-          <div class="addon-grid">
-            <a class="addon reveal" href="https://www.nexusmods.com/cyberpunk2077/mods/39206" target="_blank" rel="noopener" data-hover-say="I made a quest once. it was about snacks.">
-              <span class="pic"><img src="assets/shots/toolkit-s.webp" alt="The Quest Creation ToolKit: a node graph of quest blocks linked together" width="800" height="450" loading="lazy" decoding="async" /></span>
-              <span class="ad-body"><small>Tool for quest makers · 2.0</small><b>Quest Creation ToolKit</b><span>Write quests and whole stories in a node graph editor. An AI designer drafts one from your idea, a Story Director suggests the next step, and you share them as packs.</span></span>
-            </a>
-            <a class="addon reveal" style="--i: 1" href="https://www.nexusmods.com/cyberpunk2077/mods/35950" target="_blank" rel="noopener" data-hover-say="a witch in a castle city? finally, my people.">
-              <span class="pic"><img src="assets/shots/medieval-s.webp" alt="A knight in armour stands in a neon lit medieval Night City" width="800" height="450" loading="lazy" decoding="async" /></span>
-              <span class="ad-body"><small>Content pack</small><b>Medieval Night City</b><span>Night City becomes a medieval free city. Every character turns knight, lord, sellsword, monk, bard or merchant with a new name and story.</span></span>
-            </a>
-            <a class="addon reveal" style="--i: 2" href="https://www.nexusmods.com/cyberpunk2077/mods/39551" target="_blank" rel="noopener" data-hover-say="he drives. I fly. we are not the same.">
-              <span class="pic"><img src="assets/shots/delamain-s.webp" alt="A Delamain cab drives through Night City with his remark in the subtitles" width="800" height="450" loading="lazy" decoding="async" /></span>
-              <span class="ad-body"><small>Add-on</small><b>AI Delamain</b><span>Delamain talks with you on every ride: his own welcome, fresh remarks in his voice and real answers about the trip. Now he is in your phone contacts too.</span></span>
-            </a>
-            <a class="addon reveal" style="--i: 3" href="https://www.nexusmods.com/cyberpunk2077/mods/39260" target="_blank" rel="noopener" data-hover-say="a talking gun. and people say I'm strange.">
-              <span class="pic"><img src="assets/shots/skippy-s.webp" alt="Skippy the smart pistol in the Badlands, with his comment floating beside the gun" width="800" height="450" loading="lazy" decoding="async" /></span>
-              <span class="ad-body"><small>Add-on</small><b>AI Skippy</b><span>The talking smart pistol comments on your fights in his own voice, as a Stone Cold Killer or a Puppy-Loving Pacifist.</span></span>
-            </a>
+          <div class="shelf" role="group" aria-label="Pick a bottle">
+            <button type="button" aria-pressed="true"><svg viewBox="0 0 60 130" aria-hidden="true"><path d="M23 4h14v30q17 10 17 34v50q0 8-8 8H14q-8 0-8-8V68q0-24 17-34z" fill="#ff9dbb" /><path d="M6 78h48v40q0 8-8 8H14q-8 0-8-8z" fill="#ffd34d" /><path d="M23 4h14v10H23z" fill="#2a0613" /><path d="M46 60q4 6 4 16v34" stroke="#fff" stroke-width="4" fill="none" opacity=".7" /></svg>Her wit</button>
+            <button type="button" aria-pressed="false"><svg viewBox="0 0 60 130" aria-hidden="true"><path d="M25 4h10v46l19 62q3 14-10 14H16q-13 0-10-14l19-62z" fill="#bdf4ee" /><path d="M14 84h32l8 28q3 14-10 14H16q-13 0-10-14z" fill="#22b8b8" /><path d="M25 4h10v10H25z" fill="#2a0613" /><circle cx="26" cy="102" r="4" fill="#fff" opacity=".7" /><circle cx="36" cy="92" r="3" fill="#fff" opacity=".7" /></svg>Your question</button>
+            <button type="button" aria-pressed="false"><svg viewBox="0 0 60 130" aria-hidden="true"><path d="M22 4h16v22h12q6 0 6 6v86q0 8-8 8H12q-8 0-8-8V32q0-6 6-6h12z" fill="#d9b8ff" /><path d="M4 60h52v58q0 8-8 8H12q-8 0-8-8z" fill="#7b3df0" /><path d="M22 4h16v10H22z" fill="#2a0613" /><path d="M20 78h20l-10 22z" fill="#fff" opacity=".85" /></svg>A duel</button>
           </div>
         </div>
       </div>
+      <p class="wrap small">For the same game: <a href="https://www.nexusmods.com/drunkengoddessreflux/mods/36" target="_blank" rel="noopener">Mod Settings Menu</a>, one settings menu that other mods can use.</p>
+    </section>
+
+    <!-- Dawnwalker -->
+    <section id="dawnwalker" class="band wild" data-say="can I ride the bear? please?">
+      <div class="wild-art" aria-hidden="true">
+        <div class="redmoon"></div>
+        <div class="strip hills"></div>
+        <div class="mist m1"></div>
+        <div class="strip pines-back"></div>
+        <div class="mist m2"></div>
+      </div>
+      <div class="wrap">
+        <p class="where">Two mods for The Blood of Dawnwalker</p>
+        <h2>Never walk the valley alone</h2>
+        <div class="pair">
+          <a class="plate" href="https://www.nexusmods.com/thebloodofdawnwalker/mods/622" target="_blank" rel="noopener">
+            <img src="assets/shots/w-dw.webp" srcset="assets/shots/w-dw-s.webp 800w, assets/shots/w-dw.webp 1600w" sizes="(max-width: 720px) 100vw, 700px" alt="Five companions in armour and travelling clothes on a mountain path" width="1600" height="900" loading="lazy" decoding="async" />
+            <span><b>AI NPC Companions System</b>Summon characters, creatures and even enemies to travel and fight beside you. Talk by voice or text, together or one at a time, or hold out against the horde.<em>Get it on Nexus Mods</em></span>
+          </a>
+          <a class="plate" href="https://www.nexusmods.com/thebloodofdawnwalker/mods/672" target="_blank" rel="noopener">
+            <img src="assets/shots/w-mount.webp" srcset="assets/shots/w-mount-s.webp 800w, assets/shots/w-mount.webp 1600w" sizes="(max-width: 720px) 100vw, 520px" alt="A great wolf stands in a forest clearing" width="1600" height="997" loading="lazy" decoding="async" />
+            <span><b>Rideable Mount Companions</b>Ride wolves, bears, boars and gargoyles into battle. Each beast has its own voice and personality.<em>Get it on Nexus Mods</em></span>
+          </a>
+        </div>
+      </div>
+      <div class="strip pines-front" aria-hidden="true"></div>
     </section>
 
     <!-- Mao, in the browser -->
-    <section id="mao-home" class="section" data-say="that's my house. the hat is load bearing.">
-      <article class="world">
-        <a class="frame reveal" href="https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog" target="_blank" rel="noopener" aria-label="Mao, the AI companion for Chrome: open the Chrome Web Store page">
+    <section id="mao-home" class="band paint" data-say="that's my house. the hat is load bearing.">
+      <div class="edge drips" aria-hidden="true"></div>
+      <i class="splat p1" aria-hidden="true"></i><i class="splat p2" aria-hidden="true"></i><i class="splat p3" aria-hidden="true"></i><i class="splat p4" aria-hidden="true"></i>
+      <div class="wrap paint-grid">
+        <a class="frame" href="https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog" target="_blank" rel="noopener" aria-label="Mao, the AI companion for Chrome: open the Chrome Web Store page">
           <span class="shot" id="maoStage">
             <span class="browser" aria-hidden="true">
-              <span class="bar"><i></i><i></i><i></i><span class="url">cozycookie.club/recipes/chocolate-chip</span></span>
+              <span class="bar-top"><i></i><i></i><i></i><span class="url">cozycookie.club/recipes/chocolate-chip</span></span>
               <span class="page">
-                <small>Cozy Cookie Club</small>
-                <h4>The softest chocolate chip cookies</h4>
+                <strong>The softest chocolate chip cookies</strong>
                 <span class="ln" style="width: 46%"></span><span class="ln" style="width: 38%"></span><span class="ln" style="width: 42%"></span>
                 <span class="cookie"></span>
                 <span class="mao-says" id="maoSays"><b>Mao</b><span id="maoSaysText"></span></span>
-                <span class="mao-demo" id="maoDemo"><img class="mao-still" src="assets/mao-bust.webp" width="600" height="548" alt="" decoding="async" /></span>
+                <span class="mao-demo" id="maoDemo"><img class="mao-still" src="assets/mao-bust.webp" width="600" height="548" alt="" loading="lazy" decoding="async" /></span>
               </span>
             </span>
-            <span class="stamp">Free Chrome extension</span>
           </span>
         </a>
-        <div class="world-copy reveal" style="--i: 1">
-          <p class="kicker">02 · In your browser</p>
-          <h2 data-perch>A witch in <em>your browser.</em></h2>
-          <p>Mao is an apprentice witch who sits in the corner of any page. She knows what you are reading, talks with you by voice or text, remembers you, keeps your reminders and has a lot to say when you open YouTube again.</p>
-          <ul class="tags"><li>Free</li><li>Chrome and Edge</li><li>Private by default</li></ul>
-          <div class="world-links">
-            <a class="btn primary" href="https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog" target="_blank" rel="noopener">Add Mao to Chrome</a>
-            <a class="more" href="https://www.youtube.com/watch?v=oaXhaltrh7Q" target="_blank" rel="noopener">Watch her in action <span aria-hidden="true">→</span></a>
+        <div>
+          <p class="where">Free extension for Chrome and Edge</p>
+          <h2>A witch in your browser</h2>
+          <p>Mao is an apprentice witch who sits in the corner of any page. She knows what you're reading, talks by voice or text, remembers you, keeps your reminders and has a lot to say when you open YouTube again. Private by default.</p>
+          <p class="cta">
+            <a class="btn ink" href="https://chromewebstore.google.com/detail/mao-ai-companion/cjkmldjkdbgeppopnpghlegaechjldog" target="_blank" rel="noopener">Add Mao to Chrome</a>
+            <a class="txt" href="mao/privacy.html">Privacy policy</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chess -->
+    <section id="chess" class="band board" data-say="I tried chess once. I ate the knight.">
+      <div class="edge checks" aria-hidden="true"></div>
+      <div class="wrap board-grid">
+        <div>
+          <p class="where">Chessbuddy, in your browser</p>
+          <h2>A coach who talks you through it</h2>
+          <p>Play a game with a coach who watches the position, explains the why behind a move out loud and has strong opinions about your openings.</p>
+          <p class="cta">
+            <a class="btn sun" href="https://chessbuddy.live" target="_blank" rel="noopener">Play on chessbuddy.live</a>
+            <a class="txt" href="https://www.youtube.com/watch?v=cvCYvvUymWw" target="_blank" rel="noopener">Watch it in action</a>
+          </p>
+        </div>
+        <div class="match">
+          <div class="squares" id="squares" role="img" aria-label="A chessboard playing through Legal's mate, a famous queen sacrifice"></div>
+          <p class="coach" id="coach"><b>Legal's mate</b><span>White gives up the queen and wins in seven moves. Watch.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos -->
+    <section id="watch" class="band night" data-say="this is where they really come alive.">
+      <div class="wrap">
+        <h2>Better in motion</h2>
+        <div class="cinema">
+          <div class="screen" id="film">
+            <a class="yt" href="https://www.youtube.com/watch?v=EnMPpSlux08" target="_blank" rel="noopener" data-yt="EnMPpSlux08">
+              <img src="https://i.ytimg.com/vi/EnMPpSlux08/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+              <i class="play" aria-hidden="true"></i>
+              <span class="sr">Play the video: Talk to Femme in Drunken Goddess Reflux</span>
+            </a>
           </div>
-          <p class="aside"><a href="mao/privacy.html">Mao's privacy policy</a></p>
+          <p class="small every"><a href="https://www.youtube.com/@AlystriaAI" target="_blank" rel="noopener">Every video on YouTube</a></p>
+          <div class="playlist" id="playlist">
+            <a href="https://www.youtube.com/watch?v=EnMPpSlux08" target="_blank" rel="noopener" data-id="EnMPpSlux08" aria-current="true"><img src="https://i.ytimg.com/vi/EnMPpSlux08/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" /><span><b>Talk to Femme</b>Drunken Goddess Reflux</span></a>
+            <a href="https://www.youtube.com/watch?v=po4VHr2LJGg" target="_blank" rel="noopener" data-id="po4VHr2LJGg"><img src="https://i.ytimg.com/vi/po4VHr2LJGg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" /><span><b>AI quests, photos, music and full setup</b>Cyberpunk 2077</span></a>
+            <a href="https://www.youtube.com/watch?v=oaXhaltrh7Q" target="_blank" rel="noopener" data-id="oaXhaltrh7Q"><img src="https://i.ytimg.com/vi/oaXhaltrh7Q/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" /><span><b>An AI witch now lives in my browser</b>Mao</span></a>
+            <a href="https://www.youtube.com/watch?v=K1X4xf-1i_8" target="_blank" rel="noopener" data-id="K1X4xf-1i_8"><img src="https://i.ytimg.com/vi/K1X4xf-1i_8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" /><span><b>I made an AI companion mod</b>The Blood of Dawnwalker</span></a>
+            <a href="https://www.youtube.com/watch?v=cvCYvvUymWw" target="_blank" rel="noopener" data-id="cvCYvvUymWw"><img src="https://i.ytimg.com/vi/cvCYvvUymWw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" /><span><b>Coaches that understand your game</b>Chessbuddy</span></a>
+            <a href="https://www.youtube.com/watch?v=eLBwrMCXCeE" target="_blank" rel="noopener" data-id="eLBwrMCXCeE"><img src="https://i.ytimg.com/vi/eLBwrMCXCeE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" /><span><b>AI desktop pets</b>An experiment</span></a>
+          </div>
         </div>
-      </article>
-    </section>
-
-    <!-- More worlds -->
-    <section id="worlds" class="section" data-say="they get around, these friends of mine.">
-      <div class="section-head reveal">
-        <p class="kicker">03 · More worlds</p>
-        <h2 data-perch>Other places <em>they live.</em></h2>
-        <p class="sub">The same idea everywhere: a character who is actually there with you, not a menu wearing a face.</p>
-      </div>
-      <div class="realms">
-        <a class="realm reveal" href="https://www.nexusmods.com/drunkengoddessreflux/mods/35" target="_blank" rel="noopener" data-hover-say="she drinks. I had one sip of cider once.">
-          <span class="pic"><img src="assets/shots/femme-s.webp" alt="Femme, a horned woman with long pink hair, talks at her bar with her reply shown as a subtitle" width="800" height="450" loading="lazy" decoding="async" /><span class="stamp">Drunken Goddess Reflux</span></span>
-          <span class="realm-body">
-            <b>Femme Soule AI</b>
-            <span>Talk to Femme by typing or with your mic. She answers in her own words, remembers what you tell her and says new lines in duels. No key or account needed.</span>
-            <em class="go">Get it on Nexus Mods <span aria-hidden="true">→</span></em>
-          </span>
-        </a>
-        <a class="realm reveal" href="https://www.nexusmods.com/thebloodofdawnwalker/mods/622" target="_blank" rel="noopener" data-hover-say="companions who talk back. and fight. mostly fight.">
-          <span class="pic"><img src="assets/shots/dw-companions-s.webp" alt="Five companions in armour and travelling clothes gather on a mountain path in The Blood of Dawnwalker" width="800" height="450" loading="lazy" decoding="async" /><span class="stamp">The Blood of Dawnwalker</span></span>
-          <span class="realm-body">
-            <b>AI NPC Companions System</b>
-            <span>Summon characters, creatures and even enemies to travel and fight beside you, and talk with them by voice or text, with subtitles, lip sync and group talks. Horde battles and a first person view too.</span>
-            <em class="go">Get it on Nexus Mods <span aria-hidden="true">→</span></em>
-          </span>
-        </a>
-        <a class="realm reveal" style="--i: 1" href="https://www.nexusmods.com/thebloodofdawnwalker/mods/672" target="_blank" rel="noopener" data-hover-say="can I ride the bear? please?">
-          <span class="pic"><img src="assets/shots/dw-mount-s.webp" alt="A great wolf stands in a sunlit forest clearing, ready to be ridden" width="800" height="499" loading="lazy" decoding="async" /><span class="stamp">The Blood of Dawnwalker</span></span>
-          <span class="realm-body">
-            <b>Rideable Mount Companions</b>
-            <span>Ride wolves, bears, boars and gargoyles into battle. Each beast has its own voice and personality, and answers when you talk to it.</span>
-            <em class="go">Get it on Nexus Mods <span aria-hidden="true">→</span></em>
-          </span>
-        </a>
-        <a class="realm reveal" style="--i: 2" href="https://chessbuddy.live" target="_blank" rel="noopener" data-hover-say="I tried chess once. I ate the knight.">
-          <span class="pic"><img src="https://i.ytimg.com/vi/cvCYvvUymWw/maxresdefault.jpg" alt="A chess game beside a coach who watches the position and answers in a spoken voice" width="1280" height="720" loading="lazy" decoding="async" /><span class="stamp">In your browser</span></span>
-          <span class="realm-body">
-            <b>Chess coaches</b>
-            <span>A chess game you can talk through. Coaches watch the position, explain the why behind a move and have strong opinions about your openings.</span>
-            <em class="go">Play on chessbuddy.live <span aria-hidden="true">→</span></em>
-          </span>
-        </a>
-      </div>
-      <p class="aside reveal">More for Drunken Goddess Reflux: <a href="https://femme-soule-ai-docs.pages.dev" target="_blank" rel="noopener">the guide to Femme Soule AI</a> and <a href="https://www.nexusmods.com/drunkengoddessreflux/mods/36" target="_blank" rel="noopener">Mod Settings Menu</a>, one settings menu that other mods can use.</p>
-    </section>
-
-    <!-- Watch -->
-    <section id="watch" class="section" data-say="this is where they really come alive.">
-      <div class="section-head reveal">
-        <p class="kicker">04 · See them move</p>
-        <h2 data-perch>Better in <em>motion.</em></h2>
-        <p class="sub">Demos and devlogs from the channel, where you can see them listen, answer and get things wrong in their own charming ways.</p>
-      </div>
-      <div class="videos">
-        <a class="video feature reveal" href="https://www.youtube.com/watch?v=EnMPpSlux08" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/EnMPpSlux08/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>Newest · Drunken Goddess Reflux</small><b>Talk to Femme in Drunken Goddess Reflux</b><span class="vdesc">Ask her anything by typing or out loud, and hear what she has to say about it during a duel.</span></span>
-        </a>
-        <a class="video reveal" href="https://www.youtube.com/watch?v=oaXhaltrh7Q" target="_blank" rel="noopener" data-hover-say="that's me! in the corner! I'm famous.">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/oaXhaltrh7Q/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>Browser companion</small><b>An AI witch now lives in my browser</b></span>
-        </a>
-        <a class="video reveal" style="--i: 1" href="https://www.youtube.com/watch?v=K1X4xf-1i_8" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/K1X4xf-1i_8/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>The Blood of Dawnwalker</small><b>I made an AI companion mod for The Blood of Dawnwalker</b></span>
-        </a>
-        <a class="video reveal" style="--i: 1" href="https://www.youtube.com/watch?v=cvCYvvUymWw" target="_blank" rel="noopener">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/cvCYvvUymWw/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>Chess coaches</small><b>AI chess coaches that actually understand your game</b></span>
-        </a>
-        <a class="video reveal" style="--i: 2" href="https://www.youtube.com/watch?v=eLBwrMCXCeE" target="_blank" rel="noopener" data-hover-say="family video! I'm not in it. rude.">
-          <span class="thumb"><img src="https://i.ytimg.com/vi/eLBwrMCXCeE/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><i class="play" aria-hidden="true"></i></span>
-          <span class="vmeta"><small>Desktop pets</small><b>AI desktop pets</b></span>
-        </a>
-      </div>
-      <div class="channel reveal">
-        <a class="btn ghost" href="https://www.youtube.com/@AlystriaAI" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 8.5v7l6-3.5z" fill="currentColor" /><rect x="2.5" y="4.5" width="19" height="15" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-          Every video on YouTube
-        </a>
       </div>
     </section>
 
-    <!-- Principles -->
-    <section id="made" class="section" data-say="the part I'm proudest of.">
-      <div class="section-head reveal">
-        <p class="kicker">05 · How they're made</p>
-        <h2 data-perch>Small studio, <em>big feelings.</em></h2>
-      </div>
-      <ol class="principles">
-        <li class="reveal" style="--i: 0">
-          <span class="num">i.</span>
-          <h3>Free to play with</h3>
-          <p>Everything here is released for free. If you would like to help keep it that way, there is a Patreon.</p>
-        </li>
-        <li class="reveal" style="--i: 1">
-          <span class="num">ii.</span>
-          <h3>On your machine, if you like</h3>
-          <p>Where it is possible, characters think and speak locally on your own PC. No account, no key, no internet connection.</p>
-        </li>
-        <li class="reveal" style="--i: 2">
-          <span class="num">iii.</span>
-          <h3>Presence over polish</h3>
-          <p>Lip sync, eye contact, a remark about the fight you just won. The small details that make someone feel like they are actually there.</p>
-        </li>
-        <li class="reveal" style="--i: 3">
-          <span class="num">iv.</span>
-          <h3>Made by one person</h3>
-          <p>Alystria is a personal studio. Fewer things, made carefully, and shared as they are built.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Chat -->
-    <section id="hello" class="section" data-say="oh! you want to talk?">
-      <div class="section-head reveal">
-        <p class="kicker">06 · Say hello</p>
-        <h2 data-perch>Talk to Mao.</h2>
-        <p class="sub">Here Mao is only a tiny scripted version of herself. The real one, and her friends, are much better listeners.</p>
-      </div>
-      <div class="chat reveal" role="region" aria-label="Chat with Mao" data-perch data-perch-top>
-        <ol class="log" id="log" role="log" aria-live="polite"></ol>
-        <div class="chips" id="chips">
-          <button type="button">Who are you?</button>
-          <button type="button">What do you make?</button>
-          <button type="button">Tell me about Night City</button>
-          <button type="button">Is it free?</button>
+    <!-- The same skyline, later that night -->
+    <section id="hello" class="band late" data-say="oh! you want to talk?">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="wrap late-grid">
+        <div>
+          <h2>Say hello to Mao</h2>
+          <p>She answers in her own words, out loud if you like. Ask about the mods, ask for a spell, or have her show you around. The Mao in the browser extension also reads along with your pages and keeps your reminders.</p>
+          <dl>
+            <div><dt>Free</dt><dd>Everything on this page. Patreon helps keep it that way.</dd></div>
+            <div><dt>Yours</dt><dd>Where possible, characters think and speak on your own PC, offline.</dd></div>
+            <div><dt>Handmade</dt><dd>One person makes all of this, and shares it as it's built.</dd></div>
+          </dl>
         </div>
-        <form class="say" id="sayForm" autocomplete="off">
-          <label class="sr" for="sayInput">Message Mao</label>
-          <input id="sayInput" type="text" maxlength="160" placeholder="Say something to Mao…" />
-          <button type="submit" aria-label="Send">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V6M6 11.5 12 5.5l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </button>
-        </form>
+        <div class="chat" role="region" aria-label="Chat with Mao">
+          <ol class="log" id="log" role="log" aria-live="polite"></ol>
+          <div class="chips" id="chips">
+            <button type="button">Who are you?</button>
+            <button type="button">Cast a spell</button>
+            <button type="button">Make it night</button>
+            <button type="button">Tell me about Femme</button>
+          </div>
+          <form class="say" id="sayForm" autocomplete="off">
+            <label class="sr" for="sayInput">Message Mao</label>
+            <input id="sayInput" type="text" maxlength="300" enterkeyhint="send" placeholder="Say something to Mao" />
+            <button class="mic" type="button" aria-pressed="false" aria-label="Speak instead of typing" title="Speak instead of typing"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></button>
+            <button class="voice" type="button" aria-pressed="true" aria-label="Mao's voice"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="currentColor" /><path class="waves" d="M15 9q2 3 0 6M18 6.500q4 5.500 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" /><path class="mute" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" /></svg></button>
+            <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V6M6 11.5 12 5.5l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          </form>
+          <p class="note">Real AI for adults (18+). Your messages go to Kilo and its free AI providers, who may store them and train on them, so keep private things private. Mao remembers this chat in your browser only. <button type="button" id="forget">Forget me</button></p>
+        </div>
+      </div>
+      <div class="town" aria-hidden="true">
+        <div class="moon small-moon"></div>
+        <img src="assets/scene/far-night.svg" alt="" loading="lazy" /><img src="assets/scene/mid-night.svg" alt="" loading="lazy" /><img src="assets/scene/near-night.svg" alt="" loading="lazy" />
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="foot" data-say="come back soon, okay?">
-    <h2 data-perch class="reveal">Follow along.</h2>
-    <div class="links">
-      <a class="reveal" style="--i: 0" href="https://www.youtube.com/@AlystriaAI" target="_blank" rel="noopener" data-hover-say="subscribe! (I'm not allowed to say that.)">
-        <b>YouTube</b><span>demos and devlogs</span>
-      </a>
-      <a class="reveal" style="--i: 1" href="https://www.nexusmods.com/profile/AlystriaAI/mods" target="_blank" rel="noopener" data-hover-say="every mod, all in one place.">
-        <b>Nexus Mods</b><span>every mod</span>
-      </a>
-      <a class="reveal" style="--i: 2" href="https://discord.gg/MYHSUegND7" target="_blank" rel="noopener" data-hover-say="bring snacks.">
-        <b>Discord</b><span>help, ideas, hanging out</span>
-      </a>
-      <a class="reveal" style="--i: 3" href="https://www.patreon.com/cw/AlystriaAI" target="_blank" rel="noopener" data-hover-say="this keeps the lights on. and me.">
-        <b>Patreon</b><span>support the work</span>
-      </a>
-      <a class="reveal" style="--i: 4" href="https://x.com/AlystriaAi" target="_blank" rel="noopener">
-        <b>X</b><span>short updates</span>
-      </a>
-      <a class="reveal" style="--i: 5" href="https://www.linkedin.com/company/alystria-ai/" target="_blank" rel="noopener" data-hover-say="I have to wear a tie on that one.">
-        <b>LinkedIn</b><span>the grown up page</span>
-      </a>
+    <div class="wrap">
+      <ul>
+        <li><a href="https://discord.gg/MYHSUegND7" target="_blank" rel="noopener" data-hover-say="bring snacks.">Discord</a></li>
+        <li><a href="https://www.youtube.com/@AlystriaAI" target="_blank" rel="noopener" data-hover-say="subscribe! (I'm not allowed to say that.)">YouTube</a></li>
+        <li><a href="https://www.nexusmods.com/profile/AlystriaAI/mods" target="_blank" rel="noopener">Nexus Mods</a></li>
+        <li><a href="https://www.patreon.com/cw/AlystriaAI" target="_blank" rel="noopener" data-hover-say="this keeps the lights on. and me.">Patreon</a></li>
+        <li><a href="https://x.com/AlystriaAi" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.linkedin.com/company/alystria-ai/" target="_blank" rel="noopener" data-hover-say="I have to wear a tie on that one.">LinkedIn</a></li>
+        <li><a href="https://github.com/alystria-ai" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <p>© <span id="year">2026</span> Alystria, made by one person and a few characters. Mao is the Live2D sample model by Live2D Inc., used under the <a href="https://www.live2d.com/eula/live2d-free-material-license-agreement_en.html" target="_blank" rel="noopener">Free Material License</a>. Cubism Core is also © Live2D Inc. The games belong to their makers. These are fan made mods.</p>
     </div>
-    <p class="fine">© <span id="year">2026</span> Alystria · made by one person and a few characters · <a href="https://github.com/alystria-ai" target="_blank" rel="noopener">GitHub</a></p>
-    <p class="fine credit">Mao is the Live2D sample model by Live2D Inc., used under the <a href="https://www.live2d.com/eula/live2d-free-material-license-agreement_en.html" target="_blank" rel="noopener">Free Material License</a>. Cubism Core is also © Live2D Inc. Cyberpunk 2077 and The Blood of Dawnwalker belong to their makers. These are fan made mods.</p>
   </footer>
+
+  <!-- Talking to Mao from anywhere on the page -->
+  <form class="talk" id="talk" autocomplete="off" hidden aria-label="Talk to Mao">
+    <button type="button" class="way" id="talkWay" hidden></button>
+    <div class="row">
+      <label class="sr" for="talkInput">Message Mao</label>
+      <input id="talkInput" type="text" maxlength="300" enterkeyhint="send" placeholder="Talk to Mao" />
+      <button class="mic" type="button" aria-pressed="false" aria-label="Speak instead of typing" title="Speak instead of typing"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></button>
+      <button class="voice" type="button" aria-pressed="true" aria-label="Mao's voice"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="currentColor" /><path class="waves" d="M15 9q2 3 0 6M18 6.500q4 5.500 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" /><path class="mute" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" /></svg></button>
+      <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V6M6 11.5 12 5.5l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+      <button type="button" id="talkClose" aria-label="Stop talking"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" /></svg></button>
+    </div>
+    <p class="note">Real AI for adults (18+). Your messages go to Kilo and its free AI providers, who may store them and train on them, so keep private things private.</p>
+  </form>
 
   <!-- Mao, the resident character -->
   <div class="bubble" id="bubble" aria-hidden="true"></div>
@@ -414,6 +379,6 @@
     <img class="mao-body" src="assets/mao-bust.webp" width="184" height="168" alt="" decoding="async" />
     <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
   </div>
-  <noscript><style>.mao, .chat, .motion-toggle, .psst { display: none; }</style><p class="noscript">Mao and the chat need JavaScript, but everything else is here.</p></noscript>
+  <noscript><style>.mao, .chat, .talk, .motion-toggle, .psst, .match, .reel-bar { display: none; }</style></noscript>
 </body>
 </html>

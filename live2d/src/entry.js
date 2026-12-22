@@ -19,7 +19,10 @@ const CALM = [
   ["TapBody", 0, 3.47],
   ["TapBody", 1, 4.4],
 ];
-const GESTURES = { hat: ["TapBody", 2, 4.2], sparkle: ["TapBody", 3, 7.8], heart: ["TapBody", 4, 9.3] };
+const GESTURES = { hat: ["TapBody", 2, 4.2], sparkle: ["TapBody", 3, 7.8], heart: ["TapBody", 4, 9.3], rabbit: ["TapBody", 5, 9.2] };
+// light effects need a dark page behind them to blend with; on ours they turn into flat orange discs, so they stay off
+const GLOWS = ["ParamAuraOn", "ParamSphereOn", "ParamHealLightOn", "ParamStrengthenLightOn", "ParamHeartLightOn", "ParamExplosionOn", "ParamExplosionChargeOn"];
+const VOWELS = ["A", "I", "U", "E", "O"];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -36,6 +39,7 @@ export async function createMao(host, { width, height, state }) {
   });
   app.canvas.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none";
   host.appendChild(app.canvas);
+  app.ticker.maxFPS = 60; // enough for her, also on 144 Hz screens
 
   const model = await Live2DModel.from(new URL(MODEL_URL, document.baseURI).href, {
     autoHitTest: false,
@@ -100,6 +104,8 @@ export async function createMao(host, { width, height, state }) {
   let sleepAmt = 0;
   let happyAmt = 0;
   let dizzyAmt = 0;
+  const mood = { sad: 0, surprised: 0, shy: 0, pout: 0 };
+  const mouth = { A: 0, I: 0, U: 0, E: 0, O: 0 };
   let lx = 0, ly = 0;
   let firstFrame = () => {};
   const ready = new Promise((r) => (firstFrame = r));
@@ -115,6 +121,11 @@ export async function createMao(host, { width, height, state }) {
     sleepAmt += ((s.sleeping ? 1 : 0) - sleepAmt) * k;
     happyAmt += ((s.happy ? 1 : 0) - happyAmt) * k * 1.4;
     dizzyAmt += ((s.dizzy ? 1 : 0) - dizzyAmt) * k;
+    for (const m in mood) mood[m] += ((s.mood === m ? 1 : 0) - mood[m]) * k;
+    // s.mouth is [vowel, how open]: her lips follow what she is saying
+    const lips = 1 - Math.exp(-dt * 24);
+    for (const v of VOWELS) mouth[v] += ((s.mouth && s.mouth[0] === v ? s.mouth[1] : 0) - mouth[v]) * lips;
+    const talking = Math.max(...VOWELS.map((v) => mouth[v]));
     lx += (clamp(s.lookX, -1, 1) - lx) * k;
     ly += (clamp(s.lookY, -1, 1) - ly) * k;
 
@@ -124,18 +135,32 @@ export async function createMao(host, { width, height, state }) {
     add("ParamAngleZ", Math.sin(t * 9) * 14 * dizzyAmt + sleepAmt * 7);
     add("ParamBodyAngleX", lx * 5 * awake);
 
-    const open = (1 - blinkAmount(now)) * (1 - sleepAmt) * (1 - 0.35 * dizzyAmt);
-    set("ParamEyeLOpen", clamp(open, 0, 1.1));
-    set("ParamEyeROpen", clamp(open, 0, 1.1));
+    const open = (1 - blinkAmount(now)) * (1 - sleepAmt) * (1 - 0.35 * dizzyAmt) * (1 + 0.2 * mood.surprised);
+    set("ParamEyeLOpen", clamp(open, 0, 1.2));
+    set("ParamEyeROpen", clamp(open, 0, 1.2));
     set("ParamEyeLSmile", happyAmt);
     set("ParamEyeRSmile", happyAmt);
     set("ParamEyeBallX", clamp(lx + Math.sin(t * 11) * dizzyAmt, -1, 1) * awake);
     set("ParamEyeBallY", clamp(-ly + Math.cos(t * 9) * dizzyAmt, -1, 1) * awake);
-    set("ParamCheek", clamp(happyAmt + dizzyAmt * 0.4, 0, 1));
+    set("ParamCheek", clamp(happyAmt + dizzyAmt * 0.4 + mood.shy, 0, 1));
     set("ParamEyeEffect", happyAmt);
-    set("ParamMouthUp", happyAmt * 0.9);
-    set("ParamA", happyAmt * 0.4);
-    set("ParamO", dizzyAmt * 0.5);
+    set("ParamMouthUp", clamp(happyAmt * 0.9 - mood.sad - mood.pout, -1, 1));
+    set("ParamMouthDown", mood.sad);
+    set("ParamMouthAngry", mood.pout);
+    set("ParamMouthAngryLine", mood.pout);
+    for (const side of ["L", "R"]) {
+      add(`ParamBrow${side}Angle`, -mood.sad - mood.shy * 0.8);
+      add(`ParamBrow${side}Form`, mood.surprised - mood.sad - mood.shy * 0.8);
+      add(`ParamBrow${side}Y`, mood.surprised * 0.6 - mood.pout * 0.4);
+      add(`ParamEye${side}Form`, mood.pout);
+    }
+    add("ParamAngleZ", Math.sin(t * 3.1) * 3 * talking);
+    for (const id of GLOWS) set(id, 0);
+    set("ParamA", Math.max(mouth.A, happyAmt * 0.4 * (1 - Math.min(1, talking * 3))));
+    set("ParamI", mouth.I);
+    set("ParamU", mouth.U);
+    set("ParamE", mouth.E);
+    set("ParamO", Math.max(mouth.O, dizzyAmt * 0.5, mood.surprised * 0.45 * (1 - Math.min(1, talking * 3))));
     firstFrame();
   };
 
@@ -157,7 +182,9 @@ export async function createMao(host, { width, height, state }) {
     resize(w, h) {
       if (Math.round(w) === Math.round(width) && Math.round(h) === Math.round(height)) return;
       app.renderer.resize(w, h);
+      app.canvas.style.width = app.canvas.style.height = "100%"; // the renderer writes its own size here
       layout(w, h);
+      app.render(); // straight away, so there is no empty frame
     },
     snapshot: () => app.renderer.extract.base64(app.stage),
     headAt: () => ({ x: width / 2 + (HEAD.x - FRAME.cx) * scale, y: (HEAD.y - FRAME.y0) * scale }),

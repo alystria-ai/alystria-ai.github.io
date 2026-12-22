@@ -9,57 +9,29 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,18..144,300..500,100;1,18..144,300..400,100&family=Figtree:wght@400..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: dark; --ink: #fff6ec; --muted: #c6c9ee; --peach: #ffb15e; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 32px 16px;
-      text-align: center;
-      color: var(--ink);
-      font-family: "Figtree", system-ui, sans-serif;
-      background:
-        radial-gradient(120% 70% at 70% 110%, rgba(255, 177, 94, 0.26), transparent 60%),
-        radial-gradient(90% 60% at 10% 100%, rgba(255, 92, 200, 0.2), transparent 60%),
-        linear-gradient(180deg, #0b0d36 0%, #14185a 45%, #2a2f86 100%);
-    }
-    .mao { width: 220px; height: auto; margin: 0 auto 0; animation: drift 5s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(255, 177, 94, 0.5)); }
-    @keyframes drift { 50% { transform: translate(8px, -10px) rotate(4deg); } }
-    h1 {
-      margin: 18px 0 8px;
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 400;
-      font-variation-settings: "SOFT" 100, "opsz" 144;
-      font-size: clamp(48px, 10vw, 96px);
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    h1 em { font-style: italic; color: var(--peach); }
-    p { margin: 0 auto; max-width: 40ch; color: var(--muted); font-size: 18px; line-height: 1.6; }
-    a.btn {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      color: #1a1240;
-      font-weight: 600;
-      text-decoration: none;
-      background: linear-gradient(100deg, #ffb15e, #ff7fa8 30%, #c279ff 62%, #55b6ff);
-    }
-    a.btn:focus-visible { outline: 2px solid #55b6ff; outline-offset: 3px; }
+    body { margin: 0; min-height: 100svh; overflow: hidden; color: #fff0d2; font: 500 18px/1.6 "Zen Kaku Gothic New", system-ui, sans-serif; background: linear-gradient(#0b1036, #232a6e 46%, #56418a 74%, #c06a86 92%); }
+    .town img { position: absolute; left: 0; bottom: 0; width: 100%; height: max(26vw, 32svh); object-fit: cover; object-position: 50% 100%; }
+    main { position: relative; padding: 7svh 20px 0; text-align: center; }
+    .moon { position: relative; width: 210px; height: 210px; margin: 0 auto 40px; border-radius: 50%; background: #fff0d2; box-shadow: 0 0 0 26px rgba(255, 240, 210, 0.1); }
+    .mao { position: absolute; left: 2px; top: 6px; width: 206px; height: auto; animation: drift 5s ease-in-out infinite; }
+    @keyframes drift { 50% { transform: translate(8px, -12px) rotate(5deg); } }
+    h1 { margin: 0 0 10px; font: 400 clamp(42px, 8vw, 92px)/1 "Dela Gothic One", "Arial Black", sans-serif; letter-spacing: -0.02em; }
+    p { margin: 0 auto; max-width: 34em; }
+    a { display: inline-block; margin-top: 24px; padding: 13px 28px; border-radius: 16px; background: #ff8f3f; color: #0c1030; font-weight: 900; text-decoration: none; box-shadow: 0 5px 0 #b8511a; }
+    a:focus-visible { outline: 3px solid #fff0d2; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) { .mao { animation: none; } }
   </style>
 </head>
 <body>
+  <div class="town" aria-hidden="true"><img src="/assets/scene/far-night.svg" alt="" /><img src="/assets/scene/mid-night.svg" alt="" /><img src="/assets/scene/near-night.svg" alt="" /></div>
   <main>
-    <img class="mao" src="/assets/mao-bust.webp" width="220" height="201" alt="" />
-    <h1>Mao got <em>lost.</em></h1>
+    <div class="moon"><img class="mao" src="/assets/mao-bust.webp" width="206" height="188" alt="" /></div>
+    <h1>Mao got lost</h1>
     <p>This page doesn't exist, or it wandered off somewhere. Mao looked everywhere. Twice. She checked under the hat.</p>
-    <a class="btn" href="/">Take me home</a>
+    <a href="/">Take me home</a>
   </main>
 </body>
 </html>
