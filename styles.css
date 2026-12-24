@@ -188,6 +188,24 @@ h3 { font-size: clamp(24px, 3vw, 38px); }
 .shelf [aria-pressed="true"] svg { transform: translateY(-16px) scale(1.12); }
 .shelf [aria-pressed="true"] { text-decoration: underline 3px; text-underline-offset: 5px; }
 
+/* Attack on Titan 3: a pale morning, the wall, and somebody behind it */
+.wall { background: linear-gradient(#a9cfd0, #f3e3b6 46%); color: var(--ink); padding-block: 0; }
+.awning { height: clamp(44px, 5vw, 84px); background: repeating-linear-gradient(90deg, var(--pink) 0 60px, #fff3e2 60px 120px); -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 29px) no-repeat, radial-gradient(circle at 30px 0, #000 29.5px, transparent 30px) left bottom / 60px 30px repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 29px) no-repeat, radial-gradient(circle at 30px 0, #000 29.5px, transparent 30px) left bottom / 60px 30px repeat-x; }
+.wall-top { position: relative; overflow: clip; padding-block: clamp(56px, 7vw, 110px) clamp(70px, 8vw, 130px); }
+.wall-top .wrap { position: relative; z-index: 1; }
+.wall-top .wrap > * { max-width: min(34rem, 54%); }
+.wall-top .wrap > p:not(.where):not(.cta) { margin-top: 18px; font-weight: 700; }
+.giant { position: absolute; right: 1vw; bottom: -5%; width: clamp(300px, 47vw, 860px); height: auto; }
+.stone { position: relative; background: url(assets/scene/wall.svg) center top / 720px 480px; padding-block: clamp(110px, 10vw, 160px) max(25vw, 290px); }
+.stone::before { content: ""; position: absolute; left: 0; right: 0; top: -36px; height: 80px; background: url(assets/scene/walkway.svg) center / 720px 80px; }
+.posts { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(18px, 2.4vw, 34px); }
+.posts figure { background: #f8edcf; padding: 10px 10px 0; box-shadow: 0 7px 0 rgba(74, 55, 24, 0.45); }
+.posts figure:first-child { grid-row: span 2; align-self: center; }
+.posts img { width: 100%; height: auto; }
+.posts figcaption { padding: 10px 8px 14px; font-weight: 700; }
+.stone .small { width: fit-content; padding: 10px 18px; background: #f8edcf; }
+.roofs { position: absolute; left: 0; right: 0; bottom: -1px; height: max(21.9vw, 250px); background: url(assets/scene/roofs.svg) center bottom / cover no-repeat; }
+
 /* Dawnwalker: a red valley, pines and mist */
 .wild { background: linear-gradient(#5d1830, #a63a4d 46%, #3b0f20 80%); padding-bottom: clamp(190px, 21vw, 340px); overflow: hidden; isolation: isolate; }
 .wild-art { position: absolute; inset: 0; z-index: -1; }
@@ -361,6 +379,8 @@ dt { font-family: var(--display); font-size: 19px; color: #ffd98a; }
     @keyframes settle { from { translate: 0 70px; } }
     .wild .redmoon { animation: rise linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
     @keyframes rise { from { translate: 0 45vh; } }
+    .giant { animation: peek linear both; animation-timeline: view(); animation-range: entry 20% cover 48%; }
+    @keyframes peek { from { translate: 0 82%; } }
     .hills { animation: slow linear both; animation-timeline: view(); }
     @keyframes slow { from { translate: 0 60px; } to { translate: 0 -30px; } }
     .splat { animation: splash linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
@@ -380,6 +400,10 @@ dt { font-family: var(--display); font-size: 19px; color: #ffd98a; }
   .every { order: 2; }
 }
 @media (max-width: 760px) {
+  .wall-top { padding-bottom: 62vw; }
+  .wall-top .wrap > * { max-width: none; }
+  .giant { right: 50%; margin-right: -42vw; width: 84vw; }
+  .posts { grid-template-columns: 1fr; }
   /* on a phone the title sits in the sky and Mao stands below it, against the moon */
   .hero { min-height: max(760px, 100svh); }
   .hero-copy { padding-top: 88px; }

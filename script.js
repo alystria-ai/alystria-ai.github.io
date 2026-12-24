@@ -33,6 +33,7 @@
     mounts: "https://www.nexusmods.com/thebloodofdawnwalker/mods/672",
     nexus: "https://www.nexusmods.com/profile/AlystriaAI/mods",
     femme: "https://www.nexusmods.com/drunkengoddessreflux/mods/35",
+    aot3: "https://www.nexusmods.com/attackontitan3/mods/15",
   };
 
   // Calls `fn(visible)` whenever `el` scrolls in or out of view.
@@ -41,7 +42,7 @@
   }
 
   // Browsers keep a page for ten minutes. If this copy is older than what is published, load the new one, once.
-  const VERSION = "20261223g";
+  const VERSION = "20261225a";
   if (location.protocol === "https:") {
     fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((v) => {
       v = v.trim();
@@ -69,7 +70,7 @@
           document.head.appendChild(s);
         });
       }
-      return import("./live2d/mao-live2d.js?v=20261223g");
+      return import("./live2d/mao-live2d.js?v=20261225a");
     })());
     return {
       available: webgl && !saveData,
@@ -812,7 +813,7 @@
       screen.replaceChildren(box);
     };
     const first = $(".yt", screen);
-    first.addEventListener("click", (e) => { if (plain(e)) { e.preventDefault(); play(first.dataset.yt, "Talk to Femme"); } });
+    first.addEventListener("click", (e) => { if (plain(e)) { e.preventDefault(); play(first.dataset.yt, $("#playlist b").textContent); } });
     const items = $$("#playlist a");
     items.forEach((a) => a.addEventListener("click", (e) => {
       if (!plain(e)) return;
@@ -959,7 +960,8 @@
       [/\b(skippy|gun|pistol)\b/, `${a(LINKS.skippy, "AI Skippy")} is a talking smart pistol with two personalities. Neither of them is calm.`],
       [/\b(dawnwalker|coen|vampire|vampires)\b/, `In The Blood of Dawnwalker you can summon ${a(LINKS.dawnwalker, "companions who talk and fight")} beside you, and even ${a(LINKS.mounts, "ride wolves and bears")} who answer back.`],
       [/\b(horse|mount|mounts|wolf|bear|ride|riding)\b/, `${a(LINKS.mounts, "Rideable Mount Companions")}: wolves, bears, boars and gargoyles you can ride and talk to. I asked for a broom. Nobody listened.`],
-      [/\b(femme|drunken|goddess|reflux|duel|duels)\b/, `${a(LINKS.femme, "Femme Soule AI")} lets you talk to Femme in Drunken Goddess Reflux. She remembers what you tell her and has new things to say in duels. I am told the drinks are strong.`],
+      [/\b(femme|drunken|goddess|reflux|duel|duels)\b/, `${a(LINKS.femme, "Femme Soule AI")} lets you talk to Femme in Drunken Goddess Reflux. She remembers what you tell her and has new things to say in duels. Between duels you can talk to the souls in the paintings, too. I am told the drinks are strong.`],
+      [/\b(aot ?3?|attack on titan|titans?|levi|mikasa|armin|hange|petra|erwin)\b/, `${a(LINKS.aot3, "AOT3 AI Companions")} lets you talk to the characters of Attack on Titan 3 by typing or speaking. They answer with a voice, remember you and can follow you. I stay on my side of the wall.`],
       [/\b(docs|guide|install|setup|help)\b/, `The ${a(LINKS.docs, "guide for the Cyberpunk mod")} has the install, every setting and fixes. Or ask on ${a(LINKS.discord, "Discord")}.`],
       [/\b(discord|community|server|chat with)\b/, `Come hang out on ${a(LINKS.discord, "Discord")}. Bring snacks.`],
       [/\b(patreon|support|donate)\b/, `That's very kind. ${a(LINKS.patreon, "Patreon")} is the place. Watching and sharing helps a lot too.`],
@@ -985,6 +987,7 @@
     const PLACES = [
       [/cyberpunk|night city|2077|johnny|judy|panam|delamain|skippy|medieval|toolkit|quest/i, "nightcity", "Night City"],
       [/femme|drunken|reflux|\bbar\b|drink/i, "femme", "Femme's bar"],
+      [/\baot|titan|\blevi\b|mikasa|\barmin\b|hange|\bpetra\b|\berwin\b/i, "titan", "the wall"],
       [/dawnwalker|vampire|\bwolf|\bbear\b|mount|\bride\b/i, "dawnwalker", "the valley"],
       [/chess|coach/i, "chess", "the chess board"],
       [/video|youtube|trailer|\bdemo/i, "watch", "the videos"],
@@ -997,7 +1000,8 @@
 What you know about this site:
 - Alystria is one person who makes AI characters with presence. Everything is free. Patreon supports it.
 - AI Companions for Cyberpunk 2077: speak or type to over 700 characters and hear them answer in their own voices. They text and call, come along, fight, get jealous, and the AI writes new quests. Runs on your own PC or on free cloud providers, 16 languages. Add-ons: Quest Creation ToolKit, Medieval Night City, AI Delamain, AI Skippy. Installing it is explained in the guide linked on the page.
-- Femme Soule AI for Drunken Goddess Reflux: talk with Femme by typing or mic. She remembers you and says new things in drinking duels. No key or account needed.
+- Femme Soule AI for Drunken Goddess Reflux: talk with Femme by typing or mic. She remembers you and says new things in drinking duels. Between duels, the 54 souls in the paintings and the black bunny answer too, as text, each in its own manner. No key or account needed.
+- AOT3 AI Companions for Attack on Titan 3: talk to the characters by typing or speaking. They answer with a voice and a subtitle, remember you, others nearby join in, and you can ask them to follow you. No key needed to start. It needs two more mods, Mod Loader and Menu Creation, also linked on the page.
 - For The Blood of Dawnwalker: AI NPC Companions System (summon characters, creatures and enemies who talk and fight beside you) and Rideable Mount Companions (wolves, bears, boars and gargoyles with voices).
 - The Mao extension for Chrome and Edge is you too, in the corner of any page: you know what is being read, talk, remember, keep reminders.
 - Chessbuddy at chessbuddy.live: chess with a coach who explains the why behind moves out loud.
