@@ -1,5 +1,5 @@
 // Mao (Live2D sample model, (C) Live2D Inc., used under the Live2D Free Material License).
-// Bundled with: npm run build  ->  ../../site/live2d/mao-live2d.js
+// Bundled with: npm run build  ->  site/live2d/mao-live2d.js
 // The Cubism Core script must already be on the page (the site loads it first).
 import { Application, extensions, Ticker } from "pixi.js";
 import { Live2DModel, Live2DPlugin } from "untitled-pixi-live2d-engine/cubism";
@@ -7,9 +7,8 @@ import { Live2DModel, Live2DPlugin } from "untitled-pixi-live2d-engine/cubism";
 extensions.add(Live2DPlugin);
 
 const MODEL_URL = "live2d/mao/Mao.model3.json";
-// Model canvas units (5800 x 8400): hat tip is near y 360, the head centre near (2900, 1900)
+// Model canvas units (5800 x 8400): hat tip is near y 360
 const FRAME = { cx: 2900, y0: 300, y1: 8300, w: 4500 };
-const HEAD = { x: 2900, y: 1900 };
 
 // [group, index, seconds] : every Mao motion loops, so we time them ourselves
 const CALM = [
@@ -214,7 +213,6 @@ export async function createMao(host, { width, height, state }) {
   app.canvas.addEventListener("webglcontextlost", () => { lost = true; halt(); });
 
   return {
-    ready,
     gesture(name) {
       const g = GESTURES[name];
       if (!g || busy) return;
@@ -234,13 +232,6 @@ export async function createMao(host, { width, height, state }) {
       app.canvas.style.width = app.canvas.style.height = "100%"; // the renderer writes its own size here
       layout(w, h);
       app.render(); // straight away, so there is no empty frame
-    },
-    snapshot: () => app.renderer.extract.base64(app.stage),
-    headAt: () => ({ x: width / 2 + (HEAD.x - FRAME.cx) * scale, y: (HEAD.y - FRAME.y0) * scale }),
-    destroy() {
-      halt();
-      clearTimeout(motionTimer);
-      app.destroy(true, { children: true });
     },
   };
 }

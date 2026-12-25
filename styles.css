@@ -9,7 +9,6 @@
   --sun: #ff8f3f;
   --yellow: #f6e545;
   --pink: #f2225f;
-  --wine: #3b0f20;
   --peach: #ffb45c;
   --display: "Dela Gothic One", "Arial Black", system-ui, sans-serif;
   --body: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -116,7 +115,6 @@ h1 { font-size: clamp(58px, 11.4vw, 176px); line-height: 0.95; letter-spacing: -
 
 /* night, on request: a second set of layers fades in over the first */
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(#0b1036, #232a6e 46%, #56418a 74%, #c06a86 92%); opacity: 0; transition: opacity 1.4s; }
-.hero .scene { z-index: -1; }
 .layer .at-night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s; }
 .night-sky::before, .night-sky .at-night { opacity: 1; }
 .cloud { transition: opacity 1.4s; }
@@ -262,8 +260,8 @@ h3 { font-size: clamp(24px, 3vw, 38px); }
 .checks { bottom: calc(100% - 1px); height: clamp(50px, 4.7vw, 90px); background-image: url(assets/scene/checks.svg); }
 .board-grid { grid-template-columns: 1fr 1fr; }
 .board-grid > div > p:not(.where):not(.cta) { margin-top: 18px; max-width: 32em; }
-.match { display: grid; justify-items: center; gap: 0; }
-.squares { position: relative; width: min(100%, 520px); aspect-ratio: 1; border: 12px solid #083c46; border-radius: 14px; background: conic-gradient(#2d8f93 25%, var(--cream) 0 50%, #2d8f93 0 75%, var(--cream) 0) 0 0 / 25% 25%; container-type: inline-size; }
+.match { display: grid; justify-items: center; }
+.squares { position: relative; width: min(100%, 520px); aspect-ratio: 1; border: 12px solid #083c46; border-radius: 14px; background: conic-gradient(#2d8f93 25%, var(--cream) 0 50%, #2d8f93 0 75%, var(--cream) 0) 0 0 / 25% 25%; }
 .squares i { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; background: rgba(255, 143, 63, 0.75); opacity: 0; }
 .squares i.on { opacity: 1; }
 .squares svg { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; transition: transform 0.6s var(--ease), opacity 0.35s; }

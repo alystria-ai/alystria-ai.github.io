@@ -202,7 +202,6 @@
     const el = $("#mao");
     const bubble = $("#bubble");
     const said = $("#maoSaid");
-    const eyes = $(".eyes", el);
     const psst = $("#psst");
     if (finePointer) psst.hidden = false; // on touch screens the greeting says it instead
 
@@ -214,7 +213,7 @@
     let hardThrow = false;
     let sleeping = false, dizzyUntil = 0;
     let lastInput = performance.now();
-    const pointer = { x: -1, y: -1, t: -1e9 };
+    const pointer = { x: -1, y: -1 };
     const api = { onPoke() {} };
     let running = false, lastTick = 0;
     let bubbleUntil = 0, bubbleW = 0, bubbleH = 0, lastSpoke = 0, lastLine = "";
@@ -294,10 +293,6 @@
       return { x: innerWidth - 130 * corner - 4, y: innerHeight - 211 * corner - lift, s: corner, onRoof };
     }
 
-    function target() {
-      if (Motion.still) return dropped || home();
-      return home();
-    }
 
     function wakeLoop() {
       if (running) return;
@@ -402,7 +397,7 @@
       let settled = false;
 
       if (mode === "float") {
-        const t = { ...target() };
+        const t = { ...(dropped || home()) };
         const grow = (t.s ?? sc) - sc;
         setScale(Motion.still ? sc + grow : sc + grow * (1 - Math.pow(0.9, dt)));
         if (Motion.still) {
@@ -440,13 +435,7 @@
         `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) ` +
         `scale(${(1 + squash).toFixed(3)}, ${(1 - squash).toFixed(3)})`;
 
-      // eyes follow the cursor
-      if (eyes && pointer.x >= 0 && !sleeping) {
-        const dx = pointer.x - x, dy = pointer.y - y, d = Math.hypot(dx, dy) || 1;
-        eyes.style.transform = `translate(${(dx / d * 3.6).toFixed(2)}px, ${(dy / d * 3).toFixed(2)}px)`;
-      }
-
-      if (dizzyUntil && now > dizzyUntil) { dizzyUntil = 0; el.classList.remove("dizzy"); }
+      if (dizzyUntil && now > dizzyUntil) dizzyUntil = 0;
 
       // the speech bubble rides along, staying on screen
       const talking = bubble.classList.contains("show");
@@ -470,13 +459,11 @@
 
     function land(now) {
       mode = "float";
-      el.classList.remove("thrown");
       vx = vy = 0;
       if (hardThrow) {
         throws++;
         store.set("alystria.throws", String(throws));
         dizzyUntil = now + 2400;
-        el.classList.add("dizzy");
         const line = throws === 1 ? "whoa… nobody's ever thrown me before."
           : throws % 5 === 0 ? `that's throw number ${throws}. I'm keeping count.`
           : pick(LINES.dizzy);
@@ -488,14 +475,7 @@
       if (Motion.still) dropped = { x, y };
     }
 
-    // blinking and dozing off run on timers, not in the frame loop
-    (function blink() {
-      if (!sleeping && !dizzyUntil && !document.hidden) {
-        el.classList.add("blink");
-        setTimeout(() => el.classList.remove("blink"), 130);
-      }
-      setTimeout(blink, rand(2200, 6000));
-    })();
+    // dozing off runs on a timer, not in the frame loop
     setInterval(() => {
       if (!sleeping && !dockOpen && !Lips.talking && mode === "float" && !dizzyUntil && performance.now() - lastInput > 28000) {
         sleeping = true;
@@ -519,7 +499,7 @@
         down.moved = true;
         mode = "drag";
         el.classList.add("dragging");
-        if (dizzyUntil) { dizzyUntil = 0; el.classList.remove("dizzy"); }
+        dizzyUntil = 0;
         say(pick(LINES.grab), 1600, true);
         hidePsst();
       }
@@ -557,7 +537,6 @@
       vy = clamp(tvy, -45, 45);
       hardThrow = Math.hypot(tvx, tvy) > 16;
       mode = "thrown";
-      el.classList.add("thrown");
       wakeLoop();
     });
     el.addEventListener("pointercancel", (e) => {
@@ -573,7 +552,7 @@
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wake(); talk(); }
     });
     if (finePointer) {
-      el.addEventListener("pointerenter", () => { setHappy(0); el.classList.remove("blink"); });
+      el.addEventListener("pointerenter", () => { setHappy(0); });
       el.addEventListener("pointerleave", () => setHappy(600));
       // petting: the cursor going back and forth over her head
       let px = 0, dir = 0, strokes = 0, strokeAt = 0, petAt = -1e9;
@@ -597,7 +576,7 @@
 
     /* anything the visitor does keeps Mao awake */
     addEventListener("pointermove", (e) => {
-      pointer.x = e.clientX; pointer.y = e.clientY; pointer.t = performance.now();
+      pointer.x = e.clientX; pointer.y = e.clientY;
       wake();
     }, { passive: true });
     for (const ev of ["scroll", "keydown", "touchstart"]) addEventListener(ev, wake, { passive: true });
@@ -734,8 +713,7 @@
       "want me to read the ingredients out loud?",
       "reminder set: take the cookies out. don't make me knock on the screen.",
     ];
-    let i = 0, active = false, visible = false, timer = 0, blinkTimer = 0;
-    const face = $(".mao-demo svg"); // only the drawn fallback has eyes to blink
+    let i = 0, active = false, visible = false, timer = 0;
     let live = null;
     const bounds = () => demo.getBoundingClientRect();
     const mouse = { x: -1, y: -1 };
@@ -780,20 +758,13 @@
         timer = setTimeout(next, 3200);
       })();
     }
-    function blink() {
-      if (!active) return;
-      if (face) { face.classList.add("blink"); setTimeout(() => face.classList.remove("blink"), 130); }
-      blinkTimer = setTimeout(blink, rand(2200, 5200));
-    }
     function update() {
       const on = visible && !Motion.still;
-      stage.classList.toggle("demo-paused", !on);
       if (live) live.setPaused(!on);
       if (on === active) return;
       active = on;
       clearTimeout(timer);
-      clearTimeout(blinkTimer);
-      if (on) { next(); blinkTimer = setTimeout(blink, 1800); }
+      if (on) next();
       else if (!says.textContent) says.textContent = SCRIPT[0];
     }
     whenVisible(stage, (v) => { visible = v; update(); });
@@ -971,7 +942,7 @@
       [/\b(discord|community|server|chat with)\b/, `Come hang out on ${a(LINKS.discord, "Discord")}. Bring snacks.`],
       [/\b(patreon|support|donate)\b/, `That's very kind. ${a(LINKS.patreon, "Patreon")} is the place. Watching and sharing helps a lot too.`],
       [/\b(local|locally|offline|privacy|private|internet)\b/, "The mods can run entirely on your own PC. No account, no key, no internet."],
-      [/\b(witch|chrome|extension|browser)\b|\b(real|about|is|are|get|install) mao\b|who are you/, `The real Mao is a free ${a(LINKS.mao, "Chrome extension")}. She sits in the corner of any page, reads along with you and talks by voice or text.`],
+      [/\b(witch|chrome|extension|browser)\b|\b(real|about|is|are|get|install) mao\b/, `The real Mao is a free ${a(LINKS.mao, "Chrome extension")}. She sits in the corner of any page, reads along with you and talks by voice or text.`],
       [/\b(cyberpunk|night city|nexus|panam|johnny|judy|2077)\b/, `${a(LINKS.cyberpunk, "AI Companions")} lets you talk to Night City out loud and hear them answer in their own voices. They text you, write you quests, fall for each other and can move in. It runs fully on your own PC or on free cloud providers.`],
       [/\bchess\b/, `${a(LINKS.chess, "Chessbuddy")} is a chess game you can talk through. The coaches explain the why behind every move.`],
       [/\b(pet|pets|desktop)\b/, "The desktop pets walk your taskbar, climb your windows and chase your cursor. We're related. Distantly. They don't wear hats."],
