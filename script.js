@@ -990,7 +990,7 @@
 
     // places she can take you, found in what the visitor says (the links are ours, never the model's)
     const PLACES = [
-      [/cyberpunk|night city|2077|johnny|judy|panam|delamain|skippy|medieval|toolkit|\b(side)?quest(s|line)?\b/i, "nightcity", "Night City"],
+      [/cyberpunk|night city|2077|johnny|judy|panam|delamain|skippy|medieval|toolkit|\b(side)?quest(s|lines?)?\b/i, "nightcity", "Night City"],
       [/femme|drunken|reflux|\bbar\b|drink/i, "femme", "Femme's bar"],
       [/\baot|titan|\blevi\b|mikasa|\barmin\b|hange|\bpetra\b|\berwin\b/i, "titan", "the wall"],
       [/dawnwalker|vampire|\bwolf|\bbear\b|\bmount(s|ed)?\b|\bride\b/i, "dawnwalker", "the valley"],
@@ -1297,6 +1297,7 @@ Rules:
       Mao.dock(false);
       Mao.quiet();
       Lips.stop();
+      queue.length = 0;
       if (stopNow) stopNow();
     }
     Mao.onPoke = () => { const r = log.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) open(finePointer); };
