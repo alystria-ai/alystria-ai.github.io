@@ -42,7 +42,7 @@
   }
 
   // Browsers keep a page for ten minutes. If this copy is older than what is published, load the new one, once.
-  const VERSION = "20261225a";
+  const VERSION = "20261225b";
   if (location.protocol === "https:") {
     fetch("version.txt?" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((v) => {
       v = v.trim();
@@ -70,7 +70,7 @@
           document.head.appendChild(s);
         });
       }
-      return import("./live2d/mao-live2d.js?v=20261225a");
+      return import("./live2d/mao-live2d.js?v=20261225b");
     })());
     return {
       available: webgl && !saveData,
@@ -277,7 +277,7 @@
       const corner = clamp((innerHeight - 76) / 320, 0.4, 1) * (innerWidth < 720 ? 0.46 : innerWidth < 1700 ? 0.6 : 0.8);
       const lift = dockOpen && innerWidth < 720 ? 78 : 0; // on a phone the talk box is under her
       // the face centre is 109px down a 544px body, and her boots end about 14px above its foot
-      if (onRoof) { const s = spot.h / 530; return { x: spot.x, y: spot.y - scrollY - 421 * s, s, onRoof }; }
+      if (onRoof) { el.classList.remove("shy"); const s = spot.h / 530; return { x: spot.x, y: spot.y - scrollY - 421 * s, s, onRoof }; }
       // on a phone the corner is where the chat buttons are, so there she stands on top of the chat itself
       if (innerWidth < 720) {
         const c = chatBox.getBoundingClientRect(), s = 0.3;
@@ -885,6 +885,7 @@
     }
     let i = 0, timer = 0, seen = false;
     function step() {
+      clearTimeout(timer);
       if (i === MOVES.length) { i = 0; setup(); timer = setTimeout(step, 1200); return; }
       const [m, title, text] = MOVES[i++];
       const from = m.slice(0, 2), to = m.slice(2);
@@ -985,10 +986,10 @@
 
     // places she can take you, found in what the visitor says (the links are ours, never the model's)
     const PLACES = [
-      [/cyberpunk|night city|2077|johnny|judy|panam|delamain|skippy|medieval|toolkit|quest/i, "nightcity", "Night City"],
+      [/cyberpunk|night city|2077|johnny|judy|panam|delamain|skippy|medieval|toolkit|\bquests?\b/i, "nightcity", "Night City"],
       [/femme|drunken|reflux|\bbar\b|drink/i, "femme", "Femme's bar"],
       [/\baot|titan|\blevi\b|mikasa|\barmin\b|hange|\bpetra\b|\berwin\b/i, "titan", "the wall"],
-      [/dawnwalker|vampire|\bwolf|\bbear\b|mount|\bride\b/i, "dawnwalker", "the valley"],
+      [/dawnwalker|vampire|\bwolf|\bbear\b|\bmounts?\b|\bride\b/i, "dawnwalker", "the valley"],
       [/chess|coach/i, "chess", "the chess board"],
       [/video|youtube|trailer|\bdemo/i, "watch", "the videos"],
       [/extension|chrome|browser/i, "mao-home", "my page"],
@@ -1242,7 +1243,7 @@ Rules:
         keep(all);
         $("#maoSaid").textContent = "Mao says: " + all;
       } catch (e) {
-        if (all) { tell(all, true); keep(all); }
+        if (all) { if (e.message !== "stopped") tell(all, true); keep(all); }
         else if (e.message !== "stopped") { wait.remove(); fixed(prepared(q), "surprised"); }
       } finally {
         wait.remove();

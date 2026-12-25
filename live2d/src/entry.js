@@ -1,7 +1,7 @@
 // Mao (Live2D sample model, (C) Live2D Inc., used under the Live2D Free Material License).
 // Bundled with: npm run build  ->  ../../site/live2d/mao-live2d.js
 // The Cubism Core script must already be on the page (the site loads it first).
-import { Application, extensions } from "pixi.js";
+import { Application, extensions, Ticker } from "pixi.js";
 import { Live2DModel, Live2DPlugin } from "untitled-pixi-live2d-engine/cubism";
 
 extensions.add(Live2DPlugin);
@@ -24,6 +24,27 @@ const VOWELS = ["A", "I", "U", "E", "O"];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
+// The Live2D engine asks the graphics card for its settings on every frame, and each question waits for the card.
+// This was 70 percent of her drawing time. The settings only change through the calls below, so we note them as they pass.
+function rememberSettings(gl) {
+  const known = new Map();
+  const ask = gl.getParameter.bind(gl);
+  const note = (call, names, read = (...args) => args) => {
+    const real = gl[call].bind(gl);
+    for (const name of names) known.set(name, ask(name));
+    gl[call] = (...args) => { read(...args).forEach((v, i) => known.set(names[i], v)); real(...args); };
+  };
+  const BLEND = [gl.BLEND_SRC_RGB, gl.BLEND_DST_RGB, gl.BLEND_SRC_ALPHA, gl.BLEND_DST_ALPHA];
+  note("frontFace", [gl.FRONT_FACE]);
+  note("cullFace", [gl.CULL_FACE_MODE]);
+  note("activeTexture", [gl.ACTIVE_TEXTURE]);
+  note("blendFuncSeparate", BLEND);
+  note("blendFunc", BLEND, (from, to) => [from, to, from, to]);
+  note("colorMask", [gl.COLOR_WRITEMASK], (...rgba) => [rgba]);
+  note("viewport", [gl.VIEWPORT], (...box) => [box]);
+  gl.getParameter = (name) => (known.has(name) ? known.get(name) : ask(name));
+}
+
 export async function createMao(host, { width, height, state }) {
   const app = new Application();
   await app.init({
@@ -34,10 +55,14 @@ export async function createMao(host, { width, height, state }) {
     width,
     height,
     preference: "webgl",
+    autoStart: false, // she keeps her own time, see beat()
   });
+  // Pixi keeps a second clock for its own mouse events, on every screen refresh. She takes none of those, so it can stop.
+  Ticker.system.autoStart = false;
+  Ticker.system.stop();
   app.canvas.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none";
   host.appendChild(app.canvas);
-  app.ticker.maxFPS = 60; // enough for her, also on 144 Hz screens
+  rememberSettings(app.renderer.gl);
 
   const model = await Live2DModel.from(new URL(MODEL_URL, document.baseURI).href, {
     autoHitTest: false,
@@ -99,6 +124,8 @@ export async function createMao(host, { width, height, state }) {
 
   let last = performance.now();
   let pace = 17;
+  let slow = false;
+  let lively = true;
   let t = 0;
   let sleepAmt = 0;
   let happyAmt = 0;
@@ -114,8 +141,8 @@ export async function createMao(host, { width, height, state }) {
     const now = performance.now();
     // on a busy or slow computer she moves at 30 frames a second, which leaves the rest for the page
     const gap = now - last;
-    if (gap < 500) pace += (gap - pace) * 0.03;
-    if (app.ticker.maxFPS === 60 && pace > 27) app.ticker.maxFPS = 30;
+    if (lively && gap < 500) pace += (gap - pace) * 0.03;
+    if (pace > 27) slow = true;
     const dt = Math.min(0.1, gap / 1000);
     last = now;
     t += dt;
@@ -132,6 +159,8 @@ export async function createMao(host, { width, height, state }) {
     lx += (clamp(s.lookX, -1, 1) - lx) * k;
     ly += (clamp(s.lookY, -1, 1) - ly) * k;
 
+    // 60 frames a second while she talks, gestures, looks around or changes her face, 30 while she just stands there
+    lively = !slow && (busy || talking > 0.02 || (s.mouth && s.mouth[1] > 0.02) || s.dizzy || dizzyAmt > 0.02 || Math.abs(s.lookX - lx) + Math.abs(s.lookY - ly) > 0.05);
     const awake = 1 - sleepAmt;
     add("ParamAngleX", lx * 22 * awake);
     add("ParamAngleY", -ly * 16 * awake - sleepAmt * 14);
@@ -166,7 +195,18 @@ export async function createMao(host, { width, height, state }) {
     firstFrame();
   };
 
+  // Asking for a frame only when one is due lets the browser rest in between, which matters most on 144 and 240 Hz screens.
   let paused = false;
+  let timer = 0;
+  let frame = 0;
+  const beat = () => {
+    timer = setTimeout(() => {
+      frame = requestAnimationFrame((now) => { app.ticker.update(now); beat(); });
+    }, lively ? 10 : 26);
+  };
+  const halt = () => { clearTimeout(timer); cancelAnimationFrame(frame); };
+  beat();
+
   return {
     ready,
     gesture(name) {
@@ -179,8 +219,8 @@ export async function createMao(host, { width, height, state }) {
       if (p === paused) return;
       paused = p;
       // when motion is off she still needs a moment to be drawn and for her hair to settle
-      if (p) ready.then(() => setTimeout(() => { if (paused) app.ticker.stop(); }, 700));
-      else { last = performance.now(); app.ticker.start(); }
+      if (p) ready.then(() => setTimeout(() => { if (paused) halt(); }, 700));
+      else { halt(); last = performance.now(); beat(); }
     },
     resize(w, h) {
       if (Math.round(w) === Math.round(width) && Math.round(h) === Math.round(height)) return;
@@ -192,6 +232,7 @@ export async function createMao(host, { width, height, state }) {
     snapshot: () => app.renderer.extract.base64(app.stage),
     headAt: () => ({ x: width / 2 + (HEAD.x - FRAME.cx) * scale, y: (HEAD.y - FRAME.y0) * scale }),
     destroy() {
+      halt();
       clearTimeout(motionTimer);
       app.destroy(true, { children: true });
     },
