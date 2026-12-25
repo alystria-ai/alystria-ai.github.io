@@ -74,7 +74,10 @@
     })());
     return {
       available: webgl && !saveData,
-      mount: async (host, width, height, state) => (await load()).createMao(host, { width, height, state }),
+      mount: async (host, width, height, state) => {
+        host.addEventListener("webglcontextlost", () => host.closest(".live")?.classList.remove("live"), true);
+        return (await load()).createMao(host, { width, height, state });
+      },
     };
   })();
   const whenIdle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500));
@@ -277,7 +280,8 @@
       const corner = clamp((innerHeight - 76) / 320, 0.4, 1) * (innerWidth < 720 ? 0.46 : innerWidth < 1700 ? 0.6 : 0.8);
       const lift = dockOpen && innerWidth < 720 ? 78 : 0; // on a phone the talk box is under her
       // the face centre is 109px down a 544px body, and her boots end about 14px above its foot
-      if (onRoof) { el.classList.remove("shy"); const s = spot.h / 530; return { x: spot.x, y: spot.y - scrollY - 421 * s, s, onRoof }; }
+      if (onRoof || innerWidth >= 720) el.classList.remove("shy");
+      if (onRoof) { const s = spot.h / 530; return { x: spot.x, y: spot.y - scrollY - 421 * s, s, onRoof }; }
       // on a phone the corner is where the chat buttons are, so there she stands on top of the chat itself
       if (innerWidth < 720) {
         const c = chatBox.getBoundingClientRect(), s = 0.3;
@@ -986,10 +990,10 @@
 
     // places she can take you, found in what the visitor says (the links are ours, never the model's)
     const PLACES = [
-      [/cyberpunk|night city|2077|johnny|judy|panam|delamain|skippy|medieval|toolkit|\bquests?\b/i, "nightcity", "Night City"],
+      [/cyberpunk|night city|2077|johnny|judy|panam|delamain|skippy|medieval|toolkit|\b(side)?quest(s|line)?\b/i, "nightcity", "Night City"],
       [/femme|drunken|reflux|\bbar\b|drink/i, "femme", "Femme's bar"],
       [/\baot|titan|\blevi\b|mikasa|\barmin\b|hange|\bpetra\b|\berwin\b/i, "titan", "the wall"],
-      [/dawnwalker|vampire|\bwolf|\bbear\b|\bmounts?\b|\bride\b/i, "dawnwalker", "the valley"],
+      [/dawnwalker|vampire|\bwolf|\bbear\b|\bmount(s|ed)?\b|\bride\b/i, "dawnwalker", "the valley"],
       [/chess|coach/i, "chess", "the chess board"],
       [/video|youtube|trailer|\bdemo/i, "watch", "the videos"],
       [/extension|chrome|browser/i, "mao-home", "my page"],

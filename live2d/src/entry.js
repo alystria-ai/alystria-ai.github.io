@@ -124,7 +124,7 @@ export async function createMao(host, { width, height, state }) {
 
   let last = performance.now();
   let pace = 17;
-  let slow = false;
+  let slow = 0; // until when
   let lively = true;
   let t = 0;
   let sleepAmt = 0;
@@ -139,10 +139,10 @@ export async function createMao(host, { width, height, state }) {
   // same hook the engine applies gaze in: after motions, before physics, so the hat and hair swing with her head
   internal.updateFocus = () => {
     const now = performance.now();
-    // on a busy or slow computer she moves at 30 frames a second, which leaves the rest for the page
+    // on a busy or slow computer she moves at 30 frames a second for a while, which leaves the rest for the page
     const gap = now - last;
     if (lively && gap < 500) pace += (gap - pace) * 0.03;
-    if (pace > 27) slow = true;
+    if (pace > 27) { slow = now + 20000; pace = 17; }
     const dt = Math.min(0.1, gap / 1000);
     last = now;
     t += dt;
@@ -156,11 +156,12 @@ export async function createMao(host, { width, height, state }) {
     const lips = 1 - Math.exp(-dt * 24);
     for (const v of VOWELS) mouth[v] += ((s.mouth && s.mouth[0] === v ? s.mouth[1] : 0) - mouth[v]) * lips;
     const talking = Math.max(...VOWELS.map((v) => mouth[v]));
-    lx += (clamp(s.lookX, -1, 1) - lx) * k;
-    ly += (clamp(s.lookY, -1, 1) - ly) * k;
+    const toX = clamp(s.lookX, -1, 1), toY = clamp(s.lookY, -1, 1);
+    lx += (toX - lx) * k;
+    ly += (toY - ly) * k;
 
     // 60 frames a second while she talks, gestures, looks around or changes her face, 30 while she just stands there
-    lively = !slow && (busy || talking > 0.02 || (s.mouth && s.mouth[1] > 0.02) || s.dizzy || dizzyAmt > 0.02 || Math.abs(s.lookX - lx) + Math.abs(s.lookY - ly) > 0.05);
+    lively = now > slow && (busy || talking > 0.02 || (s.mouth && s.mouth[1] > 0.02) || s.dizzy || dizzyAmt > 0.02 || Math.abs(toX - lx) + Math.abs(toY - ly) > 0.05);
     const awake = 1 - sleepAmt;
     add("ParamAngleX", lx * 22 * awake);
     add("ParamAngleY", -ly * 16 * awake - sleepAmt * 14);
@@ -199,13 +200,18 @@ export async function createMao(host, { width, height, state }) {
   let paused = false;
   let timer = 0;
   let frame = 0;
-  const beat = () => {
+  let lost = false;
+  const beat = (from = performance.now()) => {
+    if (lost) return;
+    // counted from the last screen refresh, so a slow frame does not make her miss the next one too
     timer = setTimeout(() => {
-      frame = requestAnimationFrame((now) => { app.ticker.update(now); beat(); });
-    }, lively ? 10 : 26);
+      frame = requestAnimationFrame((now) => { app.ticker.update(now); beat(now); });
+    }, Math.max(0, from + (lively ? 9 : 24) - performance.now()));
   };
   const halt = () => { clearTimeout(timer); cancelAnimationFrame(frame); };
   beat();
+  // when the graphics card drops her she stops for good, and the page shows its drawing of her instead
+  app.canvas.addEventListener("webglcontextlost", () => { lost = true; halt(); });
 
   return {
     ready,
